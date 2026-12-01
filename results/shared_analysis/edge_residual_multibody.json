@@ -1,0 +1,80 @@
+{
+ "source": "tier2_drake.blind_harbor.s1.run_seed (read-only re-derivation)",
+ "note": "receiver pre-fusion pose recovered exactly from the FusionRecord; no instrumentation, no configuration change",
+ "config": {
+  "taus": [
+   0.1,
+   0.2,
+   0.4
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "Tend": 40.0,
+  "n_early_events": 60
+ },
+ "per_tau": {
+  "0.1": {
+   "slope": 0.9999711196752102,
+   "ci95_run_clustered": [
+    0.999795641831174,
+    1.0001572718604141
+   ],
+   "r2": 0.9999703388682034,
+   "n_events": 900,
+   "n_runs": 15,
+   "slope_with_intercept": 0.9999714467441569,
+   "intercept": 4.3698329472981457e-07,
+   "slope_translation": 0.9999711138640719,
+   "slope_yaw": 0.9999999999999944,
+   "rel_rms_residual": 0.005440955071672274
+  },
+  "0.2": {
+   "slope": 0.9999057301935123,
+   "ci95_run_clustered": [
+    0.9996588525501293,
+    1.0001642238580286
+   ],
+   "r2": 0.9998799783977428,
+   "n_events": 900,
+   "n_runs": 15,
+   "slope_with_intercept": 0.9999064767806801,
+   "intercept": 2.6361434327347283e-06,
+   "slope_translation": 0.9999057221833948,
+   "slope_yaw": 1.0000000000000742,
+   "rel_rms_residual": 0.010949574975291294
+  },
+  "0.4": {
+   "slope": 0.999630396312498,
+   "ci95_run_clustered": [
+    0.9992643322306993,
+    1.0000038292202913
+   ],
+   "r2": 0.9995016871044482,
+   "n_events": 900,
+   "n_runs": 15,
+   "slope_with_intercept": 0.999632089413293,
+   "intercept": 1.4126531028086153e-05,
+   "slope_translation": 0.999630377566995,
+   "slope_yaw": 0.9999999999997584,
+   "rel_rms_residual": 0.022313345577989568
+  }
+ },
+ "overall": {
+  "slope": 0.9996935612757081,
+  "ci95_run_clustered": [
+   0.9993569992292831,
+   1.000037995234878
+  ],
+  "r2": 0.9995885249618218,
+  "n_events": 2700,
+  "n_runs": 15,
+  "slope_with_intercept": 0.9996945101069864,
+  "intercept": 5.377814789583624e-06,
+  "slope_translation": 0.9996935418420035,
+  "slope_yaw": 0.9999999999998644,
+  "rel_rms_residual": 0.02027678721366127
+ }
+}

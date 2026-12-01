@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\R}{\mathbb{R}}\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathcal{D}}\newcommand{\F}{\mathcal{F}}\newcommand{\G}{\mathcal{G}}
+\newcommand{\se}{\mathfrak{se}(2)}\newcommand{\SE}{\mathrm{SE}(2)}
+\newcommand{\Ad}{\mathrm{Ad}}\newcommand{\Exp}{\mathrm{Exp}}\newcommand{\Log}{\mathrm{Log}}
+\newtheorem{hyp}{H}
+\title{\vspace{-1.6cm}Simulation Design Document\\ \large Blind Harbor Transit: a falsification-grade study of the estimation sheaf $\F_\Sigma$,\\ the DIEKF-$\Sigma$, the latency--curvature floor, and the network information--kinetic planner}
+\author{}\date{}
+\begin{document}\maketitle\vspace{-1.3cm}
+
+\textit{Companion: ``The Estimation Sheaf of a Constrained Multi-Agent System'' [ES] and the project documents [UP],[OBS],[IK]. This document specifies, at implementation grade, the simulation study that turns [ES] into the experimental sections of an IEEE submission. Every experiment is keyed to a theorem and carries an explicit falsifier.}
+
+\section{The novel problem: Blind Harbor Transit (BHT)}
+$N\in\{3,4,6,8\}$ autonomous surface vessels tow one barge through a $400\,$m dogleg channel (two straight legs, one $60^\circ$ turn, width $18$--$30\,$m). \textbf{GNSS is denied for the entire transit}; a short-range docking beacon (an anchor in the sense of [ES, Cor.~5.2]) becomes visible only in the final $30\,$m. Inter-vessel communication is acoustic: latency $\tau_e = d_e/1500\,\mathrm{m\,s^{-1}} + \tau_p$, processing delay $\tau_p\in[0.1,0.5]\,$s, jitter $20\%$, packet loss $p\in[0,0.2]$. Each vessel senses only (i) its own odometry in its own drifting frame and (ii) its own cable channel $(T_j,\sigma^{(j)}_j)$. \textbf{Task:} dock the barge (position error $<0.5\,$m, heading error $<5^\circ$) while keeping cables taut, clearances $>2\,$m, and total actuation energy below budget.
+
+\emph{Why this problem is not solved by existing methods.} Distributed invariant filters (DInEKF/DInCIKF, 2024) require relative-pose sensors between vehicles --- absent here; the only inter-agent physical channel is the shared load through the cables. CRLB-potential active-localization planners assume a fusion layer with a common frame --- absent here. Naive consensus filters assume identical stalks and identity edge maps --- false here (Prop.~[ES,~4.3]). The shared-scalar method [IK, Thm.~C] requires a broadcast quantity --- disallowed. BHT is solvable exactly by the pipeline: constraint trivialization $\to$ estimation sheaf $\to$ DIEKF-$\Sigma$ $\to$ planner on $2(E-\lambda_2\Phi)G_{\lambda_1}$, and each link is separately falsifiable below.
+
+\section{Plant model}
+\textbf{State.} $(g_L;s_1,\dots,s_N)\in\SE\times\T^{2N}$, cable lengths $l_j=12\,$m, barge $8{\times}20\,$m, vessels $1{\times}3\,$m.
+\textbf{Kinematics} (reduced equations of [UP], taut mode): load $\dot g_L = g_L\,\hat\xi$, $\xi=(v,0,\eta)$, with the slaving $v = \rho_j h^{(j)}_i$, $h^{(j)}_i=-l_j\cos\sigma^{(j)}_j$, and shapes
+\[
+\dot\sigma^{(j)} = \tfrac{v}{h^{(j)}_i}\sin\!\big(\sigma^{(j)}_j-\sigma^{(j)}\big)-\eta,\qquad
+\dot\sigma^{(j)}_j = \tfrac{v}{h^{(j)}_i}\sin\!\big(\sigma^{(j)}_j-\sigma^{(j)}\big)-\eta_j .
+\]
+Controls $(v,\eta,\eta_1,\dots,\eta_N)$; speed $v\in[0.3,1.2]\,\mathrm{m\,s^{-1}}$; heading rates $|\eta|,|\eta_j|\le 0.3\,\mathrm{rad\,s^{-1}}$.
+\textbf{Process noise.} Twist diffusion $Q_\xi=\mathrm{diag}(10^{-4},10^{-5},10^{-5})$ (current/waves), shape diffusion $10^{-5}I_2$.
+\textbf{Hybrid slack guard} [OBS]: tension from the quasistatic force balance; if $T_j<T_{\min}=5\,$N enter slack mode (relative-disk dynamics), hysteresis band $[5,15]\,$N to prevent chattering; slack events logged (E7).
+\textbf{Integrator.} Crouch--Grossman Lie--Euler for $g_L$ ($g\leftarrow g\,\Exp(\Delta t\,\xi)$), RK4 for shapes, $\Delta t=0.01\,$s.
+
+\section{Sensor models}
+\begin{center}\small\begin{tabular}{llll}\toprule
+channel & rate & model & parameters\\\midrule
+odometry, surge & 50 Hz & $\tilde v_j = v_j(1+\beta_j)+n$ & $n{\sim}\mathcal N(0,(0.01{+}0.02v_j)^2)$, bias $\beta_j{\sim}\mathcal N(0,0.01^2)$ fixed/run\\
+gyro & 50 Hz & $\tilde\omega_j=\omega_j+b_j+n$ & $n{\sim}\mathcal N(0,(0.2^\circ/\mathrm s)^2)$, $\dot b_j$ RW $0.01^\circ/\mathrm s/\sqrt{\mathrm s}$\\
+tension magnitude & 20 Hz & $\tilde T_j = T_j+n$ & $n{\sim}\mathcal N(0,(0.5{+}0.02T_j)^2)$ N\\
+tension direction & 20 Hz & $\tilde\sigma^{(j)}_j\sim \mathrm{vM}(\sigma^{(j)}_j,\kappa_j)$ & $\kappa_j = c\,T_j^{2}/r_0$ (A10 scaling, [IK]), $c$ calibrated so $\mathrm{sd}=1^\circ$ at $T=100$ N\\
+docking beacon & 5 Hz & full pose, last 30 m only & $\mathcal N(0,\mathrm{diag}(0.05^2,0.05^2,(0.5^\circ)^2))$\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Communication model}
+Topologies: ring $C_N$, star, complete $K_N$, random geometric $G(N,r{=}25\,\mathrm m)$. Message (per edge, event-driven queue): $\{\hat G_{j}, P_{j}, \hat s_{j}, t_{\mathrm{send}}\}$, optionally quantized to $\{64,32,16\}$ bytes (E7c). Delivery at $t_{\mathrm{send}}+\tau_e(1+0.2u)$, $u\sim\mathcal U(-1,1)$; Bernoulli loss $p$. Comm epoch $\Delta_c=0.1\,$s.
+
+\section{Estimator under test: DIEKF-$\Sigma$ (implementation grade)}
+Per agent $j$: $\hat G_j\in\SE$ (load trajectory pose in the shared initial-load gauge --- the consensus variable), $\hat s_j\in\T^2$, $P_j\in\mathbb S^{5}_{+}$.
+\textbf{(P) Propagate} (50 Hz): own odometry $(\tilde v_j,\tilde\omega_j)$ + shape estimate $\to$ body twist $\hat\zeta_j$; load twist $\hat\xi_j=\Ad_{m(\hat s_j)}\hat\zeta_j$; $\hat G_j\leftarrow \hat G_j\,\Exp(\Delta t\,\hat\xi_j)$; $P_j\leftarrow \Phi P_j\Phi^\top + Q$ with the log-linear Jacobian of [ES, Def.~6.1] (group-affine block exact).
+\textbf{(U) Update} (20 Hz): direction channel $\tilde\sigma^{(j)}_j$ and magnitude $\tilde T_j$ through the IEKF gain with Fisher weight $\Xi(\hat s_j)$ [IK]; gain clipped when $\cos\hat\sigma^{(j)}_j<0.1$ (broadside guard, Cor.~[ES,~5.3]).
+\textbf{(F) Fuse} (on delivery of $(\hat G_{j'},P_{j'},\hat s_{j'})$ aged by $\tau$):
+\[
+\tilde G_{j'}(t)=\hat G_{j'}(t{-}\tau)\;\Exp\!\Big(\tau\,\Ad_{m(\hat s_{j'})^{-1}m(\hat s_j)}\hat\zeta_j\Big)^{\!\wedge\text{-free}},\qquad
+r_e=\Log\!\big(\hat G_j^{-1}\tilde G_{j'}\big),
+\]
+i.e.\ the receiver fast-forwards the stale estimate with \emph{its own} odometric twist, conjugated through the relative shape --- exactly the transport whose cycle non-commutativity is Thm.~[ES,~7.2]. Correction $\hat G_j\leftarrow \hat G_j\,\Exp(\alpha\,w_e\,r_e)$, $\alpha=\kappa\Delta_c$, $\kappa=2$; covariance by covariance intersection $P_j^{-1}\leftarrow \omega P_j^{-1}+(1-\omega)(\Ad\,P_{j'}\Ad^\top + \tau^2 Q_\tau)^{-1}$, $\omega=\arg\min\mathrm{tr}$. Weights $w_e$: series information $\big(\iota_j^{-1}+\iota_{j'}^{-1}\big)^{-1}$ [ES, Def.~4.1], and the idealized variant $w_e\equiv1$ (ablation A3).
+\textbf{Gauge bookkeeping.} All accuracy metrics computed after per-run optimal alignment $h^\star=\arg\min_{h\in\SE}\sum_j\|\Log(h\hat G_jG^{-1})\|^2$ on a window disjoint from the evaluation window; covariance reported on the gauge complement (Thm.~[ES,~5.1]).
+
+\section{Planner under test}
+Reference trajectory on $\D_N$ by direct collocation (40 knots/leg) of the doubly deformed length $\int\sqrt{2(E-\lambda_2\Phi(s))\,G_{\lambda_1}(v,v)}\,\dd t$ with $\Phi(s)=\kappa\lambda_2(L_\F(s))$ tabulated offline on a $64^2$ grid per shape pair (bilinear interpolation; the same code path as the project $\Phi$-landscape figure \texttt{fig6\_landscape.png}), clearance and taut-cone constraints, tracked by the shape controller $\eta_j = \dot\sigma^{\mathrm{ref}}_j + k_p(\sigma^{\mathrm{ref}}_j-\hat\sigma_j)$, $k_p=1.5$.
+
+\section{Baselines and ablations}
+\textbf{B0} dead reckoning (no fusion). \textbf{B1} centralized EKF with all measurements, zero latency (oracle upper bound). \textbf{B2} naive consensus KF: identity edge maps, no conjugated fast-forward (ablates the constraint-induced sheaf). \textbf{B3} DInEKF-style: grant synthetic relative-pose measurements at 1 Hz, $\sigma=(0.1\,\mathrm m,1^\circ)$ (tests whether the tension sheaf matches a dedicated sensor it does not have). \textbf{B4} shared-scalar method [IK, Thm.~C] (ablates full decentralization; requires broadcast). \textbf{B5} same DIEKF-$\Sigma$ with shortest-path planner (ablates coordination coupling). \textbf{A1} no lag compensation ($\tilde G=\hat G_{j'}(t{-}\tau)$). \textbf{A2} un-conjugated fast-forward ($\Ad$ term dropped). \textbf{A3} $w_e\equiv1$. \textbf{A4} symmetric- vs generic-formation reference (feeds E3).
+
+\section{Metrics}
+M1 gauge-aligned load ATE (m, deg); M2 shape RMSE (deg); M3 ANEES on gauge complement (target $[0.8,1.3]$); M4 disagreement energy $D(t)=\sum_e w_e\|\Log(\hat G_i^{-1}\hat G_j)\|^2$ and its steady state $D_{\mathrm{ss}}$ (last 30\% of run); M5 measured cycle holonomy $\|\Log\prod_c(\text{applied transports})\|$; M6 online $\lambda_2(L_\F(\hat s))$; M7 information-per-energy Pareto point and docking success rate.
+
+\section{Experiment matrix (hypothesis $\to$ prediction $\to$ falsifier)}
+\textbf{E1 (Gauge theorem, Thm.~5.1 + Cor.~5.2).} No beacon: aligned error bounded, unaligned error drifts only along a 3-dim orbit; empirical covariance of $\{\Log(\hat G_jG^{-1})\}_j$ has numerical rank 3 across agents. Beacon window: full-rank collapse within $10$ s. \emph{Falsifier:} residual rank $>3$ ($\sigma_4/\sigma_3>0.1$) without beacon.
+\textbf{E2 (Contraction, Thm.~6.3).} Step-perturb all $\hat G_j$ by $\Exp(\delta)$, $\|\delta\|=0.5$; fitted decay rate of $\|e_\perp\|$ vs the frozen prediction $\mu(s)+\kappa\lambda_2(L_\F(s))-c_A$: agreement within $\pm25\%$ over a $4\times$ range of $\kappa$ and two topologies. \emph{Falsifier:} measured rate insensitive to $\kappa\lambda_2$ (slope of rate-vs-$\kappa\lambda_2$ $<0.5$).
+\textbf{E3 (Latency--curvature floor + symmetry protection, Thm.~7.2, Cor.~7.3).} Factorial $\tau\in\{0.05,\dots,1.6\}\times\{$generic, symmetric, near-symmetric $\epsilon{=}0.05\}$ formations, biases on. Prediction: $\log D_{\mathrm{ss}}$ vs $\log\tau$ slope $2.0\pm0.2$ (generic); symmetric curve suppressed $\ge10\times$ at $\tau=0.4$ s and slope-2 component below noise floor; near-symmetric intermediate $\propto\epsilon^2$. \emph{Falsifier:} symmetric $\approx$ generic within CI, or generic slope $<1.5$.
+\textbf{E4 (Maupertuis planner, Thm.~8.1).} Pareto of (energy used, terminal aligned error / integrated $\lambda_2$) for planner vs B5 vs a CRLB-potential baseline: deformed geodesic dominates (lower error at equal energy) on $\ge80\%$ of budget grid; refraction visible at a comm-loss interface. \emph{Falsifier:} shortest path Pareto-dominates.
+\textbf{E5 (Information wells, Def.~8.2).} Sweep $\lambda_2\uparrow\lambda_2^*(E)$: dwell time near $\arg\max\Phi$ grows superlinearly; transit time diverges as $(\lambda_2^*-\lambda_2)^{-\gamma}$, fit $\gamma$. \emph{Falsifier:} no dwell growth.
+\textbf{E6 (Scaling).} $N\in\{3,4,6,8\}\times$ topologies: $D_{\mathrm{ss}}$ and convergence rate vs $\lambda_2(\G)$ theory curves (ring $\propto1/N^2$, expander $\Theta(1)$).
+\textbf{E7 (Robustness).} (a) slack events during the turn --- filter re-lock time; (b) packet loss $p$ sweep; (c) quantization; (d) model mismatch: cable elasticity ($k=10^4$ N/m) and attachment offset $0.3$ m --- graceful degradation, ANEES stays $<3$.
+\textbf{E8 (End-to-end BHT).} 50 full transits per method: docking success, energy, min clearance. Headline table of the paper.
+
+\medskip\noindent\fbox{\parbox{0.97\textwidth}{\small
+\textbf{[Campaign outcomes, 2026-07 --- adjudicated against this pre-registration; frozen ledger docs/ral\_package.md]}\\
+\textbf{E1 --- MET.} $\dim\ker=3$, gauge section annihilated $\sim1.3\times10^{-15}$; one anchor collapses the kernel, $\lambda_{\min}$ becomes the rate. Numerics-invariance passed.\\
+\textbf{E2 --- MET (C6), with a refinement.} Rate-vs-$\kappa\lambda_2$ slope $1.403$, two topologies (falsifier $<0.5$ not met). But $\mu=-0.062$ at $\kappa=0$ (topology-independent, \emph{negative}): the measurement channel alone does not contract the gauge complement --- consensus ($\kappa\lambda_2$) does. Log-linear remainder tripped \emph{favorably} (C19, exponent $2.48$).\\
+\textbf{E3 --- SPLIT VERDICT.} The \emph{amplitude} object $\|\log\mathrm{Hol}\|$ passes: generic slope $1.999$/$2.000$, coefficient $1.0000$, switch-offs machine-zero. The \emph{closed-loop $D_{\mathrm{ss}}$ floor is a DIFFERENT object and its slope-2 prediction is FALSIFIED at these scales} (measured $1.08$--$1.10$, order 2 \emph{and} 1 excluded, both plants). Symmetric ``$\ge10\times$ at $\tau{=}0.4$'' TRIPS: robust suppression only $2.75\times\,[1.94,3.89]$ (large protection lives on the amplitude object: Tier-1 exact $0$, Drake $31\times$). Near-symmetric ``$\propto\epsilon^2$'' overturned: amplitude $\epsilon$-exponent $1.006$, $D_{\mathrm{ss}}$-excess $1.58$ (mixture).\\
+\textbf{E4, E5 --- NOT RUN.} Planner deferred (Q10); the Maupertuis/well/refraction branch is untested.\\
+\textbf{E6 --- MET (exploratory).} Connectivity suppresses the floor $\sim5\times$ at moderate $\tau$, $\le2\times$ at high $\tau$; single-anchor pin rate is $\lambda_2$-independent ($\rho{=}{+}0.04$), $D$ re-lock anti-orders ($\rho{=}{-}0.51$).\\
+\textbf{E7 --- PARTIAL.} Loss/jitter graceful ($+13\%$@$p{=}0.1$, $+45\%$@$p{=}0.3$); slack events scoped out (bilateral cables cannot slack --- validity-domain boundary, unilateral-cable plant is future work). ``ANEES $<3$'' NOT met: closes only at the $130$\,s horizon ($3.96$ under the widened $[0.8,5.0]$ gate) and does NOT transfer to $450$\,s transits ($159$--$229$). Every ANEES claim carries its horizon.\\
+\textbf{E8 --- RUN, spec unmet.} 50-transit scorecard: paper rule $>$ naive consensus $\gg$ dead-reckoning on $D$ and fleet-mean; the record's zero-latency all-to-all limit above all (a reference, not an oracle). Docking $<0.5$\,m met by $0\%$ of arms at plan-faithful acquisition (incl.\ the zero-latency limit); the decelerating-approach remedy improves fleet-mean median to $0.61$\,m ($17\%$ under spec) --- necessary, not sufficient; the residual is anchored-agent gain starvation.
+}}
+
+\section{Monte Carlo protocol}
+50 seeds per cell (pilot: 6); seeds logged; bootstrap $95\%$ CIs (2000 resamples); slope estimates by weighted LS on $\log$-means; Holm--Bonferroni within each E-family; power: distinguishing slope 2 vs 3 over 1.5 decades of $\tau$ with $\mathrm{sd}(\log D_{\mathrm{ss}})\le0.15$ requires $n\ge12$ per point --- satisfied. Report medians with IQR for heavy-tailed metrics (M5).
+
+\section{Implementation plan and reproducibility package}
+Reference implementation in NumPy (pilot, this session) $\to$ JAX-vectorized MC; config in YAML (one file per E-cell); unit tests are the verified identities V1--V6 of [ES] as regression tests plus: gauge-orbit invariance of M1, telescoping flatness at $\tau=0$, energy audit of the integrator ($<10^{-3}$ drift/rev). Deliverables: Dockerfile, pinned versions, seed manifests, one-command \texttt{make figures}. Runtime estimate: $12$k steps/run $\times$ 50 seeds $\times$ $\sim$60 cells $\approx$ 2 CPU-hours (NumPy), minutes (JAX).
+
+\section{Risk register}
+(i) slack chattering at the dogleg $\to$ hysteresis + turn-rate limit; (ii) broadside divergence $\to$ gain clip + $\lambda_2$ monitor with formation fallback; (iii) CI conservatism masking the $\kappa\lambda_2$ effect in E2 $\to$ report idealized-weight and CI variants side by side; (iv) alignment leakage inflating E1 $\to$ disjoint alignment/evaluation windows; (v) planner grid interpolation error in $\Phi$ $\to$ verify against direct $\lambda_2$ eval on 100 random shapes ($<2\%$).
+
+\section{Paper figure list}
+F1 BHT scenario map with formations; F2 E1 rank-3 gauge collapse and beacon pinning; F3 E2 rate-vs-$\kappa\lambda_2$ scatter with identity line; F4 E3 log-log floor with symmetry protection (companion to the project floor figure \texttt{fig5\_floor.png}, now closed loop); F5 E4 Pareto fronts + refracting trajectories over the $\Phi$ landscape; F6 E5 dwell-time divergence; F7 E6 scaling; F8 E8 headline table.
+\end{document}

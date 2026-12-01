@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,enumitem}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{assumption}{A\!\!}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\atan2}{atan2}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\Var}{Var}
+
+\title{\vspace{-1.5cm}Observer Formulation: Follower (Load) Pose from Leader (Boat) Pose\\
+\large under an intermittently slack cable}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\textbf{Problem.} Leader $=$ boat, pose $g_i=(x_i,y_i,\theta_i)\in SE(2)$, \emph{observed}. Follower $=$ load, pose $g_L=(x,y,\theta)$, \emph{to be estimated}. Cable of length $l$ connects them; it is inextensible and transmits force only when taut. The holonomic constraint of the earlier development is therefore replaced by the \emph{unilateral} constraint
+\begin{equation}
+\|p_L-p_i\|\le l,\qquad
+\boxed{\ 0\le T\ \perp\ \big(l-\|p_L-p_i\|\big)\ge 0\ }
+\label{eq:comp}
+\end{equation}
+($T$ = cable tension; complementarity: tension only at full extension). Note the role inversion relative to the preceding documents: there the load was the observed consensus point; here it is the hidden state.
+
+\section{Assumptions}
+
+\begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.2em]
+\item \emph{(Bodies.)} Planar rigid bodies; unicycle kinematics for both, Eq.~(1) of the companion derivation. Cable attached at the load's reference point and at the boat's tow point, offset $d_s\ge0$ astern along the boat's $-x$ body axis, $d_s$ known.
+\item \emph{(Cable.)} Massless, inextensible, length $l$; unilateral per \eqref{eq:comp}; tautening is inelastic (relative radial velocity annihilated at the taut event, restitution $0$). \emph{Alternative} A2$'$: stiff elastic cable, $T=k_c\max(0,\|\Delta\|-l)$, $k_c\gg$ (regularized, switch-free model; trades hybrid structure for stiffness).
+\item \emph{(Leader sensing/inputs.)} Boat pose measured, $y_g=g_i\boxplus n_g$, $n_g$ Gaussian in exponential coordinates; body velocity $(v_i,\eta_i)$ available from a Layer-0 boat filter or known commands; at the dynamic level the boat model and actuator commands $(f_i,\tau_i)$ are known with bounded error.
+\item \emph{(Follower model.)} Taut: heading weathervanes toward the cable, $\dot\theta=k_w\sin(\varphi-\theta)+w_\theta$, $k_w\ge0$; speed slaved by the constraint. Slack: drag-decaying speed $\dot v=-v/\tau_d+w_v$; heading random walk $\dot\theta=w_\theta$; no lateral slip.
+\item \emph{(Force channel --- at least one of, see Prop.~\ref{prop:neg}.)} (a) tow-point load cell measuring $T$; (b) swivel encoder measuring the cable direction in the boat frame; (c) boat dynamic residuals (longitudinal + yaw) with $d_s>0$, environmental wrench slowly varying or spectrally separable from tension.
+\item \emph{(Noise.)} Independent Wiener processes; Stratonovich convention for all manifold-valued states (invariance, Prop.~7.1 of the proofs companion); Gaussian measurement noises, wrapped for angles.
+\item \emph{(Mode structure.)} Modes $\chi\in\{\mathrm T,\mathrm S\}$ per \eqref{eq:comp}; guard detection with hysteresis $T_{\mathrm{on}}>T_{\mathrm{off}}>0$; finitely many switches on bounded intervals (no Zeno; enforced by hysteresis).
+\item \emph{(Initialization.)} Prior supported on $\{\|z\|\le l\}$; taut-mode prior supported on the circle $\{\|z\|=l\}$.
+\item \emph{(Regularity / operating regime.)} $v_i(t)$ bounded, piecewise $C^1$; in taut operation $|\sigma|,|\sigma_i|<\pi/2$ (towing regime; the singular circles $\cos\sigma=0$, $\cos\sigma_i=0$ enter only as conditioning limits).
+\end{enumerate}
+
+\section{Relative state, modes, unified output map}
+
+\begin{definition}[Boat-frame relative state]
+\begin{equation}
+z:=R(\theta_i)^\top(p_L-p_i)\in\R^2,\qquad \psi:=\theta-\theta_i\in S^1,\qquad r:=\|z\|.
+\label{eq:relstate}
+\end{equation}
+With $\varphi=\atan2(y_i-y,\,x_i-x)$ (load$\to$boat direction), $\sigma=\varphi-\theta$, $\sigma_i=\varphi-\theta_i$, $\zeta=\sigma_i-\sigma$ as before:
+\begin{equation}
+z\big|_{\mathrm{taut}}=-l(\cos\sigma_i,\ \sin\sigma_i)^\top,\qquad \psi=\zeta .
+\label{eq:tautz}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Mode-indexed state]
+\begin{equation}
+\xi_{\mathrm T}=(\sigma_i,\zeta)\in\T^2\quad(\text{$v$ slaved}),\qquad
+\xi_{\mathrm S}=(z,\psi,v)\in D_l\times S^1\times\R,\quad D_l=\{\|z\|\le l\}.
+\label{eq:modes}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Unified output map]
+In both modes the load-pose estimate is the $SE(2)$ composition
+\begin{equation}
+\boxed{\ p_L=p_i+R(\theta_i)\,z,\qquad \theta=\theta_i+\psi,\ }
+\label{eq:output}
+\end{equation}
+with $z$ given by \eqref{eq:tautz} in mode $\mathrm T$. Covariance of $g_L$ composes the boat-pose covariance (Layer 0) with the relative covariance through the $SE(2)$ adjoint.
+\end{proposition}
+\emph{Proof.} Invert \eqref{eq:relstate}. $\hfill\square$
+
+\section{Mode dynamics}
+
+\begin{proposition}[Slack dynamics]
+Under A1, A4, with $J=\begin{psmallmatrix}0&-1\\1&0\end{psmallmatrix}$ and $(v_i,\eta_i)$ from A3:
+\begin{equation}
+\dot z=-\eta_i Jz+v\begin{pmatrix}\cos\psi\\ \sin\psi\end{pmatrix}-\begin{pmatrix}v_i\\0\end{pmatrix}+w_z,\qquad
+\dot\psi=-\eta_i+w_\theta,\qquad
+\dot v=-\frac{v}{\tau_d}+w_v .
+\label{eq:slackdyn}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $\frac{\dd}{\dd t}\!\big[R^\top(p_L-p_i)\big]=\dot R^\top(p_L-p_i)+R^\top(\dot p_L-\dot p_i)$; $\dot R=\eta_iRJ\Rightarrow\dot R^\top=-\eta_iJR^\top$; $R^\top\dot p_L=v(\cos\psi,\sin\psi)^\top$, $R^\top\dot p_i=(v_i,0)^\top$. $\hfill\square$
+
+\begin{proposition}[Taut dynamics]
+Under A1--A4, on $\{|\sigma|<\pi/2\}$, with $\sigma=\sigma_i-\zeta$:
+\begin{equation}
+\boxed{\ \dot\sigma_i=-\frac{v_i}{l}\,\frac{\sin\zeta}{\cos\sigma}-\eta_i,\qquad
+\dot\zeta=k_w\sin\sigma-\eta_i+w_\theta,\qquad
+v=\frac{v_i\cos\sigma_i}{\cos\sigma}\ \ (\text{slaved}).\ }
+\label{eq:tautdyn}
+\end{equation}
+\end{proposition}
+\emph{Proof.} From the companion derivation, $\dot\varphi=\rho\sin\zeta$ with $v_i=\rho h=-\rho l\cos\sigma$, so $\rho=-v_i/(l\cos\sigma)$ and $\dot\sigma_i=\dot\varphi-\eta_i$ gives the first equation. $\dot\zeta=\dot\theta-\dot\theta_i$ with A4's weathervane gives the second. The slaving is $v\cos\sigma=v_i\cos\sigma_i$ (differentiated constraint $+$ both no-slip conditions). $\hfill\square$
+
+\begin{proposition}[Quasi-static tension model and the slack guard]
+With linear drag $D(v)=\gamma v$ (A4) and quasi-static force balance along the load heading, $T\cos\sigma=D(v)$:
+\begin{equation}
+T=\gamma\,\frac{v_i\cos\sigma_i}{\cos^2\sigma}\ \ge0
+\quad\Longleftrightarrow\quad
+\boxed{\ v_i\cos\sigma_i\ \ge\ 0\ }
+\label{eq:tension}
+\end{equation}
+--- taut mode is admissible exactly while the boat's velocity has a nonnegative component along the load$\to$boat direction (the boat \emph{recedes} from the load); the guard $\mathrm T\!\to\!\mathrm S$ fires when $v_i\cos\sigma_i<0$. (Exact dynamic-level tension: the multiplier formula of the proofs companion, Prop.~8.1.)
+\end{proposition}
+
+\section{Information structure}
+
+\begin{proposition}[Pose-only sensing is insufficient]\label{prop:neg}
+Suppose the boat state evolves independently of the load state (kinematic abstraction, exogenous inputs; no force feedback) and every output is a function of the boat state alone. Then any two load states are indistinguishable: the observability codistribution of $\xi_\chi$ is zero in both modes. The only load information available is the prior support $\{\|z\|\le l\}$.
+\end{proposition}
+\emph{Proof.} The output trajectory is a functional of the boat trajectory, which by hypothesis is the same for every load initial condition; hence identical outputs for all $\xi_\chi(0)$. $\hfill\square$
+
+\begin{remark}
+Prop.~\ref{prop:neg} is why A5 is \emph{necessary}, not optional. Two channels break it: (i) the \emph{force channel} (A5a--c): tension direction/magnitude, measured or reconstructed from boat dynamic residuals ($m_i\dot v_i-f_i=-T\cos\sigma_i+\cdot$, $J_i\dot\eta_i-\tau_i=d_sT\sin\sigma_i+\cdot$, requiring $d_s>0$ for the yaw channel); (ii) the \emph{event channel}: at an $\mathrm S\!\to\!\mathrm T$ impact the boat feels a jerk; the event time gives the exact range $r=l$, the jerk direction gives $\sigma_i$ at that instant --- discrete information even without a load cell.
+\end{remark}
+
+\begin{proposition}[Taut-mode algebraic observability with the direction channel]\label{prop:obs}
+Assume mode $\mathrm T$, A9, $v_i\neq0$, and continuous knowledge of $\sigma_i$ (swivel encoder or residual channel), hence of $\varphi=\theta_i+\sigma_i$ and its filtered derivative $\dot\varphi$. Then the remaining unknown is determined \emph{algebraically}:
+\begin{equation}
+\boxed{\ \tan\sigma=\frac{\sin\sigma_i+l\dot\varphi/v_i}{\cos\sigma_i}\ }\qquad
+v=\frac{v_i\cos\sigma_i}{\cos\sigma},\qquad
+p_L=p_i-l\begin{pmatrix}\cos\varphi\\ \sin\varphi\end{pmatrix},\qquad
+\theta=\varphi-\sigma,
+\label{eq:algobs}
+\end{equation}
+uniquely on $|\sigma|<\pi/2$. Conditioning degrades as $\sec\sigma_i$ (the division by $\cos\sigma_i$) and, through the slaving, as $\sec^2\sigma$: the same singular circles as in the propagation analysis.
+\end{proposition}
+\emph{Proof.} $\dot\varphi=\rho\sin\zeta=-\frac{v_i}{l}\frac{\sin(\sigma_i-\sigma)}{\cos\sigma}
+=-\frac{v_i}{l}\big(\sin\sigma_i-\cos\sigma_i\tan\sigma\big)$; solve for $\tan\sigma$. Uniqueness: $\tan$ is a bijection on $(-\pi/2,\pi/2)$. The rest is \eqref{eq:tautz}, the slaving of \eqref{eq:tautdyn}, and $\theta=\varphi-\sigma$. $\hfill\square$
+
+\begin{remark}
+No persistent excitation is required for \eqref{eq:algobs}: even in steady straight tow ($\dot\varphi=0$) it returns $\sigma=\sigma_i$ (the aligned equilibrium). Excitation matters only for A5c's separation of tension from the environmental wrench, and for robustness to weathervane-model mismatch.
+\end{remark}
+
+\section{The hybrid observer}
+
+\textbf{State.} $x=(\chi,\xi_\chi)$, $\chi\in\{\mathrm T,\mathrm S\}$, $\xi_\chi$ per \eqref{eq:modes}. Posterior $\pi_t(\chi,\dd\xi)$.
+
+\textbf{Recursion (formal).} Between measurements, mode-conditional Fokker--Planck with jump exchange,
+\begin{equation}
+\partial_t\pi_\chi=\mathcal L^*_\chi\pi_\chi
++\sum_{\chi'\neq\chi}\Big[\lambda_{\chi'\chi}\,K^*_{\chi'\chi}\pi_{\chi'}-\lambda_{\chi\chi'}\,\pi_\chi\Big],
+\qquad
+\pi_\chi\ \propto\ p(y_k\mid\chi,\xi)\,\pi_\chi\ \ \text{at }t_k,
+\label{eq:bayes}
+\end{equation}
+with state-dependent intensities concentrated on the guards: $\lambda_{\mathrm{TS}}$ where the tension estimate \eqref{eq:tension} crosses $T_{\mathrm{off}}$; $\lambda_{\mathrm{ST}}$ where $r\uparrow l$ with closing radial speed; reset kernels $K$ as below.
+
+\textbf{Guards and resets.}
+\begin{align}
+\mathrm S\!\to\!\mathrm T:\quad
+& z\mapsto l\,\frac{z}{\|z\|},\quad
+\sigma_i=\atan2(-z_2,-z_1),\quad \zeta=\psi,\quad
+\text{radial relative velocity}\mapsto0\ \text{(A2)};\nonumber\\
+& \text{event update: exact range }r=l\ \big(H_r=z^\top/r,\ R_r=\varepsilon_r^2\ \text{elasticity floor}\big);\quad
+\nabla_z\sigma_i=\tfrac{1}{r^2}(-z_2,\,z_1).
+\label{eq:resetST}\\[2pt]
+\mathrm T\!\to\!\mathrm S:\quad
+& z=-l(\cos\sigma_i,\sin\sigma_i)^\top,\quad \psi=\zeta,\quad
+v=\frac{v_i\cos\sigma_i}{\cos\sigma},\quad
+\Var(r)\ \text{initialized at }\varepsilon_r^2,\ \ T\mapsto0.
+\label{eq:resetTS}
+\end{align}
+Covariances map through the reset Jacobians ($\partial z/\partial\sigma_i=l(\sin\sigma_i,-\cos\sigma_i)^\top$ for \eqref{eq:resetTS}; $\nabla_z\sigma_i$ for \eqref{eq:resetST}); the radial variance is created/destroyed at the dimension change.
+
+\textbf{Measurement models.}
+\begin{equation}
+y_g=g_i\boxplus n_g\ \ (\text{Layer 0}),\qquad
+y_\phi=\sigma_i+\pi+n_\phi,\qquad
+y_T=\gamma\,\frac{v_i\cos\sigma_i}{\cos^2\sigma}+n_T,\qquad
+\begin{pmatrix}r_\parallel\\ r_{\mathrm{yaw}}\end{pmatrix}
+=\begin{pmatrix}-T\cos\sigma_i\\ d_sT\sin\sigma_i\end{pmatrix}+n_r,
+\label{eq:meas}
+\end{equation}
+the last row being the boat-residual channel of A5c (reconstructs the tension vector, hence $\sigma_i$ and $T$, when $d_s>0$). Boat-pose noise enters the relative dynamics \eqref{eq:slackdyn}--\eqref{eq:tautdyn} as input noise on $(v_i,\eta_i)$: inflate $Q\mapsto Q+B_u\Sigma_uB_u^\top$.
+
+\section{Implementable instantiations}
+
+\textbf{(a) Hybrid EKF / IMM.} Taut filter on $\T^2$: dynamics \eqref{eq:tautdyn}, Jacobian
+\begin{equation}
+A_{\mathrm T}=
+\begin{pmatrix}
+-\dfrac{v_i}{l}\sin\zeta\,\sec\sigma\tan\sigma & -\dfrac{v_i}{l}\cos\sigma_i\,\sec^2\sigma\\[6pt]
+k_w\cos\sigma & -k_w\cos\sigma
+\end{pmatrix},
+\qquad \sigma=\sigma_i-\zeta,
+\label{eq:AT}
+\end{equation}
+measurements $y_\phi$ ($H=[1\ 0]$), $y_T$ or the residual pair \eqref{eq:meas}; angle wrapping throughout. Slack filter on $(z,\psi,v)$: dynamics \eqref{eq:slackdyn}, Jacobian blocks $\partial\dot z/\partial z=-\eta_iJ$, $\partial\dot z/\partial\psi=v(-\sin\psi,\cos\psi)^\top$, $\partial\dot z/\partial v=(\cos\psi,\sin\psi)^\top$, $\partial\dot v/\partial v=-1/\tau_d$; \emph{support step}: truncate the posterior to $D_l$ (moment-matched truncated Gaussian along the radial direction whenever $\Pr(r>l)$ is non-negligible). Mode probabilities: likelihood ratio of the tension/residual channel against $T=0$, with hysteresis (A7).
+
+\textbf{(b) Rao--Blackwellized particle filter.} Particles over the mode path and over $z\in D_l$; per-particle (E)KF on the conditionally tractable remainder. Preferred when slack intervals are long: the disk-supported posterior becomes an annular, multimodal object that no single Gaussian represents, and \eqref{eq:comp} is enforced by construction.
+
+\textbf{(c) Moving-horizon estimation as an MPCC.} Over a horizon, minimize the weighted residuals of \eqref{eq:slackdyn}--\eqref{eq:tautdyn} and \eqref{eq:meas} subject to \eqref{eq:comp} as a complementarity constraint on $(T_k, l-r_k)$; solve with a Scholtes-type relaxation inside an SQP loop. This subsumes the mode logic into the optimizer (no explicit IMM), at the price of nonconvexity; it is the natural formulation when the estimator must share machinery with a complementarity-based planner.
+
+\section{Summary}
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{
+\textbf{Observer.} Layer 0: boat filter on $y_g$, outputs $(g_i,v_i,\eta_i)$ and, at the dynamic level, the residual tension vector \eqref{eq:meas}. Mode logic: complementarity \eqref{eq:comp} with hysteresis; $\mathrm T\!\to\!\mathrm S$ when $v_i\cos\sigma_i<0$ (tension \eqref{eq:tension} vanishing); $\mathrm S\!\to\!\mathrm T$ at $r\uparrow l$, with the impact supplying an exact range measurement and the jerk direction supplying $\sigma_i$ \eqref{eq:resetST}. Mode filters: taut torus filter \eqref{eq:tautdyn},\eqref{eq:AT}, algebraically observable from the direction channel \eqref{eq:algobs}; slack disk filter \eqref{eq:slackdyn} with support truncation (dead-reckoning $+$ set-membership --- the honest content of ``uncertainty from slackness''). Output: $g_L=g_i\cdot(z,\psi)$ \eqref{eq:output} with composed covariance. Structural facts: a force or event channel is \emph{necessary} (Prop.~\ref{prop:neg}); conditioning is limited by $\sec\sigma_i,\sec^2\sigma$ at the singular circles, consistent with the propagation analysis.
+}}
+\end{center}
+
+\end{document}

@@ -428,15 +428,28 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
-refs
+# Project-specific generated and local state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.python-version
+.venv/
+venv/
+.env
 
-.devcontainer
+# Generated working products; committed paper/results artifacts remain tracked
+/generated/latex-check/
 
-.github
+# Editor-local state
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/settings.json
 
-# paper-artifact outputs are versioned records (replay probes read their meta
-# JSONs) — un-ignore them from the .NET template's generic artifacts/ rule
-!tier1_sheaf/results/artifacts/
-!tier1_sheaf/results/artifacts/**
-!tier2_drake/results/s1/artifacts/
-!tier2_drake/results/s1/artifacts/**
+# Paper-artifact outputs are versioned records; replay probes read their metadata.
+!results/01_constraint_induced_sheaves/artifacts/
+!results/01_constraint_induced_sheaves/artifacts/**
+!results/02_blind_harbor_tase/s1/artifacts/
+!results/02_blind_harbor_tase/s1/artifacts/**

@@ -1,0 +1,2982 @@
+{
+ "meta": {
+  "driver": "simulations/tier2_drake/campaign/v19_obs_jacobian.py",
+  "dt_prop": 0.02,
+  "l": 12.0,
+  "n_agents": 5,
+  "tau_comms": 0.31,
+  "trajectory": "results/02_blind_harbor_tase/s1/hero_dogleg_series.npz (recorded dogleg, 450 s, 10 Hz truth log)",
+  "error_state": [
+   "xi_G.x",
+   "xi_G.y",
+   "xi_G.th",
+   "d_sigma",
+   "d_sigma_i",
+   "d_beta",
+   "d_b",
+   "d_m_v"
+  ],
+  "prior_sd": [
+   0.01,
+   0.01,
+   0.01,
+   0.2,
+   0.2,
+   0.01,
+   0.0001,
+   0.03
+  ],
+  "rank_rtol": 1e-09,
+  "R_direction": 0.00030461741978670857,
+  "R_fiducial": [
+   0.0025000000000000005,
+   0.0025000000000000005,
+   7.615435494667714e-05
+  ],
+  "note": "Jacobians are evaluated on the RECORDED TRUTH shape and body twist (noise-free); the filter's own operating point differs by the measured error, which is centimetre/milliradian scale and moves no rank. Section D re-runs the closed loop, where the Jacobian is evaluated at the estimate as the filter does."
+ },
+ "A_jacobian_audit": {
+  "operating_points": 22505,
+  "underway_from_s": 20.0,
+  "operating_points_underway": 21505,
+  "exact_vs_shipped_retained_blocks_maxabs": 5.3054761928452376e-08,
+  "exact_vs_shipped_aux_columns_maxabs": 0.00020200156526120616,
+  "analytic_vs_finite_difference_maxabs": 5.167208027613297e-06,
+  "surge_v_underway": {
+   "mean": 0.4938658639631617,
+   "median": 0.5150039173039632,
+   "p05": 0.237473922972751,
+   "p95": 0.7093202071923341,
+   "min": 0.1757335363355739,
+   "max": 0.7646527293060436
+  },
+  "yaw_rate_abs_underway": {
+   "mean": 0.0038451954660291654,
+   "median": 0.0019259618256680224,
+   "p05": 0.00014458301494187,
+   "p95": 0.019780863467309725,
+   "min": 2.742446586089529e-07,
+   "max": 0.02673486840434108
+  },
+  "fro_shape_pose_block": {
+   "mean": 0.018927832119390017,
+   "median": 0.018875130102724087,
+   "p05": 0.015585189033308066,
+   "p95": 0.021422122397025727,
+   "min": 0.0,
+   "max": 0.025763407013471074
+  },
+  "fro_shape_pose_block_underway": {
+   "mean": 0.019246476518377586,
+   "median": 0.018957987320682636,
+   "p05": 0.01766470226576321,
+   "p95": 0.021440557432099352,
+   "min": 0.012796681609452918,
+   "max": 0.025763407013471074
+  },
+  "norm_beta_column": {
+   "mean": 0.009736678480435178,
+   "median": 0.010284947577690887,
+   "p05": 0.004623596418968469,
+   "p95": 0.014162456049754836,
+   "min": 0.0,
+   "max": 0.015293054586120873
+  },
+  "norm_beta_column_underway": {
+   "mean": 0.009877317279263234,
+   "median": 0.010300078346079265,
+   "p05": 0.00474947845945502,
+   "p95": 0.014186404143846684,
+   "min": 0.0035146707267114776,
+   "max": 0.015293054586120873
+  },
+  "norm_gyrobias_column_underway": {
+   "mean": 0.24083189157584595,
+   "median": 0.2408318915758459,
+   "p05": 0.2408318915758459,
+   "p95": 0.24083189157584592,
+   "min": 0.24083189157584586,
+   "max": 0.24083189157584595
+  },
+  "norm_mv_column_underway": {
+   "mean": 0.02,
+   "median": 0.02,
+   "p05": 0.02,
+   "p95": 0.02,
+   "min": 0.019999999999999997,
+   "max": 0.020000000000000004
+  },
+  "ratio_shapepose_over_beta_underway": {
+   "mean": 2.174170728361267,
+   "median": 1.8655151342475853,
+   "p05": 1.420340673585291,
+   "p95": 3.826736385871715,
+   "min": 1.4141891472165147,
+   "max": 4.615993809190525
+  },
+  "ratio_shapepose_over_gyrobias_underway": {
+   "mean": 0.07991664389812027,
+   "median": 0.07871875770536038,
+   "p05": 0.07334868380668767,
+   "p95": 0.08902706901401809,
+   "min": 0.053135328239627355,
+   "max": 0.10697672490504576
+  },
+  "fraction_shapepose_exceeds_beta_underway": 1.0,
+  "fraction_shapepose_exceeds_gyrobias_underway": 0.0,
+  "shape_pose_sv1_underway": {
+   "mean": 0.019235289091186457,
+   "median": 0.018955248498240422,
+   "p05": 0.017656530709698134,
+   "p95": 0.021427578537790676,
+   "min": 0.012762766112729694,
+   "max": 0.025751554629612722
+  },
+  "shape_pose_sv2_underway": {
+   "mean": 0.00035624315777335385,
+   "median": 0.0001554226644365718,
+   "p05": 7.659005124950434e-06,
+   "p95": 0.0015002229669316422,
+   "min": 1.9972564608539323e-08,
+   "max": 0.003177168757315881
+  },
+  "shape_pose_sv2_over_sv1_underway": {
+   "mean": 0.018663315255971105,
+   "median": 0.008105267017880542,
+   "p05": 0.00041323288259457845,
+   "p95": 0.08061702147657625,
+   "min": 1.0914961417209336e-06,
+   "max": 0.19433228268287753
+  },
+  "shape_ode_Phi43_abs_underway": {
+   "mean": 0.0008343597526514069,
+   "median": 0.0008781447513594998,
+   "p05": 0.0004081161464331018,
+   "p95": 0.0012057791702602128,
+   "min": 0.00015432198574583111,
+   "max": 0.0013117906760840015
+  },
+  "broadside_guard_fraction": 0.0,
+  "identities": {
+   "beta_column": "||Phi[:3,5]|| = dt |zeta_x| EXACTLY (Ad_m's first column is a unit vector), so this column is the surge speed",
+   "mv_column": "||Phi[:3,7]|| = dt EXACTLY",
+   "gyro_column": "||Phi[:3,6]|| = dt sqrt(1 + l^2) = 0.2408 at l = 12 m, EXACTLY -- the cable lever dominates every other column"
+  },
+  "note": "Phi[:3,3:5] is IDENTICALLY ZERO in the shipped code; the values reported here are the true block it should carry."
+ },
+ "C_excitation": {
+  "bins": [
+   {
+    "omega_lo": 0.0,
+    "omega_hi": 0.0025,
+    "n": 12909,
+    "omega_median": 0.0008577193724753654,
+    "sv2_median": 5.046359297263896e-05,
+    "sv2_over_dt_l_omega_median": 0.39955228185500113
+   },
+   {
+    "omega_lo": 0.0025,
+    "omega_hi": 0.005,
+    "n": 6164,
+    "omega_median": 0.0038259242078725574,
+    "sv2_median": 0.0004252677280090439,
+    "sv2_over_dt_l_omega_median": 0.475042054240002
+   },
+   {
+    "omega_lo": 0.005,
+    "omega_hi": 0.01,
+    "n": 1343,
+    "omega_median": 0.005550760010290541,
+    "sv2_median": 0.0005489699615366823,
+    "sv2_over_dt_l_omega_median": 0.4179091089793269
+   },
+   {
+    "omega_lo": 0.01,
+    "omega_hi": 0.02,
+    "n": 1029,
+    "omega_median": 0.015813944917965374,
+    "sv2_median": 0.0014196032254409534,
+    "sv2_over_dt_l_omega_median": 0.43145194872860326
+   },
+   {
+    "omega_lo": 0.02,
+    "omega_hi": 0.04,
+    "n": 1060,
+    "omega_median": 0.023282586632038246,
+    "sv2_median": 0.0023799955102458276,
+    "sv2_over_dt_l_omega_median": 0.44515546553601315
+   }
+  ],
+  "corr_sv2_vs_dt_l_omega": 0.8755233740700946,
+  "sv2_at_zero_yaw_rate": 2.4532694666933983e-18,
+  "note": "sigma_2(Phi[:3,3:5]) is the second shape direction's reach into the pose block. The closed form gives sigma_2 == 0 identically at omega = 0 with zero sway; the sweep measures how it grows."
+ },
+ "B_gramian": {
+  "full_transit_0_450s|shipped|direction": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shipped",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 5,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 5,
+   "sv_max": 1087.11098145692,
+   "sv_at_rank": 1087.11098145692,
+   "sv_first_null": 1.1203534319396574e-13,
+   "sv_gap_decades": 15.986918833937207,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1.1203534319396574e-13,
+    1.0867407646530942e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0525690638700457e-13
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shipped|direction+fusion": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shipped",
+   "channels": "direction+fusion",
+   "fusion_model": "consensus",
+   "network_rank": 35,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 33,
+   "sv_max": 54194.930046034184,
+   "sv_at_rank": 0.44044764359544913,
+   "sv_first_null": 4.220688090631552e-12,
+   "sv_gap_decades": 11.018511031918779,
+   "gauge_information_norm": 3694.0740323340456,
+   "singular_values": [
+    54194.930046034184,
+    37081.28196616229,
+    25475.58991771539,
+    19978.37464836027,
+    14743.90068356116,
+    7617.238224977115,
+    6202.280783528006,
+    5524.943231520762,
+    3331.650375706907,
+    2006.2366914698275,
+    1313.817540602375,
+    1087.1109814569206,
+    1087.1109814569206,
+    1087.1109814569202,
+    1087.11098145692,
+    1087.11098145692,
+    1018.208555782139,
+    918.5659085961024,
+    579.5363573837978,
+    373.677128972598,
+    224.53818686880993,
+    193.62514681928874,
+    111.21508591340954,
+    71.18537235087048,
+    50.621017470628765,
+    25.17777171995875,
+    22.66703299678934,
+    17.208932312615573,
+    13.75967645252311,
+    8.548342469766048,
+    8.332930459479739,
+    5.329822703901054,
+    5.312126701423873,
+    0.8782173093019792,
+    0.44044764359544913,
+    4.220688090631552e-12,
+    4.220688090631552e-12,
+    4.220688090631552e-12,
+    4.220688090631552e-12,
+    4.08416653803038e-12
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shipped|direction+fusion+fiducial": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 35,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 35,
+   "sv_max": 54194.98056925828,
+   "sv_at_rank": 1.513527041858132,
+   "sv_first_null": 4.268415729771027e-12,
+   "sv_gap_decades": 11.549723473128287,
+   "gauge_information_norm": 3747.6775619760338,
+   "singular_values": [
+    54194.98056925828,
+    37089.771244989526,
+    25666.59449539535,
+    20310.731303928675,
+    15233.941540114462,
+    7731.249948805001,
+    6230.757908663953,
+    5729.593651613911,
+    3410.303280523553,
+    2191.3218663288944,
+    1350.938534152676,
+    1087.1109814569209,
+    1087.1109814569202,
+    1087.1109814569202,
+    1087.1109814569197,
+    1087.1109814569193,
+    1062.451286961949,
+    951.991576485101,
+    650.9497045724885,
+    466.09120204381645,
+    279.12064458218225,
+    240.08621620935946,
+    189.73234606243824,
+    103.96854804792527,
+    57.53408220078743,
+    28.740696245598038,
+    26.72452932901937,
+    19.031932675618933,
+    15.207269548588288,
+    8.99985955060692,
+    8.578881764830882,
+    5.780889215236044,
+    5.3986130055241,
+    2.244224015436385,
+    1.513527041858132,
+    4.268415729771027e-12,
+    4.262578623536912e-12,
+    4.262578623536912e-12,
+    4.262578623536912e-12,
+    9.414694035165153e-13
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_ss|direction": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_ss",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 10,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 10,
+   "sv_max": 244606.6510812591,
+   "sv_at_rank": 390.72425574955525,
+   "sv_first_null": 2.4999064566674367e-11,
+   "sv_gap_decades": 13.193946614378135,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    244606.6510812591,
+    235610.5071643896,
+    113314.90569716846,
+    92017.70382712492,
+    31402.574254539348,
+    1596.5724573580399,
+    1252.2902101344666,
+    648.3074067450863,
+    501.5715371016294,
+    390.72425574955525,
+    2.4999064566674367e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.343692829310261e-11,
+    2.3436389912485295e-11,
+    2.361459161917852e-12
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 2,
+     "unobservable_dim": 6,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 2,
+     "unobservable_dim": 6,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 2,
+     "unobservable_dim": 6,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 2,
+     "unobservable_dim": 6,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 2,
+     "unobservable_dim": 6,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_ss|direction+fusion": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_ss",
+   "channels": "direction+fusion",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 38,
+   "sv_max": 244606.65108125895,
+   "sv_at_rank": 0.440447643595548,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3694.0740323340488,
+   "singular_values": [
+    244606.65108125895,
+    235610.50716438922,
+    113314.9056971685,
+    92017.70382712493,
+    54194.930046034155,
+    37081.281966162256,
+    31402.57425453936,
+    25475.589917715446,
+    19978.374648360266,
+    14743.90068356125,
+    7617.238224977135,
+    6202.28078352803,
+    5524.943231520786,
+    3331.650375706912,
+    2006.2366914698266,
+    1596.5724573580019,
+    1313.8175406023745,
+    1252.2902101344512,
+    1018.2085557821555,
+    918.5659085960953,
+    648.3074067450763,
+    579.5363573838122,
+    501.5715371016657,
+    390.72425574958464,
+    373.67712897259037,
+    224.53818686881476,
+    193.62514681929693,
+    111.21508591340664,
+    71.18537235088147,
+    50.62101747063561,
+    25.177771719963182,
+    22.667032996787576,
+    17.208932312613786,
+    13.759676452524301,
+    8.548342469765776,
+    8.332930459480652,
+    5.329822703900924,
+    5.312126701423576,
+    0.8782173093019716,
+    0.440447643595548
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_ss|direction+fusion+fiducial": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_ss",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 40,
+   "sv_max": 244606.65108125895,
+   "sv_at_rank": 1.5135270418575437,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3747.677561976035,
+   "singular_values": [
+    244606.65108125895,
+    235610.50716438927,
+    113314.90569716846,
+    92017.7038271248,
+    54194.98056925827,
+    37089.77124498952,
+    31402.57425453936,
+    25666.59449539536,
+    20310.731303928642,
+    15233.941540114432,
+    7731.249948804996,
+    6230.757908663983,
+    5729.593651613897,
+    3410.3032805235625,
+    2191.321866328886,
+    1596.5724573580103,
+    1350.9385341526677,
+    1252.2902101344953,
+    1062.4512869619757,
+    951.9915764850987,
+    650.9497045724861,
+    648.3074067451007,
+    501.57153710164755,
+    466.0912020438088,
+    390.7242557495924,
+    279.1206445821889,
+    240.08621620935915,
+    189.73234606243236,
+    103.96854804791921,
+    57.534082200810836,
+    28.740696245597324,
+    26.72452932901808,
+    19.031932675616737,
+    15.20726954858954,
+    8.99985955060795,
+    8.57888176483093,
+    5.780889215235878,
+    5.398613005524464,
+    2.244224015436075,
+    1.5135270418575437
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_full|direction": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_full",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 25,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 20,
+   "sv_max": 246310.54418566005,
+   "sv_at_rank": 0.5029637569879475,
+   "sv_first_null": 1.0938386626000686e-10,
+   "sv_gap_decades": 9.662583421608561,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    246310.54418566005,
+    242425.08892774524,
+    116336.6201524146,
+    92105.82779114564,
+    31524.327927091137,
+    1648.0514650779603,
+    1270.6512685778946,
+    702.3546053544119,
+    503.21171558894497,
+    426.3613971525701,
+    156.25867018502208,
+    109.28301727396742,
+    100.16615842543591,
+    51.08790761996238,
+    37.3102314803764,
+    6.677129978096939,
+    6.1948170195819,
+    2.5008391944785973,
+    2.3393777326987495,
+    1.88125269243363,
+    0.9054090070464658,
+    0.7553798808169033,
+    0.6397585835389389,
+    0.5244299652060169,
+    0.5029637569879475,
+    1.0938386626000686e-10,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.4185005277919772e-11
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_full|direction+fusion": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_full",
+   "channels": "direction+fusion",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 38,
+   "sv_max": 246360.63740561955,
+   "sv_at_rank": 0.44104920290088423,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3694.0740323340515,
+   "singular_values": [
+    246360.63740561955,
+    242510.73593044313,
+    116396.49968710353,
+    92134.15416413534,
+    53958.60327728789,
+    36771.66271663569,
+    31550.977929824247,
+    24989.850706692545,
+    19820.887839667255,
+    14508.263156674097,
+    7601.293161090202,
+    6199.2833157366995,
+    5498.7387445556315,
+    3330.5437682594716,
+    2007.3998573786691,
+    1593.7951933500758,
+    1314.82262280027,
+    1251.2730802394103,
+    1017.6350245442924,
+    918.5007073278998,
+    648.5458360467456,
+    579.0755001594868,
+    501.56955199577635,
+    391.3881134377101,
+    373.00232250500653,
+    224.66194291886146,
+    193.6767369470025,
+    112.23359623654714,
+    71.70865452319032,
+    50.95372939822123,
+    25.253895291816495,
+    22.691204948907245,
+    17.284768658563472,
+    13.793634529067733,
+    8.549959933227157,
+    8.347201048838095,
+    5.333899795497893,
+    5.314087610341404,
+    0.8930888831082666,
+    0.44104920290088423
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_ode_full|direction+fusion+fiducial": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_ode_full",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 40,
+   "sv_max": 246360.63740562787,
+   "sv_at_rank": 1.5141171152098767,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3747.6775619760397,
+   "singular_values": [
+    246360.63740562787,
+    242510.73599479735,
+    116404.77643351394,
+    92134.15416414077,
+    53958.640399464384,
+    36778.74674855776,
+    31551.613486452236,
+    25175.45296959898,
+    20133.89270588603,
+    14988.247016582207,
+    7714.9889538830075,
+    6227.985635102444,
+    5706.614020371049,
+    3409.5591089738364,
+    2190.970481448277,
+    1594.5955520116336,
+    1351.401182535432,
+    1251.6776766400847,
+    1061.6815093126074,
+    951.920144816887,
+    653.6843135819912,
+    645.2677337418576,
+    501.5769401458996,
+    466.042702070814,
+    390.63216829789803,
+    279.14204884004164,
+    240.15914711063022,
+    190.00152242424792,
+    104.38165792720714,
+    57.747956608759495,
+    28.751076684363312,
+    26.750111714879708,
+    19.0517635285481,
+    15.230074061420883,
+    9.000542947651216,
+    8.579939877406376,
+    5.781904426485997,
+    5.398984125791651,
+    2.257282847733543,
+    1.5141171152098767
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_pose|direction": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_pose",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 5,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 5,
+   "sv_max": 1087.11098145692,
+   "sv_at_rank": 1087.11098145692,
+   "sv_first_null": 1.1203534319396574e-13,
+   "sv_gap_decades": 15.986918833937207,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1087.11098145692,
+    1.1203534319396574e-13,
+    1.0867407646530942e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0862420777426918e-13,
+    1.0525690638700457e-13
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_pose|direction+fusion": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_pose",
+   "channels": "direction+fusion",
+   "fusion_model": "consensus",
+   "network_rank": 39,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 37,
+   "sv_max": 219311.50274263535,
+   "sv_at_rank": 0.4101466221437954,
+   "sv_first_null": 2.797522973472433e-05,
+   "sv_gap_decades": 4.166165477495794,
+   "gauge_information_norm": 3694.0740323340515,
+   "singular_values": [
+    219311.50274263535,
+    156555.66794864237,
+    127251.29664162375,
+    110166.97941752085,
+    91780.54131547589,
+    29035.90398120497,
+    21053.80622362639,
+    18490.951475400892,
+    9128.18964637936,
+    3057.359697187627,
+    2346.723475761152,
+    1914.3390488676444,
+    1836.5977359554995,
+    1668.6341297453223,
+    1436.0670503129334,
+    1294.0037424314603,
+    1271.2203324612606,
+    994.6170151305241,
+    875.8441736878947,
+    385.54057098329446,
+    372.1292485399088,
+    192.9841740905791,
+    179.14818753465593,
+    176.67464411318312,
+    114.06844109652545,
+    112.71270451937686,
+    100.0635351785142,
+    66.79848972849568,
+    41.321866162534235,
+    24.394293794335237,
+    21.93464013327786,
+    16.461811002376994,
+    11.928072900076385,
+    8.111844119491117,
+    7.928228091392138,
+    5.284288674638085,
+    5.078572357807775,
+    0.5385666039848395,
+    0.4101466221437954,
+    2.797522973472433e-05
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|shape_pose|direction+fusion+fiducial": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "shape_pose",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 40,
+   "sv_max": 221892.68056581938,
+   "sv_at_rank": 1.4974046510792152,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3747.6775619760288,
+   "singular_values": [
+    221892.68056581938,
+    156565.07154925502,
+    128973.53902058867,
+    110175.92017101588,
+    92243.56534919038,
+    29075.791339948737,
+    21121.325437242383,
+    18529.493929452048,
+    10372.282721893798,
+    3164.0739831259693,
+    2655.6376414153588,
+    2332.6066634587664,
+    1956.4441140351635,
+    1715.030763872972,
+    1562.082695909002,
+    1340.3073305489027,
+    1301.0549710284317,
+    1046.976998251507,
+    943.3006897899016,
+    554.4057720130395,
+    418.6997396383786,
+    209.51178690821467,
+    193.8591328835011,
+    180.30512164629042,
+    171.34038087294266,
+    120.4541116445566,
+    111.71820329111539,
+    99.72179887622586,
+    47.75065485148917,
+    28.089238351229202,
+    26.38335890800491,
+    22.610114665584153,
+    18.61521683109244,
+    14.186784759735444,
+    8.816092079928849,
+    8.214011908737119,
+    5.726160882500218,
+    5.3101664339246435,
+    2.083335793008965,
+    1.4974046510792152
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|restored|direction": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "restored",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 25,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 20,
+   "sv_max": 246310.54418566005,
+   "sv_at_rank": 0.5029637569879475,
+   "sv_first_null": 1.0938386626000686e-10,
+   "sv_gap_decades": 9.662583421608561,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    246310.54418566005,
+    242425.08892774524,
+    116336.6201524146,
+    92105.82779114564,
+    31524.327927091137,
+    1648.0514650779603,
+    1270.6512685778946,
+    702.3546053544119,
+    503.21171558894497,
+    426.3613971525701,
+    156.25867018502208,
+    109.28301727396742,
+    100.16615842543591,
+    51.08790761996238,
+    37.3102314803764,
+    6.677129978096939,
+    6.1948170195819,
+    2.5008391944785973,
+    2.3393777326987495,
+    1.88125269243363,
+    0.9054090070464658,
+    0.7553798808169033,
+    0.6397585835389389,
+    0.5244299652060169,
+    0.5029637569879475,
+    1.0938386626000686e-10,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.420506815881027e-11,
+    2.4185005277919772e-11
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    }
+   ]
+  },
+  "full_transit_0_450s|restored|direction+fusion": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "restored",
+   "channels": "direction+fusion",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 38,
+   "sv_max": 489936.45977791573,
+   "sv_at_rank": 0.4167441331091693,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3694.0740323340437,
+   "singular_values": [
+    489936.45977791573,
+    447368.40297509165,
+    362042.5263819355,
+    268775.7636212844,
+    214069.75358066685,
+    70474.26019494215,
+    41015.12853450487,
+    29104.33968249182,
+    21582.294968024784,
+    15829.008691465317,
+    9328.316871298308,
+    7488.796275031196,
+    5998.268717151717,
+    3393.843656687181,
+    1916.6407364953309,
+    1701.9660139618431,
+    1268.2388305536347,
+    1109.9190667249395,
+    1074.8512710866391,
+    561.9582152622734,
+    460.89942931623193,
+    335.61357326605935,
+    312.9021745205229,
+    296.14272446209407,
+    235.4480784669843,
+    178.6395622080315,
+    129.61352025711582,
+    97.1535059881592,
+    64.14943886217816,
+    41.6101564115553,
+    24.22868039932766,
+    21.305666926403518,
+    16.04788833004305,
+    11.6869599061775,
+    8.2689024214748,
+    7.9093672987799994,
+    5.262061233193144,
+    5.092753960165772,
+    0.6513178950800174,
+    0.4167441331091693
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "full_transit_0_450s|restored|direction+fusion+fiducial": {
+   "window_s": [
+    0.0,
+    450.0
+   ],
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 40,
+   "sv_max": 489960.0033503676,
+   "sv_at_rank": 1.493729261845864,
+   "sv_first_null": 0.0,
+   "sv_gap_decades": null,
+   "gauge_information_norm": 3747.6775619760288,
+   "singular_values": [
+    489960.0033503676,
+    448253.0352730038,
+    367781.240529123,
+    270677.39006851765,
+    216720.71081999046,
+    74029.90156723767,
+    42195.59263535837,
+    29440.942410288826,
+    21608.770325816007,
+    15857.956767341506,
+    9584.685389453118,
+    7529.473806949011,
+    6309.107703074983,
+    3485.3028952507902,
+    2354.7242894139254,
+    1877.374640186373,
+    1673.8971857981624,
+    1149.0491609140265,
+    1101.8596463934944,
+    580.2290309936753,
+    471.3113474957466,
+    372.46581045141477,
+    336.631731928445,
+    303.8603946151205,
+    269.4063111075893,
+    193.46539188044986,
+    177.81204838041748,
+    145.5757528198104,
+    93.15682798350126,
+    47.58075818814258,
+    27.356823630962825,
+    25.61424412913145,
+    18.1169413383397,
+    14.243364023286981,
+    8.851304980157384,
+    8.26260142887932,
+    5.746606802623228,
+    5.302866888439723,
+    2.114217261855201,
+    1.493729261845864
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "leg1_straight_100_160s|shipped|direction": {
+   "window_s": [
+    100.0,
+    160.0
+   ],
+   "phi": "shipped",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 5,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 5,
+   "sv_max": 396.9568047036903,
+   "sv_at_rank": 396.9568047036903,
+   "sv_first_null": 4.133301343745369e-14,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    4.133301343745369e-14,
+    4.132229351133959e-14,
+    4.113957851134315e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.8225318377607863e-14,
+    3.8046427195451175e-14,
+    3.8040437193244976e-14
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    }
+   ]
+  },
+  "leg1_straight_100_160s|shipped|direction+fusion+fiducial": {
+   "window_s": [
+    100.0,
+    160.0
+   ],
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 35,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 31,
+   "sv_max": 2849.566559597643,
+   "sv_at_rank": 0.2766041326244466,
+   "sv_first_null": 1.770164800366446e-13,
+   "gauge_information_norm": 41.73340596073903,
+   "singular_values": [
+    2849.566559597643,
+    2072.61274182625,
+    1436.8341978824485,
+    1094.2158374828819,
+    628.4083479916636,
+    396.95680470369035,
+    396.9568047036903,
+    396.9568047036903,
+    396.95680470369007,
+    396.9568047036899,
+    203.222846423546,
+    156.34536574889603,
+    131.42951384084157,
+    59.837071109587086,
+    33.99905069219231,
+    26.093334857224253,
+    23.5678964380959,
+    18.861801508749437,
+    15.125470028862749,
+    14.90400732271264,
+    13.751638209225503,
+    9.47210736512292,
+    9.410442431810703,
+    4.279295697022194,
+    3.9027003860404053,
+    3.6914723691218443,
+    2.4980078388607603,
+    2.317525386606214,
+    1.937843347887994,
+    1.282232157974869,
+    1.0586803756971959,
+    0.9810679610353668,
+    0.6276579817385534,
+    0.47198060841075173,
+    0.2766041326244466,
+    1.770164800366446e-13,
+    1.770164800366446e-13,
+    1.770164800366446e-13,
+    1.770164800366446e-13,
+    1.770164800366446e-13
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   ]
+  },
+  "leg1_straight_100_160s|restored|direction": {
+   "window_s": [
+    100.0,
+    160.0
+   ],
+   "phi": "restored",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 25,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 11,
+   "sv_max": 853.4196328963566,
+   "sv_at_rank": 0.0003374517961423089,
+   "sv_first_null": 8.348733534676298e-14,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    853.4196328963566,
+    803.2416847646016,
+    795.9393852701572,
+    522.1326007722757,
+    513.295149408918,
+    217.8675377718083,
+    210.96888954045605,
+    194.54678562023716,
+    193.93591857645507,
+    174.7353141673974,
+    2.056179905306584,
+    0.8749158144806749,
+    0.46954549880631263,
+    0.33285568263158893,
+    0.19667182385729123,
+    0.014788858883059215,
+    0.008094824859099785,
+    0.007769781158560259,
+    0.007175395472282452,
+    0.0038761347724126827,
+    0.0025810677015581495,
+    0.0015007470036002848,
+    0.001136666406397189,
+    0.0007796389841076559,
+    0.0003374517961423089,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.348733534676298e-14,
+    8.290465532669336e-14,
+    1.1945557965853563e-14
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    }
+   ]
+  },
+  "leg1_straight_100_160s|restored|direction+fusion+fiducial": {
+   "window_s": [
+    100.0,
+    160.0
+   ],
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 35,
+   "sv_max": 5815.425817199953,
+   "sv_at_rank": 0.27116763552171214,
+   "sv_first_null": 0.0,
+   "gauge_information_norm": 41.73340596073905,
+   "singular_values": [
+    5815.425817199953,
+    5715.102542241829,
+    4043.602539047666,
+    3585.8896986592213,
+    2794.843043262675,
+    2018.4737653568886,
+    1327.0937204768645,
+    1082.588177500057,
+    1041.0257285294194,
+    489.8190049442739,
+    466.6743748997388,
+    347.99822502661374,
+    326.146959068872,
+    261.56984725336247,
+    90.84616332164947,
+    72.6758077865463,
+    71.89717135128119,
+    47.401890280167954,
+    45.65292109244124,
+    16.667168764192855,
+    16.15437771798358,
+    15.873329928652385,
+    15.088424798436236,
+    14.523424486598728,
+    10.57165034305592,
+    9.932058806177452,
+    9.328465467422976,
+    9.2806891939124,
+    3.856570147320194,
+    3.7053652275732323,
+    2.695534454386636,
+    2.4725020355108245,
+    2.3074806006036397,
+    1.9233234647741395,
+    1.1358191025542284,
+    0.9396185268989616,
+    0.7666050027068938,
+    0.5797882118352532,
+    0.4625843574928188,
+    0.27116763552171214
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  },
+  "turn_190_250s|shipped|direction": {
+   "window_s": [
+    190.0,
+    250.0
+   ],
+   "phi": "shipped",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 5,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 5,
+   "sv_max": 396.9568047036903,
+   "sv_at_rank": 396.9568047036903,
+   "sv_first_null": 4.133301343745369e-14,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    396.9568047036903,
+    4.133301343745369e-14,
+    4.132229351133959e-14,
+    4.113957851134315e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.9663952592730173e-14,
+    3.8225318377607863e-14,
+    3.8046427195451175e-14,
+    3.8040437193244976e-14
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 1,
+     "unobservable_dim": 7,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th",
+      "d_sigma",
+      "d_beta",
+      "d_b",
+      "d_m_v"
+     ]
+    }
+   ]
+  },
+  "turn_190_250s|shipped|direction+fusion+fiducial": {
+   "window_s": [
+    190.0,
+    250.0
+   ],
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 35,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 33,
+   "sv_max": 2561.56745288608,
+   "sv_at_rank": 0.5975402594898162,
+   "sv_first_null": 2.308545900450745e-13,
+   "gauge_information_norm": 42.18336280888209,
+   "singular_values": [
+    2561.56745288608,
+    2059.1036961288787,
+    1446.7164103551597,
+    1084.442811511121,
+    666.7222595937002,
+    396.9568047036906,
+    396.9568047036905,
+    396.95680470369047,
+    396.9568047036904,
+    396.9568047036902,
+    231.70549120412497,
+    180.73821936997692,
+    132.99809753947963,
+    60.01281257917759,
+    33.293279685974085,
+    27.71366142717656,
+    26.555284065169666,
+    21.320026651379372,
+    19.42618955880201,
+    15.834882993942259,
+    14.90839231154552,
+    12.074430450061062,
+    10.590003523008209,
+    8.429380954087303,
+    7.131032639834286,
+    5.922295113336746,
+    4.569334290721552,
+    4.307572527355908,
+    3.6147529967200676,
+    3.282005805041494,
+    2.4197727808441307,
+    2.249262384219422,
+    1.6828173103666182,
+    0.9654119134120664,
+    0.5975402594898162,
+    2.308545900450745e-13,
+    2.308545900450745e-13,
+    2.308545900450745e-13,
+    2.308545900450745e-13,
+    2.3085459004507434e-13
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   ]
+  },
+  "turn_190_250s|restored|direction": {
+   "window_s": [
+    190.0,
+    250.0
+   ],
+   "phi": "restored",
+   "channels": "direction",
+   "fusion_model": "consensus",
+   "network_rank": 25,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 15,
+   "sv_max": 812.3301493358438,
+   "sv_at_rank": 0.0008334565784899441,
+   "sv_first_null": 3.607649783555908e-13,
+   "gauge_information_norm": 0.0,
+   "singular_values": [
+    812.3301493358438,
+    806.4422573650234,
+    787.8346488947643,
+    667.4551771644655,
+    499.5950299231631,
+    250.78323516748395,
+    189.88808997443707,
+    186.8192550534044,
+    184.7145828067462,
+    174.54458140971707,
+    5.104599593438644,
+    5.03591487430386,
+    4.993525353284069,
+    3.3442240803359544,
+    2.216814814411973,
+    0.22524066115470343,
+    0.11927393681249153,
+    0.1009851976421023,
+    0.0663942754821114,
+    0.04606948642011442,
+    0.007005225346446727,
+    0.006136010238085478,
+    0.003510477825209242,
+    0.0022854568853336674,
+    0.0008334565784899441,
+    3.607649783555908e-13,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.071227478057255e-14,
+    8.017170604848565e-14
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 1,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 2,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 3,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    },
+    {
+     "agent": 4,
+     "observable_dim": 5,
+     "unobservable_dim": 3,
+     "unobservable_axes": [
+      "xi_G.x",
+      "xi_G.y",
+      "xi_G.th"
+     ]
+    }
+   ]
+  },
+  "turn_190_250s|restored|direction+fusion+fiducial": {
+   "window_s": [
+    190.0,
+    250.0
+   ],
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "fusion_model": "consensus",
+   "network_rank": 40,
+   "network_dim": 40,
+   "practical_rank_info_ge_prior": 38,
+   "sv_max": 11890.798940627936,
+   "sv_at_rank": 0.5876899309221972,
+   "sv_first_null": 0.0,
+   "gauge_information_norm": 42.18336280888212,
+   "singular_values": [
+    11890.798940627936,
+    10716.420461652335,
+    7075.717246792177,
+    6295.654261774562,
+    1685.18599213692,
+    1372.666694286302,
+    1245.4379165113896,
+    920.2816763160412,
+    685.899459360922,
+    586.2338660040624,
+    538.0004595467088,
+    533.6063136597564,
+    424.33397210013686,
+    320.23510799578486,
+    95.49967332951645,
+    74.65558018156385,
+    72.10369223918899,
+    48.39545612286293,
+    46.43670475633921,
+    17.782130353747615,
+    16.38433638511505,
+    15.87951304053934,
+    14.749580745018704,
+    11.95725516922616,
+    10.738458567467243,
+    10.20603494626985,
+    9.603742209350127,
+    8.840642508130317,
+    7.553822875461585,
+    5.862893400558626,
+    4.926818465997487,
+    3.9170506702568213,
+    3.524158699358075,
+    3.4703663305838366,
+    2.825169432899024,
+    2.411982517762622,
+    2.106685800564702,
+    1.3908575627375488,
+    0.748500155764115,
+    0.5876899309221972
+   ],
+   "per_agent": [
+    {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 1,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 2,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 3,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    },
+    {
+     "agent": 4,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   ]
+  }
+ },
+ "B_fusion_model_sensitivity": {
+  "cells": {
+   "shipped|consensus": {
+    "network_rank": 35,
+    "gauge_information_norm": 3694.0740323340456,
+    "sv_max": 54194.930046034184,
+    "sv_first_null": 4.220688090631552e-12,
+    "per_agent0": {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   },
+   "shipped|transport": {
+    "network_rank": 35,
+    "gauge_information_norm": 3690.2333251296286,
+    "sv_max": 54191.954769575495,
+    "sv_first_null": 4.6326723931684366e-12,
+    "per_agent0": {
+     "agent": 0,
+     "observable_dim": 7,
+     "unobservable_dim": 1,
+     "unobservable_axes": [
+      "d_sigma"
+     ]
+    }
+   },
+   "restored|consensus": {
+    "network_rank": 40,
+    "gauge_information_norm": 3694.0740323340437,
+    "sv_max": 489936.45977791573,
+    "sv_first_null": 0.0,
+    "per_agent0": {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   },
+   "restored|transport": {
+    "network_rank": 40,
+    "gauge_information_norm": 3690.2333251296373,
+    "sv_max": 489814.1540648475,
+    "sv_first_null": 0.0,
+    "per_agent0": {
+     "agent": 0,
+     "observable_dim": 8,
+     "unobservable_dim": 0,
+     "unobservable_axes": []
+    }
+   }
+  },
+  "note": "'consensus' is the gauge-exact leading order (pose coefficients [+I,-I]); 'transport' drops the neighbour's own back-transport and therefore credits the per-edge transport DISAGREEMENT -- the latency-curvature defect itself -- as gauge information. Any rank above the consensus value under 'transport' is that artefact."
+ },
+ "D_closed_loop": {
+  "config": "tier2_drake.blind_harbor.s1.CFG, UNMODIFIED (N=5, Tend=130, tau=0.4, t_on=30, eval_from=114, fuse_rule=paper, covariance=ci, weights=A3)",
+  "arms": "shipped = estimator_core.propagate as released; jac_restored = private copy with Phi[:3,3:5] and Phi[3:5,:] restored, MEAN update byte-identical",
+  "wall_s": 1484.7658001210002,
+  "per_seed": [
+   {
+    "seed": 0,
+    "shipped": {
+     "seed": 0,
+     "arm": "shipped",
+     "anees_anchored": 0.08377873614722527,
+     "anees_complement": 0.08777336715398094,
+     "disagreement": 0.005054870327775361,
+     "gauge_drift_pre_m": 1.6647559714809115,
+     "wall_s": 406.9232484189997
+    },
+    "jac_restored": {
+     "seed": 0,
+     "arm": "jac_restored",
+     "anees_anchored": 0.08377841529701546,
+     "anees_complement": 0.08775973245608668,
+     "disagreement": 0.005055061981562043,
+     "gauge_drift_pre_m": 1.6643026599506392,
+     "wall_s": 643.0061375930018
+    }
+   },
+   {
+    "seed": 1,
+    "shipped": {
+     "seed": 1,
+     "arm": "shipped",
+     "anees_anchored": 0.16212253583824868,
+     "anees_complement": 0.21121330011397524,
+     "disagreement": 0.012015973288033919,
+     "gauge_drift_pre_m": 1.7218473908702074,
+     "wall_s": 501.7871052749979
+    },
+    "jac_restored": {
+     "seed": 1,
+     "arm": "jac_restored",
+     "anees_anchored": 0.16211867898415572,
+     "anees_complement": 0.21117961299180443,
+     "disagreement": 0.012016125454226619,
+     "gauge_drift_pre_m": 1.7214559042480853,
+     "wall_s": 598.8396569109973
+    }
+   },
+   {
+    "seed": 2,
+    "shipped": {
+     "seed": 2,
+     "arm": "shipped",
+     "anees_anchored": 0.13275532272286353,
+     "anees_complement": 0.16478203977027076,
+     "disagreement": 0.0068836148827242025,
+     "gauge_drift_pre_m": 1.6629597835484045,
+     "wall_s": 435.55989606500225
+    },
+    "jac_restored": {
+     "seed": 2,
+     "arm": "jac_restored",
+     "anees_anchored": 0.1327244825697782,
+     "anees_complement": 0.16462132853983705,
+     "disagreement": 0.006884445639247419,
+     "gauge_drift_pre_m": 1.6625411426707544,
+     "wall_s": 696.681763994995
+    }
+   },
+   {
+    "seed": 3,
+    "shipped": {
+     "seed": 3,
+     "arm": "shipped",
+     "anees_anchored": 0.21419456341340137,
+     "anees_complement": 0.21170920579436553,
+     "disagreement": 0.007140155065433548,
+     "gauge_drift_pre_m": 1.614356912177701,
+     "wall_s": 528.625270782999
+    },
+    "jac_restored": {
+     "seed": 3,
+     "arm": "jac_restored",
+     "anees_anchored": 0.2141384630585844,
+     "anees_complement": 0.2116043833953381,
+     "disagreement": 0.007140616513881008,
+     "gauge_drift_pre_m": 1.61388047104632,
+     "wall_s": 707.7743234310037
+    }
+   },
+   {
+    "seed": 4,
+    "shipped": {
+     "seed": 4,
+     "arm": "shipped",
+     "anees_anchored": 0.14354306508392295,
+     "anees_complement": 0.13870714572285203,
+     "disagreement": 0.008760154329909448,
+     "gauge_drift_pre_m": 1.6761974244072704,
+     "wall_s": 464.4689709900049
+    },
+    "jac_restored": {
+     "seed": 4,
+     "arm": "jac_restored",
+     "anees_anchored": 0.14353719000217802,
+     "anees_complement": 0.13868769734333947,
+     "disagreement": 0.008760629219997573,
+     "gauge_drift_pre_m": 1.6757938717110201,
+     "wall_s": 729.244904911
+    }
+   },
+   {
+    "seed": 5,
+    "shipped": {
+     "seed": 5,
+     "arm": "shipped",
+     "anees_anchored": 0.14172555291210046,
+     "anees_complement": 0.13010687989714054,
+     "disagreement": 0.004695973606375762,
+     "gauge_drift_pre_m": 1.6685777158362314,
+     "wall_s": 641.6822105890024
+    },
+    "jac_restored": {
+     "seed": 5,
+     "arm": "jac_restored",
+     "anees_anchored": 0.14170615434927708,
+     "anees_complement": 0.1299766337534525,
+     "disagreement": 0.004696759319495797,
+     "gauge_drift_pre_m": 1.6681221663646384,
+     "wall_s": 786.6503086330049
+    }
+   }
+  ],
+  "anees_anchored": {
+   "n": 6,
+   "shipped_mean": 0.14635329601962702,
+   "restored_mean": 0.14633389737683147,
+   "shipped_median": 0.14263430899801172,
+   "restored_median": 0.14262167217572755,
+   "mean_delta": -1.9398642795563636e-05,
+   "max_abs_delta": 5.610035481698472e-05,
+   "ratio_of_means": 0.9998674533247756,
+   "shipped_per_seed": [
+    0.08377873614722527,
+    0.16212253583824868,
+    0.13275532272286353,
+    0.21419456341340137,
+    0.14354306508392295,
+    0.14172555291210046
+   ],
+   "restored_per_seed": [
+    0.08377841529701546,
+    0.16211867898415572,
+    0.1327244825697782,
+    0.2141384630585844,
+    0.14353719000217802,
+    0.14170615434927708
+   ],
+   "delta_per_seed": [
+    -3.2085020980343604e-07,
+    -3.85685409295955e-06,
+    -3.0840153085326394e-05,
+    -5.610035481698472e-05,
+    -5.875081744932675e-06,
+    -1.9398562823375043e-05
+   ],
+   "paired_t": -2.2318827111263864,
+   "delta_ci95": [
+    -3.643418847623971e-05,
+    -2.3630971148875573e-06
+   ]
+  },
+  "anees_complement": {
+   "n": 6,
+   "shipped_mean": 0.15738198974209752,
+   "restored_mean": 0.15730489807997639,
+   "shipped_median": 0.15174459274656138,
+   "restored_median": 0.15165451294158827,
+   "mean_delta": -7.709166212113473e-05,
+   "max_abs_delta": 0.00016071123043370772,
+   "ratio_of_means": 0.9995101621078278,
+   "shipped_per_seed": [
+    0.08777336715398094,
+    0.21121330011397524,
+    0.16478203977027076,
+    0.21170920579436553,
+    0.13870714572285203,
+    0.13010687989714054
+   ],
+   "restored_per_seed": [
+    0.08775973245608668,
+    0.21117961299180443,
+    0.16462132853983705,
+    0.2116043833953381,
+    0.13868769734333947,
+    0.1299766337534525
+   ],
+   "delta_per_seed": [
+    -1.3634697894268633e-05,
+    -3.368712217080572e-05,
+    -0.00016071123043370772,
+    -0.00010482239902742663,
+    -1.9448379512565506e-05,
+    -0.00013024614368803422
+   ],
+   "paired_t": -2.999265902027822,
+   "delta_ci95": [
+    -0.00012747054238489017,
+    -2.67127818573793e-05
+   ]
+  },
+  "disagreement": {
+   "n": 6,
+   "shipped_mean": 0.007425123583375374,
+   "restored_mean": 0.007425606354735077,
+   "shipped_median": 0.007011884974078875,
+   "restored_median": 0.007012531076564214,
+   "mean_delta": 4.827713597031075e-07,
+   "max_abs_delta": 8.307565232167427e-07,
+   "ratio_of_means": 1.0000650186295599,
+   "shipped_per_seed": [
+    0.005054870327775361,
+    0.012015973288033919,
+    0.0068836148827242025,
+    0.007140155065433548,
+    0.008760154329909448,
+    0.004695973606375762
+   ],
+   "restored_per_seed": [
+    0.005055061981562043,
+    0.012016125454226619,
+    0.006884445639247419,
+    0.007140616513881008,
+    0.008760629219997573,
+    0.004696759319495797
+   ],
+   "delta_per_seed": [
+    1.9165378668199035e-07,
+    1.5216619270001785e-07,
+    8.307565232167427e-07,
+    4.614484474599334e-07,
+    4.7489008812504063e-07,
+    7.857131200349199e-07
+   ],
+   "paired_t": 4.1426078151845935,
+   "delta_ci95": [
+    2.5435681813107915e-07,
+    7.111859012751358e-07
+   ]
+  },
+  "gauge_drift_pre_m": {
+   "n": 6,
+   "shipped_mean": 1.6681158663867877,
+   "restored_mean": 1.6676827026652428,
+   "shipped_median": 1.6666668436585714,
+   "restored_median": 1.6662124131576388,
+   "mean_delta": -0.0004331637215448196,
+   "max_abs_delta": 0.0004764411313811223,
+   "ratio_of_means": 0.9997403275574117,
+   "shipped_per_seed": [
+    1.6647559714809115,
+    1.7218473908702074,
+    1.6629597835484045,
+    1.614356912177701,
+    1.6761974244072704,
+    1.6685777158362314
+   ],
+   "restored_per_seed": [
+    1.6643026599506392,
+    1.7214559042480853,
+    1.6625411426707544,
+    1.61388047104632,
+    1.6757938717110201,
+    1.6681221663646384
+   ],
+   "delta_per_seed": [
+    -0.0004533115302722823,
+    -0.00039148662212218355,
+    -0.0004186408776500894,
+    -0.0004764411313811223,
+    -0.00040355269625025336,
+    -0.0004555494715929864
+   ],
+   "paired_t": -31.691051445372263,
+   "delta_ci95": [
+    -0.0004599536466342827,
+    -0.00040637379645535644
+   ]
+  }
+ },
+ "E_shape_covariance": {
+  "shipped": {
+   "reported_sigma_sigma_deg": 12.221876064587102,
+   "reported_sigma_sigma_i_deg": 0.23807682260256818,
+   "direction_gain_median": 0.05274043366530139,
+   "n_samples": 17505
+  },
+  "restored": {
+   "reported_sigma_sigma_deg": 1.9799857337198814,
+   "reported_sigma_sigma_i_deg": 0.24531593407725022,
+   "direction_gain_median": 0.055734694775184224,
+   "n_samples": 17505
+  },
+  "ratio_restored_over_shipped": {
+   "sigma": 0.16200342101789855,
+   "sigma_i": 1.0304066199957926,
+   "gain": 1.0567735398022107
+  },
+  "note": "steady state taken over t >= 100 s of the recorded dogleg, all 5 agents pooled; R_dir = (1 deg)^2, Q_S as declared (propagate.py:43). EXACT for the shipped filter (the shape block is decoupled there); decoupled reading for the restored one."
+ }
+}

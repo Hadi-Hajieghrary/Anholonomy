@@ -1,0 +1,107 @@
+{
+ "driver": "simulations/tier1_sheaf/campaign/e7_posthoc.py",
+ "kind": "POST-HOC corrected checks for the two registered bands e7_contraction_sheaf.json falsified; registered verdicts stand",
+ "source_record": "/home/hadi/WorkSpace/Anholonomy/results/01_constraint_induced_sheaves/e7_contraction_sheaf.json",
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+ "git_head": "a877fad0bda776c405b1f4a7da8bae9c0cbb930b",
+ "A_anchored_comparison": {
+  "rows": [
+   {
+    "cell": "fan_cycle_5/kappa=1/anch=True",
+    "alpha_exec": 0.5582890644453775,
+    "window": 0.2,
+    "m_factor": 0.8943502402705643,
+    "cross_norm": 0.23816658586955725,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "fan_complete_5/kappa=1/anch=True",
+    "alpha_exec": 2.007067444506238,
+    "window": 0.2,
+    "m_factor": 0.66937322540815,
+    "cross_norm": 0.1989895899900825,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "star_6/kappa=1/anch=True",
+    "alpha_exec": 0.3841732042634308,
+    "window": 0.2,
+    "m_factor": 0.926042970622495,
+    "cross_norm": 0.17598095059209967,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "generic_cycle_5/kappa=1/anch=True",
+    "alpha_exec": 0.6210405734733861,
+    "window": 0.2,
+    "m_factor": 0.8831960156859073,
+    "cross_norm": 0.22968791224068286,
+    "max_ratio": 1.0,
+    "passes": true
+   }
+  ],
+  "worst": 1.0,
+  "all_pass": true,
+  "note": "Corrected anchored check: comparison bound with the measured e_par forcing through the identified cross block -- the ISS statement the theorem actually makes once the beacon (deliberately outside Lemma gaugeinv's M) is in the loop.  The registered pure-envelope band remains FALSIFIED as registered."
+ },
+ "B_null_frames": {
+  "rows": [
+   {
+    "config": "fan_cycle_5",
+    "stalk_drift_rate": 0.0022206457909676233,
+    "canonical_rate": -1.6809567051133917e-15,
+    "stalk_norm_ratio_minmax": [
+     0.9551976980093673,
+     1.0655991563495486
+    ]
+   },
+   {
+    "config": "fan_complete_5",
+    "stalk_drift_rate": 0.0022206457909676233,
+    "canonical_rate": -1.6809567051133917e-15,
+    "stalk_norm_ratio_minmax": [
+     0.9551976980093673,
+     1.0655991563495486
+    ]
+   }
+  ],
+  "worst_canonical": 1.6809567051133917e-15,
+  "note": "Corrected null: in canonical left-invariant load coordinates (mean-removed, the frame in which the executed generator is exactly antisymmetric) the kappa = 0 rate is at machine precision; the stalk-coordinate norm oscillates under the non-orthogonal similarity, which is the same fact as sym A != 0 in the theorem's stalk-coordinate Q.  The registered 1e-8 band on the stalk norm was frame-inconsistent and remains FALSIFIED as registered."
+ },
+ "C_unanchored_envelope": {
+  "rows": [
+   {
+    "cell": "fan_cycle_5/kappa=1/anch=False",
+    "alpha_exec": 0.5446117761979632,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "fan_complete_5/kappa=1/anch=False",
+    "alpha_exec": 2.0070674433408513,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "star_6/kappa=1/anch=False",
+    "alpha_exec": 0.3841734200238068,
+    "max_ratio": 1.0,
+    "passes": true
+   },
+   {
+    "cell": "generic_cycle_5/kappa=1/anch=False",
+    "alpha_exec": 0.5372416856532649,
+    "max_ratio": 1.0,
+    "passes": true
+   }
+  ],
+  "worst": 1.0,
+  "all_pass": true,
+  "note": "The frozen unanchored envelope, which IS the theorem's claim (Lemma gaugeinv holds for the unanchored generator: leak <= 1.2e-9): pure exp(-alpha_exec t) against the executed traces."
+ }
+}

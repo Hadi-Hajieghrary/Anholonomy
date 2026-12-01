@@ -1,0 +1,15 @@
+{
+ "V_W31a_identity_lamgap": true,
+ "V_W31a_max_theta": 0.9609589481006351,
+ "V_W31a_ceiling_holds": true,
+ "V_W31b_multiplicity_route": true,
+ "V_W32a_posonly_kernel_dim1": true,
+ "V_W32a_dims_seen": [
+  1
+ ],
+ "V_W32b_coefficient": true,
+ "V_W32b_rank_iff": true,
+ "V_W33a_transport_isometry": true,
+ "V_W33b_epoch_contraction": true,
+ "V_W33b_worst_excess": 7.771561172376096e-16
+}

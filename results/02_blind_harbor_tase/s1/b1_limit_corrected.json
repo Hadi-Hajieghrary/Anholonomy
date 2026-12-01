@@ -1,0 +1,74 @@
+[
+ {
+  "arm": "record (paper)",
+  "seed": 0,
+  "err_new": 0.048851493889613316,
+  "err_legacy": 0.18699856015051983
+ },
+ {
+  "arm": "record (paper)",
+  "seed": 1,
+  "err_new": 0.08238779453413574,
+  "err_legacy": 0.17591791576765886
+ },
+ {
+  "arm": "record (paper)",
+  "seed": 2,
+  "err_new": 0.07064744771705674,
+  "err_legacy": 0.1864150896264357
+ },
+ {
+  "arm": "record (paper)",
+  "seed": 3,
+  "err_new": 0.09984004657072679,
+  "err_legacy": 0.16891129824285017
+ },
+ {
+  "arm": "record (paper)",
+  "seed": 4,
+  "err_new": 0.05577283558901653,
+  "err_legacy": 0.18615863560622828
+ },
+ {
+  "arm": "record (paper)",
+  "seed": 5,
+  "err_new": 0.06979045404133752,
+  "err_legacy": 0.22035092501724163
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 0,
+  "err_new": 0.0236118359346793,
+  "err_legacy": 0.1776612993573006
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 1,
+  "err_new": 0.024700153992761445,
+  "err_legacy": 0.15291993163544354
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 2,
+  "err_new": 0.027118510157172072,
+  "err_legacy": 0.18539929823560378
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 3,
+  "err_new": 0.033454555961981755,
+  "err_legacy": 0.18189768663719855
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 4,
+  "err_new": 0.030209041007943686,
+  "err_legacy": 0.2053096259466722
+ },
+ {
+  "arm": "B1-limit (tau=0.01, complete)",
+  "seed": 5,
+  "err_new": 0.029639332801876174,
+  "err_legacy": 0.18129885583131555
+ }
+]

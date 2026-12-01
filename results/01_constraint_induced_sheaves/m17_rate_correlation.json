@@ -1,0 +1,44 @@
+{
+ "symbolic_FI_zz_equals_iota_over_1m_rho2": true,
+ "symbolic_iota_closed_form_check": true,
+ "differentiator_band": [
+  {
+   "B_hz": 0.5,
+   "pole_a": 0.8819113782981763,
+   "rho_analytic": 0.9700287053222127,
+   "rho_mc": 0.9700486133246238,
+   "factor": 16.93643275005822
+  },
+  {
+   "B_hz": 1.0,
+   "pole_a": 0.777767679171789,
+   "rho_analytic": 0.9428063637809698,
+   "rho_mc": 0.942813742288654,
+   "factor": 8.999591025042797
+  },
+  {
+   "B_hz": 2.0,
+   "pole_a": 0.6049225627642709,
+   "rho_analytic": 0.8958020324726527,
+   "rho_mc": 0.8956277908565197,
+   "factor": 5.062298707801602
+  },
+  {
+   "B_hz": 5.0,
+   "pole_a": 0.2846095433360293,
+   "rho_analytic": 0.8014391877541394,
+   "rho_mc": 0.8013319309561036,
+   "factor": 2.7956760973950603
+  }
+ ],
+ "invariance_l1": {
+  "theta_change": 0.0,
+  "w_ratio_change": 0.0,
+  "gap_scales_by_factor": 4.0
+ },
+ "invariance_l12": {
+  "theta_change": 0.0,
+  "w_ratio_change": 0.0,
+  "gap_scales_by_factor": 4.0
+ }
+}

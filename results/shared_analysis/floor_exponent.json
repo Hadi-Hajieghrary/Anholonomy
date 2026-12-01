@@ -1,0 +1,555 @@
+{
+ "generated_by": "simulations/analysis/floor_exponent.py",
+ "reduced": {
+  "plant": "reduced",
+  "convention": {
+   "reference_arm": "straight-tow control (same formations/seeds, turn amplitude and bias zero)",
+   "D0": "per-tau matched (control cell mean at the same tau); NOT pinned -- the control is itself tau-dependent",
+   "aggregation": "mean over replicates within (arm, tau), then difference of cell means",
+   "fit": "OLS of log(excess) on log(tau), unweighted, all grid points, no floor-dominance mask",
+   "bootstrap": "formation-cluster, multiplicity-weighted, paired across tau (primary); replicate-level (formation, seed) multiplicity-weighted also reported",
+   "n_boot": 20000,
+   "ci": "percentile 2.5/97.5"
+  },
+  "sources": [
+   "results/01_constraint_induced_sheaves/e3b_production.json"
+  ],
+  "tau_grid": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "n_formations": 12,
+  "n_replicates_turn": {
+   "0.05": 120,
+   "0.1": 120,
+   "0.2": 120,
+   "0.4": 120,
+   "0.8": 120,
+   "1.6": 120
+  },
+  "n_replicates_reference": {
+   "0.05": 36,
+   "0.1": 36,
+   "0.2": 36,
+   "0.4": 36,
+   "0.8": 36,
+   "1.6": 36
+  },
+  "n_units_formation_bootstrap": 12,
+  "n_units_replicate_bootstrap": {
+   "turn": 120,
+   "reference": 36
+  },
+  "D_turn_mean": [
+   0.01478742979396484,
+   0.020018535818089694,
+   0.032432921038420784,
+   0.06405511837691386,
+   0.15769409697278375,
+   0.7673969325097937
+  ],
+  "D0_per_tau": [
+   0.0030877223974458932,
+   0.004204233803377383,
+   0.006909982049961957,
+   0.014085617268371129,
+   0.03555027920732587,
+   0.15020372866088544
+  ],
+  "control_depth_ratio": [
+   4.789105978632253,
+   4.761518211001544,
+   4.693633182245292,
+   4.547554938948106,
+   4.4358047387793125,
+   5.109040496873042
+  ],
+  "control_depth_ratio_range": [
+   4.4358047387793125,
+   5.109040496873042
+  ],
+  "excess": [
+   0.011699707396518946,
+   0.01581430201471231,
+   0.025522938988458827,
+   0.04996950110854273,
+   0.12214381776545788,
+   0.6171932038489083
+  ],
+  "exponent": 1.0977994179365549,
+  "amplitude_A": 0.20438662797794466,
+  "ci_formation_cluster": [
+   1.0606079615838029,
+   1.1366454274649074
+  ],
+  "ci_replicate": [
+   1.0840779013564783,
+   1.1113775169800963
+  ],
+  "boot_discarded": {
+   "formation": 0,
+   "replicate": 0
+  },
+  "boot_draws_formation_summary": {
+   "mean": 1.0975908896627582,
+   "sd": 0.019384834803443985,
+   "median": 1.0973406718995684
+  },
+  "sensitivity": {
+   "D0_pinned_two_smallest_taus": {
+    "exponent": 1.1790544669509035,
+    "D0": 0.0036459781004116376
+   },
+   "median_aggregation": {
+    "exponent": 1.129020455997883
+   },
+   "raw_D_no_control": {
+    "exponent": 1.0972189897317097
+   },
+   "reference_frozen_arm": {
+    "exponent": 1.1006351926552282
+   }
+  },
+  "per_formation_exponent": [
+   1.04959106776376,
+   1.0970785106092846,
+   1.071774518728092,
+   1.1875701259862825,
+   1.0789834639891525,
+   1.0455582429956052,
+   1.072960872768029,
+   1.0418592182249438,
+   1.1617648250516899,
+   1.2004260846227108,
+   1.1996560972162316,
+   0.9591331687766862
+  ],
+  "per_formation_exponent_sd": 0.07514388221976354,
+  "degenerate_sampling_ci": false,
+  "degeneracy_note": "formation-to-formation variation in D is essentially pure AMPLITUDE (a common tau-shape scaled per formation), and a common multiplicative factor cancels in a log-log slope; where the per-formation exponent sd is ~1e-3 the bootstrap CI is genuinely degenerate and the exponent's real uncertainty is lack-of-fit / fit-range, not sampling -- read range_dependence, not the CI",
+  "range_dependence": {
+   "drop_smallest_tau": 1.2831555250610915,
+   "drop_largest_tau": 0.8427890912387948,
+   "dropped_endpoint_min": 0.8427890912387948,
+   "dropped_endpoint_max": 1.2831555250610915,
+   "leave_one_tau_out": {
+    "drop_0.05": 1.2831555250610915,
+    "drop_0.1": 1.0923035442507294,
+    "drop_0.2": 1.082017215781962,
+    "drop_0.4": 1.118065785316355,
+    "drop_0.8": 1.1451476263425584,
+    "drop_1.6": 0.8427890912387948
+   },
+   "leave_one_tau_out_min": 0.8427890912387948,
+   "leave_one_tau_out_max": 1.2831555250610915,
+   "windows": {
+    "[0.05..0.2]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "n_taus": 3,
+     "exponent": 0.5626610085131579
+    },
+    "[0.05..0.4]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+     ],
+     "n_taus": 4,
+     "exponent": 0.6974290679775764
+    },
+    "[0.05..0.8]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 5,
+     "exponent": 0.8427890912387948
+    },
+    "[0.05..1.6]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 6,
+     "exponent": 1.0977994179365549
+    },
+    "[0.1..0.4]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4
+     ],
+     "n_taus": 3,
+     "exponent": 0.8299089662011389
+    },
+    "[0.1..0.8]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 4,
+     "exponent": 0.9817090519811863
+    },
+    "[0.1..1.6]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 5,
+     "exponent": 1.2831555250610915
+    },
+    "[0.2..0.8]": {
+     "taus": [
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 3,
+     "exponent": 1.1293572364832611
+    },
+    "[0.2..1.6]": {
+     "taus": [
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 4,
+     "exponent": 1.5077028538520834
+    },
+    "[0.4..1.6]": {
+     "taus": [
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 3,
+     "exponent": 1.8133012282099619
+    }
+   },
+   "min": 0.5626610085131579,
+   "max": 1.8133012282099619,
+   "n_windows": 10
+  }
+ },
+ "multibody": {
+  "plant": "multibody",
+  "convention": {
+   "reference_arm": "straight-tow control (same formations/seeds, turn amplitude and bias zero)",
+   "D0": "per-tau matched (control cell mean at the same tau); NOT pinned -- the control is itself tau-dependent",
+   "aggregation": "mean over replicates within (arm, tau), then difference of cell means",
+   "fit": "OLS of log(excess) on log(tau), unweighted, all grid points, no floor-dominance mask",
+   "bootstrap": "formation-cluster, multiplicity-weighted, paired across tau (primary); replicate-level (formation, seed) multiplicity-weighted also reported",
+   "n_boot": 20000,
+   "ci": "percentile 2.5/97.5"
+  },
+  "sources": [
+   "results/02_blind_harbor_tase/s1/production_d2_d4_v2.json",
+   "results/02_blind_harbor_tase/s1/d2_straight_control.json",
+   "results/02_blind_harbor_tase/s1/d2_tau005.json"
+  ],
+  "tau_grid": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "n_formations": 12,
+  "n_replicates_turn": {
+   "0.05": 48,
+   "0.1": 48,
+   "0.2": 48,
+   "0.4": 48,
+   "0.8": 48,
+   "1.6": 48
+  },
+  "n_replicates_reference": {
+   "0.05": 24,
+   "0.1": 24,
+   "0.2": 24,
+   "0.4": 24,
+   "0.8": 24,
+   "1.6": 24
+  },
+  "n_units_formation_bootstrap": 12,
+  "n_units_replicate_bootstrap": {
+   "turn": 48,
+   "reference": 24
+  },
+  "D_turn_mean": [
+   0.006281575229166667,
+   0.010934330125,
+   0.017613747083333332,
+   0.03583674354166667,
+   0.09204097666666666,
+   0.2856228416666667
+  ],
+  "D0_per_tau": [
+   0.00029837755833333335,
+   0.0005153748041666667,
+   0.0008430036916666667,
+   0.0017716779166666665,
+   0.004758573124999999,
+   0.015195754166666667
+  ],
+  "control_depth_ratio": [
+   21.052438609170423,
+   21.21626830919727,
+   20.89403315483701,
+   20.227572520118052,
+   19.342137705757473,
+   18.79622679690407
+  ],
+  "control_depth_ratio_range": [
+   18.79622679690407,
+   21.21626830919727
+  ],
+  "excess": [
+   0.005983197670833333,
+   0.010418955320833334,
+   0.016770743391666666,
+   0.034065065625,
+   0.08728240354166666,
+   0.2704270875
+  ],
+  "exponent": 1.0775052170775632,
+  "amplitude_A": 0.11978316677991,
+  "ci_formation_cluster": [
+   1.0774043653088936,
+   1.077659351970594
+  ],
+  "ci_replicate": [
+   1.076964904538053,
+   1.0780954313401996
+  ],
+  "boot_discarded": {
+   "formation": 0,
+   "replicate": 0
+  },
+  "boot_draws_formation_summary": {
+   "mean": 1.0775093664889515,
+   "sd": 6.540911850027786e-05,
+   "median": 1.0775015246294486
+  },
+  "sensitivity": {
+   "D0_pinned_two_smallest_taus": {
+    "exponent": 1.0975470077066738,
+    "D0": 0.00040687618125
+   },
+   "median_aggregation": {
+    "exponent": 1.080584836218574
+   },
+   "raw_D_no_control": {
+    "exponent": 1.0794050814131193
+   }
+  },
+  "per_formation_exponent": [
+   1.0773928835764528,
+   1.0773926586585907,
+   1.077792764158713,
+   1.0782657432533218,
+   1.0773908111815234,
+   1.0773379964534642,
+   1.077439241531722,
+   1.0773478092778181,
+   1.0775572392543435,
+   1.0773662260770078,
+   1.0774138713254497,
+   1.0780508295859357
+  ],
+  "per_formation_exponent_sd": 0.00030828841339711205,
+  "degenerate_sampling_ci": true,
+  "degeneracy_note": "formation-to-formation variation in D is essentially pure AMPLITUDE (a common tau-shape scaled per formation), and a common multiplicative factor cancels in a log-log slope; where the per-formation exponent sd is ~1e-3 the bootstrap CI is genuinely degenerate and the exponent's real uncertainty is lack-of-fit / fit-range, not sampling -- read range_dependence, not the CI",
+  "range_dependence": {
+   "drop_smallest_tau": 1.177565845481097,
+   "drop_largest_tau": 0.9442486752759133,
+   "dropped_endpoint_min": 0.9442486752759133,
+   "dropped_endpoint_max": 1.177565845481097,
+   "leave_one_tau_out": {
+    "drop_0.05": 1.177565845481097,
+    "drop_0.1": 1.0843467019189656,
+    "drop_0.2": 1.0658360194703216,
+    "drop_0.4": 1.0910985613559718,
+    "drop_0.8": 1.0908572329954198,
+    "drop_1.6": 0.9442486752759133
+   },
+   "leave_one_tau_out_min": 0.9442486752759133,
+   "leave_one_tau_out_max": 1.177565845481097,
+   "windows": {
+    "[0.05..0.2]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "n_taus": 3,
+     "exponent": 0.7434790040345451
+    },
+    "[0.05..0.4]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+     ],
+     "n_taus": 4,
+     "exponent": 0.8214649072026814
+    },
+    "[0.05..0.8]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 5,
+     "exponent": 0.9442486752759133
+    },
+    "[0.05..1.6]": {
+     "taus": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 6,
+     "exponent": 1.0775052170775632
+    },
+    "[0.1..0.4]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4
+     ],
+     "n_taus": 3,
+     "exponent": 0.8545411780723675
+    },
+    "[0.1..0.8]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 4,
+     "exponent": 1.0221786947473732
+    },
+    "[0.1..1.6]": {
+     "taus": [
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 5,
+     "exponent": 1.177565845481097
+    },
+    "[0.2..0.8]": {
+     "taus": [
+      0.2,
+      0.4,
+      0.8
+     ],
+     "n_taus": 3,
+     "exponent": 1.1898720951190571
+    },
+    "[0.2..1.6]": {
+     "taus": [
+      0.2,
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 4,
+     "exponent": 1.3391061210338022
+    },
+    "[0.4..1.6]": {
+     "taus": [
+      0.4,
+      0.8,
+      1.6
+     ],
+     "n_taus": 3,
+     "exponent": 1.494437388070847
+    }
+   },
+   "min": 0.7434790040345451,
+   "max": 1.494437388070847,
+   "n_windows": 10
+  }
+ },
+ "cross_plant": {
+  "quantity": "p_reduced - p_multibody",
+  "paired": false,
+  "pairing_note": "formation labels are not shared objects across plants; independent two-sample bootstrap, independent RNG streams, differenced draw-by-draw",
+  "difference": 0.020294200858991696,
+  "ci": [
+   -0.016888897009020964,
+   0.05916619660044524
+  ],
+  "equivalence_band": [
+   -0.2,
+   0.2
+  ],
+  "equivalence_passes": true,
+  "by_matched_window": {
+   "[0.05..0.2]": -0.18081799552138722,
+   "[0.05..0.4]": -0.12403583922510497,
+   "[0.05..0.8]": -0.10145958403711852,
+   "[0.05..1.6]": 0.020294200858991696,
+   "[0.1..0.4]": -0.02463221187122866,
+   "[0.1..0.8]": -0.04046964276618692,
+   "[0.1..1.6]": 0.10558967957999443,
+   "[0.2..0.8]": -0.060514858635795976,
+   "[0.2..1.6]": 0.16859673281828114,
+   "[0.4..1.6]": 0.31886384013911484
+  },
+  "window_robust": false,
+  "window_robustness_note": "the equivalence verdict is evaluated on the pre-specified full six-tau grid; `by_matched_window` refits BOTH plants on the same sub-window and differences the point estimates, and `window_robust` says whether every such matched window also lands inside the band"
+ },
+ "range_dependence_pooled": {
+  "dropped_endpoint": {
+   "min": 0.8427890912387948,
+   "max": 1.2831555250610915,
+   "definition": "min-max over {full grid, drop-smallest tau, drop-largest tau}, both plants -- the literal reading of the manuscript's 'by dropped endpoint'"
+  },
+  "leave_one_tau_out": {
+   "min": 0.8427890912387948,
+   "max": 1.2831555250610915,
+   "definition": "min-max over dropping any single tau (endpoint or interior), both plants"
+  },
+  "all_contiguous_windows": {
+   "min": 0.5626610085131579,
+   "max": 1.8133012282099619,
+   "n_windows": 20,
+   "definition": "min-max over every contiguous sub-window of >= 3 taus, both plants (10 windows per plant)"
+  }
+ }
+}

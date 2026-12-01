@@ -1,0 +1,361 @@
+{
+ "meta": {
+  "source": "results/01_constraint_induced_sheaves/wpb_noisy_gate.json",
+  "driver": "simulations/tier1_sheaf/campaign/wpb_halving_audit.py",
+  "n_boot": 20000,
+  "boot_seed": 20260808,
+  "generated": "2026-08-08T08:33:56",
+  "simulation_run": false
+ },
+ "verify": {
+  "c1_paper": 0.05759876240030039,
+  "c1_endpoint": 0.03209703592314166,
+  "c1_ratio": 0.5572521801783413,
+  "q2_paper": 0.04950232020176896,
+  "q2_endpoint": 0.013792151896462409,
+  "q2_ratio": 0.2786162717271896,
+  "ratio_of_ratios": 0.49998238075627105,
+  "inflation_from_c1": 1.1145043603566827,
+  "inflation_from_q2": 1.1144650869087585,
+  "inflation_gap": 3.9273447924204063e-05,
+  "single_channel_pred_q2r": 0.3105299923135146,
+  "single_channel_gap": -0.03191372058632497,
+  "identity_note": "c1r = k/2 and q2r = k/4 with one k is ALGEBRAICALLY EQUIVALENT to q2r/c1r = 1/2; (a) and (b) are one fact"
+ },
+ "per_tau": {
+  "tau": [
+   0.05,
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6
+  ],
+  "C_ratio": [
+   0.5701509798637364,
+   0.5645175771796581,
+   0.5517510773987226,
+   0.5212526764145369,
+   0.45391760331144326,
+   0.36053808060336595
+  ],
+  "Q_ratio": [
+   0.35440492209651214,
+   0.34938657411675605,
+   0.3386979130789575,
+   0.3145568695532372,
+   0.270683072273679,
+   0.27414444339335026
+  ],
+  "beta_from_C": [
+   0.5701509798637364,
+   0.5645175771796581,
+   0.5517510773987226,
+   0.5212526764145369,
+   0.45391760331144326,
+   0.36053808060336595
+  ],
+  "beta_from_Q": [
+   0.5953191766577927,
+   0.5910893114553468,
+   0.5819775881242829,
+   0.5608536971022275,
+   0.5202721136805998,
+   0.5235880474126107
+  ],
+  "single_channel_resid": [
+   0.029332782256933365,
+   0.030706479171964784,
+   0.03426866166830628,
+   0.042852516883919334,
+   0.06464188167767423,
+   0.14415673582819105
+  ],
+  "excess_ratio": [
+   0.5495992090487204,
+   0.5271500807458045,
+   0.4888069076658846,
+   0.42706497224325574,
+   0.3367127793435598,
+   0.28661370389026447
+  ]
+ },
+ "audit": {
+  "aggregation_reproduced": {
+   "max_abs_dev_C_paper": 0.0,
+   "max_abs_dev_Q_paper": 0.0,
+   "max_abs_dev_C_endpoint": 0.0,
+   "max_abs_dev_Q_endpoint": 0.0
+  },
+  "fit_reproduced": {
+   "c1_paper": 0.0,
+   "q2_paper": 0.0,
+   "c1_endpoint": 0.0,
+   "q2_endpoint": 0.0
+  },
+  "baseline_shared_between_arms": true,
+  "n_replicates": 24,
+  "fit_weight_vector_C": [
+   0.17394062914313496,
+   0.33582999131030594,
+   0.6234549147167474,
+   1.054089557818037,
+   1.3368980291742423,
+   -0.41132828749884087
+  ],
+  "fit_weight_vector_Q": [
+   0.02079801867780043,
+   0.08046375576176029,
+   0.30002847145165645,
+   1.0255014730435357,
+   2.7051065900694224,
+   -0.3547680565600683
+  ],
+  "c1_contribution_share_by_tau": [
+   0.009893590382612238,
+   0.0376629252949094,
+   0.13562029813402668,
+   0.43015025676522667,
+   0.9840917999788059,
+   -0.597418870555581
+  ],
+  "q2_contribution_share_by_tau": [
+   0.00014492542937898073,
+   0.00220716022226621,
+   0.03184333175764889,
+   0.40764016723597446,
+   4.112590099658572,
+   -3.5544256843038404
+  ],
+  "shared_factor_found": false,
+  "shared_factor_note": "C and Q are two np.mean reductions of the same (T, n_pairs) array inside one paired_cell call; both arms are aggregated by the same unweighted mean over the same 24 replicates and fitted on the same design matrix. Any common multiplicative factor -- window count, replicate weight, shared denominator -- is identical in numerator and denominator of c1_e/c1_p and q2_e/q2_p and cancels. The only literal 0.5 in the path is physical: rules.py::_fuse_endpoint, transport = 0.5*age*(xi_nb + xi_self)."
+ },
+ "estimator_sensitivity": {
+  "published_LS_abs_full": {
+   "c1_paper": 0.05759876240030039,
+   "c1_endpoint": 0.03209703592314166,
+   "c1_ratio": 0.5572521801783413,
+   "q2_paper": 0.04950232020176896,
+   "q2_endpoint": 0.013792151896462409,
+   "q2_ratio": 0.2786162717271896,
+   "ratio_of_ratios": 0.49998238075627105,
+   "inflation_from_c1": 1.1145043603566827,
+   "inflation_from_q2": 1.1144650869087585
+  },
+  "LS_rel_full": {
+   "c1_paper": 0.06369063650604348,
+   "c1_endpoint": 0.035948755603778956,
+   "c1_ratio": 0.5644276392239831,
+   "q2_paper": 0.12379415235510415,
+   "q2_endpoint": 0.04224866636706534,
+   "q2_ratio": 0.34128159984386686,
+   "ratio_of_ratios": 0.6046507579130711,
+   "inflation_from_c1": 1.1288552784479662,
+   "inflation_from_q2": 1.3651263993754674
+  },
+  "LS_abs_tau_le_0p2": {
+   "c1_paper": 0.06652177283708273,
+   "c1_endpoint": 0.03833726272796263,
+   "c1_ratio": 0.5763115006248214,
+   "q2_paper": 0.14022220554664244,
+   "q2_endpoint": 0.0503941001676732,
+   "q2_ratio": 0.35938744488589924,
+   "ratio_of_ratios": 0.6235992939517276,
+   "inflation_from_c1": 1.1526230012496428,
+   "inflation_from_q2": 1.437549779543597
+  },
+  "LS_abs_tau_le_0p4": {
+   "c1_paper": 0.06653060615997235,
+   "c1_endpoint": 0.03845113988247794,
+   "c1_ratio": 0.5779466339149603,
+   "q2_paper": 0.13975815950168477,
+   "q2_endpoint": 0.050298594763055725,
+   "q2_ratio": 0.3598973751686346,
+   "ratio_of_ratios": 0.6227173134147717,
+   "inflation_from_c1": 1.1558932678299205,
+   "inflation_from_q2": 1.4395895006745385
+  },
+  "LS_abs_full_3term": {
+   "c1_paper": 0.06771347414442223,
+   "c1_endpoint": 0.03944187350303068,
+   "c1_ratio": 0.5824819063176014,
+   "q2_paper": 0.15585763697582866,
+   "q2_endpoint": 0.05662788522377631,
+   "q2_ratio": 0.363330833974844,
+   "ratio_of_ratios": 0.6237632963945422,
+   "inflation_from_c1": 1.1649638126352029,
+   "inflation_from_q2": 1.453323335899376
+  },
+  "richardson_two_smallest": {
+   "c1_paper": 0.06645037102310093,
+   "c1_endpoint": 0.038250641187793775,
+   "c1_ratio": 0.5756272026607082,
+   "q2_paper": 0.14016765222204164,
+   "q2_endpoint": 0.050357533730407425,
+   "q2_ratio": 0.35926644223615384,
+   "ratio_of_ratios": 0.6241304104036864,
+   "inflation_from_c1": 1.1512544053214164,
+   "inflation_from_q2": 1.4370657689446154
+  },
+  "smallest_tau_only": {
+   "c1_paper": 0.06552334144601088,
+   "c1_endpoint": 0.037358197329389276,
+   "c1_ratio": 0.5701509798637364,
+   "q2_paper": 0.1379774702896052,
+   "q2_endpoint": 0.04889989460906134,
+   "q2_ratio": 0.3544049220965121,
+   "ratio_of_ratios": 0.6215983741380455,
+   "inflation_from_c1": 1.1403019597274728,
+   "inflation_from_q2": 1.4176196883860483
+  }
+ },
+ "conditioning": {
+  "cond_design_C": 7.328289491691374,
+  "cond_design_Q": 17.005753371939058,
+  "L1_amplification_c1": 2.194837741111162,
+  "L1_amplification_q2": 8.10885136860768,
+  "pct_move_in_c1_ratio_per_1pct_C_endpoint": [
+   0.010122598801165186,
+   0.0381539706675972,
+   0.13428147663530407,
+   0.4023617682886777,
+   0.8016058208006719,
+   -0.3865256351933857
+  ],
+  "pct_move_in_q2_ratio_per_1pct_Q_endpoint": [
+   0.00018434775969708209,
+   0.002767792935408899,
+   0.03871012250985406,
+   0.46022443023521115,
+   3.99548998440377,
+   -3.4973766778439432
+  ],
+  "pct_Q_change_at_tau1p6_to_reach_single_channel": -11.754984905605514
+ },
+ "bootstrap": {
+  "c1_ratio": {
+   "mean": 0.5572343847354335,
+   "lo": 0.5459898917411716,
+   "hi": 0.5682061966419553,
+   "sd": 0.005665231019716421
+  },
+  "q2_ratio": {
+   "mean": 0.27628972616945263,
+   "lo": 0.2233861269723425,
+   "hi": 0.3143132097924788,
+   "sd": 0.02340726149466165
+  },
+  "ratio_of_ratios": {
+   "mean": 0.4954627749509511,
+   "lo": 0.4090550677418712,
+   "hi": 0.5536298716288183,
+   "sd": 0.03740679688228611
+  },
+  "q2r_over_c1r_sq": {
+   "mean": 0.8885890185422642,
+   "lo": 0.7485158020140789,
+   "hi": 0.9752528256187535,
+   "sd": 0.05904899099879343
+  },
+  "c1_ratio_small": {
+   "mean": 0.5762622339113914,
+   "lo": 0.5668503834146719,
+   "hi": 0.585117699532687,
+   "sd": 0.004694295751648342
+  },
+  "q2_ratio_small": {
+   "mean": 0.3593433121566191,
+   "lo": 0.351509938001598,
+   "hi": 0.3667017526378815,
+   "sd": 0.0039054722177974733
+  },
+  "ratio_of_ratios_small": {
+   "mean": 0.6235621974287626,
+   "lo": 0.6201030324302131,
+   "hi": 0.6267594505903308,
+   "sd": 0.0017068292637285821
+  },
+  "q2r_over_c1r_sq_small": {
+   "mean": 1.0821284867666219,
+   "lo": 1.071041694492941,
+   "hi": 1.0940145602140736,
+   "sd": 0.005884006463529062
+  },
+  "C_ratio_tau005": {
+   "mean": 0.5701070242831896,
+   "lo": 0.5604109962057187,
+   "hi": 0.5792468600350901,
+   "sd": 0.0048363144202246255
+  },
+  "Q_ratio_tau005": {
+   "mean": 0.35436464515070654,
+   "lo": 0.34634294322959286,
+   "hi": 0.3619213884375774,
+   "sd": 0.004007475728954405
+  },
+  "Qr_over_Cr_sq_tau005": {
+   "mean": 1.090305138101316,
+   "lo": 1.0786757919699455,
+   "hi": 1.1027298295276657,
+   "sd": 0.006183689150450117
+  }
+ },
+ "tests": {
+  "q2_ratio_excludes_0p25": false,
+  "c1_ratio_excludes_0p50": true,
+  "ratio_of_ratios_covers_0p50": true,
+  "q2r_over_c1r_sq_excludes_1": true,
+  "q2_ratio_small_excludes_0p25": true,
+  "ratio_of_ratios_small_excludes_0p50": true,
+  "Qr_over_Cr_sq_tau005_excludes_1": true
+ },
+ "luck": {
+  "point_gap_from_half": 1.7619243728950185e-05,
+  "boot_sd": 0.03740679688228611,
+  "frac_boot_at_least_as_close": 0.0003,
+  "note": "the five-digit agreement is a point-estimate coincidence inside a distribution two thousand times wider"
+ },
+ "overlap_crosscheck": {
+  "max_rel_dev_C_paper": 0.0,
+  "max_rel_dev_Q_paper": 0.0,
+  "max_rel_dev_C_endpoint": 0.0,
+  "max_rel_dev_Q_endpoint": 0.0,
+  "reproduced_c1_ratio": 0.5572521801783413,
+  "reproduced_q2_ratio": 0.2786162717271896,
+  "rho": [
+   0.9536014395993769,
+   0.9511291848170439,
+   0.9451730495299242,
+   0.9289350816546529,
+   0.8774118185281482,
+   0.7922644484077135
+  ],
+  "beta_proj": [
+   0.5676972238819868,
+   0.5622022949585919,
+   0.5500695317254988,
+   0.5209966749139717,
+   0.45649290139397863,
+   0.4148201955762237
+  ],
+  "bootstrap_smallest_tau": {
+   "rho_tau005": {
+    "mean": 0.9535980474069722,
+    "lo": 0.9467157881910531,
+    "hi": 0.9599456045460057
+   },
+   "beta_proj_tau005": {
+    "mean": 0.5677118733297605,
+    "lo": 0.5570782349923328,
+    "hi": 0.5775615676610174
+   },
+   "orth_frac_tau005": {
+    "mean": 0.09063944583566065,
+    "lo": 0.07850443631280205,
+    "hi": 0.10372921638974078
+   }
+  },
+  "rho_excludes_1": true,
+  "note": "rho = E<dp,de>/sqrt(E||dp||^2 E||de||^2). rho = 1 <=> the endpoint rule rescales the SAME channel (the model behind c1/2, q2/4). rho < 1 is a second, partly orthogonal channel and cannot be a normalisation."
+ }
+}

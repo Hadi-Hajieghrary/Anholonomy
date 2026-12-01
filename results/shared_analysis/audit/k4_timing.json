@@ -1,0 +1,80 @@
+{
+ "machine": {
+  "cpu": "12th Gen Intel(R) Core(TM) i9-12950HX",
+  "ncpu": 16,
+  "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pydrake": "",
+  "loadavg_at_start": [
+   1.1396484375,
+   1.509765625,
+   2.35498046875
+  ]
+ },
+ "multibody": {
+  "plant": "multibody (Drake, closed loop)",
+  "N": 5,
+  "Tend": 130.0,
+  "rows": [
+   {
+    "repeat": 0,
+    "T_sim": 130.0,
+    "wall_advance": 50.94156616500004,
+    "wall_total": 50.967635219998556,
+    "speedup_advance": 2.5519435264108137,
+    "speedup_total": 2.5506382518801054
+   },
+   {
+    "repeat": 1,
+    "T_sim": 130.0,
+    "wall_advance": 46.751141025000834,
+    "wall_total": 46.76104689800013,
+    "speedup_advance": 2.780680795159217,
+    "speedup_total": 2.7800917349769563
+   },
+   {
+    "repeat": 2,
+    "T_sim": 130.0,
+    "wall_advance": 45.47784268799842,
+    "wall_total": 45.487817477000135,
+    "speedup_advance": 2.8585348889978666,
+    "speedup_total": 2.8579080556180014
+   }
+  ],
+  "speedup_advance_median": 2.780680795159217,
+  "speedup_total_median": 2.7800917349769563
+ },
+ "reduced": {
+  "plant": "reduced (Tier-1 kinematic, PRESCRIBED steering -- open loop)",
+  "N": 5,
+  "Tend": 120.0,
+  "dt": 0.01,
+  "rows": [
+   {
+    "repeat": 0,
+    "T_sim": 120.0,
+    "wall_total": 7.597010862000388,
+    "speedup_total": 15.795686248157146
+   },
+   {
+    "repeat": 1,
+    "T_sim": 120.0,
+    "wall_total": 7.571169562999785,
+    "speedup_total": 15.84959879731641
+   },
+   {
+    "repeat": 2,
+    "T_sim": 120.0,
+    "wall_total": 7.614277721999315,
+    "speedup_total": 15.759866448434595
+   }
+  ],
+  "speedup_total_median": 15.795686248157146
+ },
+ "loadavg_at_end": [
+  1.39453125,
+  1.5087890625,
+  2.20947265625
+ ]
+}

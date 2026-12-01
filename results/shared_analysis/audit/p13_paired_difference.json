@@ -1,0 +1,62 @@
+{
+ "what": "paired difference in the leading estimate-level coefficient, c1_endpoint - c1_paper",
+ "source": {
+  "record": "results/01_constraint_induced_sheaves/wpb_noisy_gate.json",
+  "units": "24 (form_id, seed) replicates x 6 tau in {0.05,0.1,0.2,0.4,0.8,1.6}",
+  "fit": "unweighted least squares C ~ c1*tau + c2*tau^2, no intercept, full 6-tau grid",
+  "aggregation": "unweighted mean over the 24 replicates, both arms on the SAME picks",
+  "n_replicates": 24,
+  "n_boot": 20000,
+  "boot_seed": 20260810
+ },
+ "point": {
+  "c1_paper": 0.05759876240030039,
+  "c1_endpoint": 0.03209703592314166,
+  "difference": -0.025501726477158725,
+  "ratio": 0.5572521801783413
+ },
+ "bootstrap_multiplicity_weighted": {
+  "mean": -0.025472114697177847,
+  "sd": 0.002531121191397476,
+  "lo": -0.03047071511183597,
+  "hi": -0.020599599899190177
+ },
+ "bootstrap_basic_pivotal_ci": [
+  -0.030403853055127272,
+  -0.02053273784248148
+ ],
+ "bootstrap_set_collapsed": {
+  "mean": -0.02548740081875206,
+  "sd": 0.001953750669800443,
+  "lo": -0.029265909571680942,
+  "hi": -0.021627407822540492
+ },
+ "ratio_ci": {
+  "mean": 0.557244970777949,
+  "sd": 0.005660722646616819,
+  "lo": 0.5459715222968115,
+  "hi": 0.5681284172110628
+ },
+ "stored_interval": [
+  -0.029264759199102517,
+  -0.02155790642112978
+ ],
+ "stored_vs_recomputed": {
+  "stored": [
+   -0.029264759199102517,
+   -0.02155790642112978
+  ],
+  "recomputed_percentile": [
+   -0.03047071511183597,
+   -0.020599599899190177
+  ],
+  "set_collapsed_percentile": [
+   -0.029265909571680942,
+   -0.021627407822540492
+  ],
+  "stored_width": 0.0077068527779727385,
+  "recomputed_width": 0.009871115212645793,
+  "set_collapsed_width": 0.00763850174914045
+ },
+ "excludes_zero": true
+}

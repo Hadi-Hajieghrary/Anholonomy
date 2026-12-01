@@ -1,0 +1,56 @@
+[
+ {
+  "seed": 0,
+  "anees_corrected": 0.08377873614722527,
+  "perp_corrected": 0.08777336715398094,
+  "drift_corrected": 1.6647559714809115,
+  "anees_legacy": 4.017646901134874,
+  "perp_legacy": 3.2571236585883345,
+  "drift_legacy": 1.6647905652539845
+ },
+ {
+  "seed": 1,
+  "anees_corrected": 0.16212253583824868,
+  "perp_corrected": 0.21121330011397524,
+  "drift_corrected": 1.7218473908702074,
+  "anees_legacy": 3.119251020291136,
+  "perp_legacy": 2.718703074410201,
+  "drift_legacy": 1.7262808654880586
+ },
+ {
+  "seed": 2,
+  "anees_corrected": 0.13275532272286353,
+  "perp_corrected": 0.16478203977027076,
+  "drift_corrected": 1.6629597835484045,
+  "anees_legacy": 3.5747654311053165,
+  "perp_legacy": 3.1330450451296383,
+  "drift_legacy": 1.662851503052589
+ },
+ {
+  "seed": 3,
+  "anees_corrected": 0.21419456341340137,
+  "perp_corrected": 0.21170920579436553,
+  "drift_corrected": 1.614356912177701,
+  "anees_legacy": 4.23413595995577,
+  "perp_legacy": 3.5600589158010236,
+  "drift_legacy": 1.616917141710476
+ },
+ {
+  "seed": 4,
+  "anees_corrected": 0.14354306508392295,
+  "perp_corrected": 0.13870714572285203,
+  "drift_corrected": 1.6761974244072704,
+  "anees_legacy": 4.78248726916712,
+  "perp_legacy": 4.033331286322538,
+  "drift_legacy": 1.6774079633247034
+ },
+ {
+  "seed": 5,
+  "anees_corrected": 0.14172555291210046,
+  "perp_corrected": 0.13010687989714054,
+  "drift_corrected": 1.6685777158362314,
+  "anees_legacy": 4.023715231105548,
+  "perp_legacy": 3.4060270917606212,
+  "drift_legacy": 1.6678127755605863
+ }
+]

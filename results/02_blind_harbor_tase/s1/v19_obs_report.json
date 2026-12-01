@@ -1,0 +1,371 @@
+{
+ "tolerances": [
+  1e-06,
+  1e-09,
+  1e-12
+ ],
+ "rows": [
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shipped",
+   "channels": "direction",
+   "rank_1e6": 5,
+   "rank_1e9": 5,
+   "rank_1e12": 5,
+   "practical": 5,
+   "gap_decades": 15.986918833937207,
+   "gauge_information": 0.0,
+   "agent0_observable": 1,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th",
+    "d_sigma",
+    "d_beta",
+    "d_b",
+    "d_m_v"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shipped",
+   "channels": "direction+fusion",
+   "rank_1e6": 35,
+   "rank_1e9": 35,
+   "rank_1e12": 35,
+   "practical": 33,
+   "gap_decades": 11.018511031918779,
+   "gauge_information": 3694.0740323340456,
+   "agent0_observable": 7,
+   "agent0_unobservable_axes": [
+    "d_sigma"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 35,
+   "rank_1e9": 35,
+   "rank_1e12": 35,
+   "practical": 35,
+   "gap_decades": 11.549723473128287,
+   "gauge_information": 3747.6775619760338,
+   "agent0_observable": 7,
+   "agent0_unobservable_axes": [
+    "d_sigma"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_ss",
+   "channels": "direction",
+   "rank_1e6": 10,
+   "rank_1e9": 10,
+   "rank_1e12": 10,
+   "practical": 10,
+   "gap_decades": 13.193946614378135,
+   "gauge_information": 0.0,
+   "agent0_observable": 2,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th",
+    "d_beta",
+    "d_b",
+    "d_m_v"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_ss",
+   "channels": "direction+fusion",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 38,
+   "gap_decades": null,
+   "gauge_information": 3694.0740323340488,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_ss",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 40,
+   "gap_decades": null,
+   "gauge_information": 3747.677561976035,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_full",
+   "channels": "direction",
+   "rank_1e6": 25,
+   "rank_1e9": 25,
+   "rank_1e12": 25,
+   "practical": 20,
+   "gap_decades": 9.662583421608561,
+   "gauge_information": 0.0,
+   "agent0_observable": 5,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_full",
+   "channels": "direction+fusion",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 38,
+   "gap_decades": null,
+   "gauge_information": 3694.0740323340515,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_ode_full",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 40,
+   "gap_decades": null,
+   "gauge_information": 3747.6775619760397,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_pose",
+   "channels": "direction",
+   "rank_1e6": 5,
+   "rank_1e9": 5,
+   "rank_1e12": 5,
+   "practical": 5,
+   "gap_decades": 15.986918833937207,
+   "gauge_information": 0.0,
+   "agent0_observable": 1,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th",
+    "d_sigma",
+    "d_beta",
+    "d_b",
+    "d_m_v"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_pose",
+   "channels": "direction+fusion",
+   "rank_1e6": 39,
+   "rank_1e9": 39,
+   "rank_1e12": 40,
+   "practical": 37,
+   "gap_decades": 4.166165477495794,
+   "gauge_information": 3694.0740323340515,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "shape_pose",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 40,
+   "gap_decades": null,
+   "gauge_information": 3747.6775619760288,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "restored",
+   "channels": "direction",
+   "rank_1e6": 25,
+   "rank_1e9": 25,
+   "rank_1e12": 25,
+   "practical": 20,
+   "gap_decades": 9.662583421608561,
+   "gauge_information": 0.0,
+   "agent0_observable": 5,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th"
+   ]
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "restored",
+   "channels": "direction+fusion",
+   "rank_1e6": 39,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 38,
+   "gap_decades": null,
+   "gauge_information": 3694.0740323340437,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "full_transit_0_450s",
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 40,
+   "gap_decades": null,
+   "gauge_information": 3747.6775619760288,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "leg1_straight_100_160s",
+   "phi": "shipped",
+   "channels": "direction",
+   "rank_1e6": 5,
+   "rank_1e9": 5,
+   "rank_1e12": 5,
+   "practical": 5,
+   "gap_decades": null,
+   "gauge_information": 0.0,
+   "agent0_observable": 1,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th",
+    "d_sigma",
+    "d_beta",
+    "d_b",
+    "d_m_v"
+   ]
+  },
+  {
+   "window": "leg1_straight_100_160s",
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 35,
+   "rank_1e9": 35,
+   "rank_1e12": 35,
+   "practical": 31,
+   "gap_decades": null,
+   "gauge_information": 41.73340596073903,
+   "agent0_observable": 7,
+   "agent0_unobservable_axes": [
+    "d_sigma"
+   ]
+  },
+  {
+   "window": "leg1_straight_100_160s",
+   "phi": "restored",
+   "channels": "direction",
+   "rank_1e6": 23,
+   "rank_1e9": 25,
+   "rank_1e12": 25,
+   "practical": 11,
+   "gap_decades": null,
+   "gauge_information": 0.0,
+   "agent0_observable": 5,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th"
+   ]
+  },
+  {
+   "window": "leg1_straight_100_160s",
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 35,
+   "gap_decades": null,
+   "gauge_information": 41.73340596073905,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  },
+  {
+   "window": "turn_190_250s",
+   "phi": "shipped",
+   "channels": "direction",
+   "rank_1e6": 5,
+   "rank_1e9": 5,
+   "rank_1e12": 5,
+   "practical": 5,
+   "gap_decades": null,
+   "gauge_information": 0.0,
+   "agent0_observable": 1,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th",
+    "d_sigma",
+    "d_beta",
+    "d_b",
+    "d_m_v"
+   ]
+  },
+  {
+   "window": "turn_190_250s",
+   "phi": "shipped",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 35,
+   "rank_1e9": 35,
+   "rank_1e12": 35,
+   "practical": 33,
+   "gap_decades": null,
+   "gauge_information": 42.18336280888209,
+   "agent0_observable": 7,
+   "agent0_unobservable_axes": [
+    "d_sigma"
+   ]
+  },
+  {
+   "window": "turn_190_250s",
+   "phi": "restored",
+   "channels": "direction",
+   "rank_1e6": 25,
+   "rank_1e9": 25,
+   "rank_1e12": 25,
+   "practical": 15,
+   "gap_decades": null,
+   "gauge_information": 0.0,
+   "agent0_observable": 5,
+   "agent0_unobservable_axes": [
+    "xi_G.x",
+    "xi_G.y",
+    "xi_G.th"
+   ]
+  },
+  {
+   "window": "turn_190_250s",
+   "phi": "restored",
+   "channels": "direction+fusion+fiducial",
+   "rank_1e6": 40,
+   "rank_1e9": 40,
+   "rank_1e12": 40,
+   "practical": 38,
+   "gap_decades": null,
+   "gauge_information": 42.18336280888212,
+   "agent0_observable": 8,
+   "agent0_unobservable_axes": []
+  }
+ ]
+}

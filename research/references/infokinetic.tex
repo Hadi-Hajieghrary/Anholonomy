@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,enumitem,booktabs}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{problem}{Problem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\Jinfo}{\mathcal{J}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+
+\title{\vspace{-1.5cm}The Information--Kinetic Sub-Riemannian Structure\\
+\large Decentralized minimum-uncertainty trajectory planning for constrained cooperative transport}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\section{Problem formulation}
+
+\begin{problem}[Decentralized minimum-uncertainty cooperative transport]
+$N$ vehicles tow one load through inextensible taut cables (the constrained system of the companion documents; admissible distribution $\D_N$ of rank $N{+}2$ on $M_c^{(N)}$). Each vehicle $i$ measures \emph{only}: its own pose and its own cable-tension channel (magnitude $T^{(i)}$ and/or direction $\sigma_i^{(i)}$). There is no inter-vehicle communication beyond, at most, one shared scalar (the load-speed profile). Each vehicle chooses its own inputs. Find per-agent trajectory plans that
+\emph{(i)} transport the load along a reference while satisfying all constraints,
+\emph{(ii)} minimize each agent's uncertainty about the consensus point (load pose) --- equivalently, maximize the information its own tension channel accumulates,
+\emph{(iii)} decentralize exactly, and
+\emph{(iv)} expose the fundamental limits: where information vanishes, and what the maximal admissible exchange rate between transport effort and information is.
+\end{problem}
+
+Why this is a \emph{genuine} problem: by the pose-only insufficiency result (observer companion, Prop.~4.1), all load information flows through the tension channel; by the sensitivity results, that channel's gain is a function of the \emph{shape angles}, which the agent's own trajectory determines. Hence planning and sensing are coupled \emph{through the constraint geometry itself} --- not through an external sensor model, as in perception-aware planning. The question is whether this coupling has an exact intrinsic structure, or only a numerical-optimization treatment.
+
+\textbf{Standing assumptions.} Those of the observer companion (A1--A9), taut mode throughout ($v_i\cos\sigma_i\ge0$ imposed as a state constraint), unit masses where stated, and one addition:
+\begin{itemize}[leftmargin=1.6em]
+\item[\textbf{A10.}] \emph{(Channel noise model.)} Tension-magnitude noise intensity $r_T$ constant; tension-\emph{direction} noise intensity $r_\phi=r_0/T^2$ (angular jitter of a cable is inversely proportional to its tension --- a taut cable points, a slack one flops). A10 is a modeling choice; it is what makes Lemma~\ref{lem:quad} \emph{exact} rather than approximate.
+\end{itemize}
+
+\section{The information channel is the complement of the actuation channel}
+
+Let $P$ be the $G$-orthogonal projection onto $\D$ and $P'=I-P$ (proofs companion, Prop.~2.2--2.3). Applied wrench $F$, $Y=G^\sharp F$.
+
+\begin{lemma}[Effort--information partition]\label{lem:partition}
+The decomposition $Y=PY+P'Y$ is $G$-orthogonal, hence exact:
+$\|Y\|_G^2=\|PY\|_G^2+\|P'Y\|_G^2$. The $P$-component is the only part that moves the constrained system; the $P'$-component is absorbed by the reaction and is precisely what the multiplier (tension) channel reads (proofs companion, Prop.~8.1--8.2). For a unit thrust along the vehicle's heading ($F=e_3^\flat$, unit masses):
+\begin{equation}
+\underbrace{\|Pe_3\|^2=\frac{h^2}{h^2+h_i^2}}_{\text{motion fraction}},\qquad
+\underbrace{\|P'e_3\|^2=\frac{h_i^2}{h^2+h_i^2}}_{\text{reaction (sensed) fraction}},\qquad
+\text{sum}=1 .
+\label{eq:partition}
+\end{equation}
+\end{lemma}
+\emph{Proof.} Orthogonality of $P$; $\langle e_3,X_3\rangle=h$, $\|X_3\|^2=h^2+h_i^2$, so $Pe_3=hX_3/(h^2+h_i^2)$; compute norms. (Verified symbolically.) $\hfill\square$
+
+\begin{corollary}[Hauling transfer efficiency]\label{cor:transfer}
+The load-motion share of a unit vehicle thrust is
+\begin{equation}
+\eta_{\mathrm{haul}}=\frac{h^2h_i^2}{(h^2+h_i^2)^2}
+=\frac{\cos^2\sigma\,\cos^2\sigma_i}{(\cos^2\sigma+\cos^2\sigma_i)^2},
+\qquad
+\text{maximized exactly at }|h|=|h_i|\ (|\cos\sigma|=|\cos\sigma_i|),
+\label{eq:haul}
+\end{equation}
+and vanishing on either singular circle. \emph{Proof:} compute the $(x,y)$-block norm of $Pe_3$; maximize $u/(1+u)^2$ at $u=1$. (Verified symbolically.) $\hfill\square$
+\end{corollary}
+
+\begin{remark}
+Lemma~\ref{lem:partition} is the geometric statement that, through a bilateral constraint, \textbf{actuation and sensing are complementary orthogonal projections of the same wrench space}: what the constraint refuses to convert into motion, it converts into a measurable reaction. This is distinct from (i) classical Kalman controllability/observability duality, which relates a system to its \emph{adjoint} system, and (ii) transducer self-sensing (piezo/SMA), which is a material coupling. Here the split is produced by the \emph{constraint geometry} and its ratio $h^2:h_i^2$ is a computable function of the cooperative shape.
+\end{remark}
+
+\section{The information tensor and the deformed metric}
+
+The channels (observer companion, Eq.~(13)): $y_T=T+n_T$ with $T=\gamma v_i\cos\sigma_i\sec^2\sigma$, and $y_\phi=\sigma_i+\pi+n_\phi$. Shape state $\xi=(\sigma_i,\zeta)$, $\sigma=\sigma_i-\zeta$.
+
+\begin{lemma}[Exact velocity-quadratic Fisher rate]\label{lem:quad}
+Under A10 the instantaneous Fisher information rate about the shape is
+\begin{equation}
+\dot{\mathcal I}(q,v)\;=\;v_i^2\;\Xi(\sigma,\sigma_i),\qquad
+\Xi=\gamma^2\Big[\frac{g\,g^\top}{r_T}+\frac{\cos^2\sigma_i\sec^4\sigma}{r_0}\,e_1e_1^\top\Big]\succeq0,
+\label{eq:fisher}
+\end{equation}
+with $g=\sec^2\sigma\,\big(-\sin\sigma_i+2\cos\sigma_i\tan\sigma,\;-2\cos\sigma_i\tan\sigma\big)^\top$: \emph{exactly quadratic in the velocity}, with shape-dependent coefficient.
+\end{lemma}
+\emph{Proof.} Magnitude channel: $H_T=\partial_\xi T=\gamma v_i\,g^\top$ is linear in $v_i$, so $H_T^\top H_T/r_T=v_i^2\gamma^2gg^\top/r_T$. Direction channel: $H_\phi=e_1^\top$, Fisher $=H_\phi^\top H_\phi/r_\phi=(T^2/r_0)\,e_1e_1^\top$ and $T^2=\gamma^2v_i^2\cos^2\sigma_i\sec^4\sigma$. $\hfill\square$
+
+\begin{definition}[Information tensor; information--kinetic metric]\label{def:GL}
+Fix a weight $W\succeq0$ on shape space and let $\psi(\sigma,\sigma_i):=\tr\!\big(W\,\Xi\big)$. Since $v_i=\rho h$ on $\D$, the scalar information rate is $\tr(W\dot{\mathcal I})=\rho^2h^2\psi$: a quadratic form on $\D$. Define, for $\lambda\ge0$, the \emph{information--kinetic metric} on $\D$ (frame $(\rho,\eta,\eta_i)$, unit masses):
+\begin{equation}
+\boxed{\;
+G_\lambda\big|_{\D}=\big[(h^2+h_i^2)-2\lambda\,h^2\psi(\sigma,\sigma_i)\big]\,\dd\rho^{\otimes2}
++\dd\eta^{\otimes2}+\dd\eta_i^{\otimes2}.
+\;}
+\label{eq:GL}
+\end{equation}
+$(M_c,\;\D,\;G_\lambda)$ is the \textbf{information--kinetic sub-Riemannian structure}; it is a genuine sub-Riemannian structure for all $\lambda<\lambda^*$, where
+\begin{equation}
+\boxed{\;
+\lambda^*\;=\;\min_{(\sigma,\sigma_i)\in\T^2}\ \frac{h^2+h_i^2}{2h^2\,\psi}
+\;=\;\min_{(\sigma,\sigma_i)}\ \frac{\cos^2\sigma+\cos^2\sigma_i}{2\cos^2\sigma\;\psi(\sigma,\sigma_i)}\;
+\;}
+\label{eq:lstar}
+\end{equation}
+is the \emph{information capacity of the cooperative geometry}: the maximal admissible exchange rate between transport energy and information before the variational problem degenerates.
+\end{definition}
+
+\section{Main results}
+
+\begin{theorem}[Deformed-geodesic characterization of the energy--information Pareto front]\label{thm:A}
+For $0\le\lambda<\lambda^*$, the extremals of
+\begin{equation}
+J_\lambda[\gamma]=\int_0^{t_f}\Big[\tfrac12 G(v,v)\;-\;\lambda\,\tr\!\big(W\,\dot{\mathcal I}(q,v)\big)\Big]\dd t,
+\qquad v\in\D_{\gamma(t)},
+\label{eq:cost}
+\end{equation}
+over admissible curves with fixed endpoints are exactly the \textbf{normal sub-Riemannian geodesics of $(\D,G_\lambda)$}. Sweeping $\lambda\in[0,\lambda^*)$ traces the Pareto front between transport energy and accumulated Fisher information; at $\lambda=0$ one recovers the original minimum-energy transport geodesics, and as $\lambda\uparrow\lambda^*$ the metric degenerates along the maximally informative velocity direction at the minimizing shape.
+\end{theorem}
+\emph{Proof.} By Lemma~\ref{lem:quad}, the integrand is $\tfrac12 G(v,v)-\lambda\rho^2h^2\psi=\tfrac12 G_\lambda(v,v)$ with $G_\lambda$ of \eqref{eq:GL}: the cost is again a \emph{pure kinetic energy}, for the deformed metric. For planning, the correct constrained calculus of variations is the vakonomic one (we optimize over admissible curves; we do not derive physics), whose first-order conditions are the sub-Riemannian Pontryagin extremals of the structure $(\D,G_\lambda)$: with a $G_\lambda$-orthonormal frame $\{f_a\}$ of $\D$, normal extremals solve $\dot q=\sum_a\langle p,f_a\rangle f_a$, $\dot p=-\partial_q H$, $H=\tfrac12\sum_a\langle p,f_a\rangle^2$. Positivity of $G_\lambda$ on $\D$ for $\lambda<\lambda^*$ follows from \eqref{eq:lstar} by construction; $\D$ is bracket-generating of step $\le3$ everywhere (proofs companion, Thm.~5.5), so the structure and its geodesic flow are well defined. Abnormal extremals are not classified here (open; see \S6). $\hfill\square$
+
+\begin{corollary}[Steady towing is the least-informative motion]\label{cor:blind}
+On the towing equilibrium $\sigma=\sigma_i=0$ (dead-astern, aligned): $\nabla_\xi T=0$ --- the magnitude channel is first-order blind --- and the direction channel carries no $\zeta$-information ($H_\phi=e_1^\top$). Hence the aligned equilibrium is a critical point of the information rate, and persistent informativeness requires deviating from it: the deformed geodesics of Theorem~\ref{thm:A} \emph{provably} bias toward off-axis tow angles or weaving. \emph{Proof:} $\partial_{\sigma_i}T=\gamma v_i(-\sin\sigma_i+2\cos\sigma_i\tan\sigma)\sec^2\sigma$, $\partial_\zeta T=-2\gamma v_i\cos\sigma_i\sec^2\sigma\tan\sigma$; both vanish at $\sigma=\sigma_i=0$. (Verified symbolically.) $\hfill\square$
+\end{corollary}
+
+\begin{theorem}[Exact belief reduction to shape space]\label{thm:B}
+Under the shape--group cascade and the exact log-linearity of the group error (proofs companion, Prop.~6.2, Lem.~6.4), the terminal covariance of the consensus-point (group) estimate is an \emph{affine functional} of the shape-belief trajectory:
+\begin{equation}
+\Sigma_G(t_f)=\Phi(t_f,0)\,\Sigma_G(0)\,\Phi^\top(t_f,0)
++\int_0^{t_f}\Phi(t_f,s)\Big[D(s)\,\Sigma_S(s)\,D^\top(s)+Q_G\Big]\Phi^\top(t_f,s)\,\dd s,
+\label{eq:reduction}
+\end{equation}
+where $\Phi$ is the fundamental matrix of $-\mathrm{ad}_{\xi(t)}$ and $D=\partial(\delta\xi)/\partial(\text{shape error})$ is the coupling of Lem.~6.4(b). Consequently the minimum-uncertainty planning problem reduces \emph{exactly} from the full belief space to the shape belief space $(\sigma_i,\zeta,\Sigma_S)$ --- dimension $2+3$ per pair instead of $8+36$ --- with $\Sigma_S$ propagated by the shape Riccati equation whose information rate is \eqref{eq:fisher}.
+\end{theorem}
+\emph{Proof.} Lemma 6.4(a) gives $e(t)=\Phi(t,0)e(0)$ plus the Duhamel response to the coupling $-\delta\xi$; taking covariances of the first-order coupled equation yields \eqref{eq:reduction}, linear in $\Sigma_S(\cdot)$. The shape subsystem is autonomous (Prop.~6.2) and all channels measure shape only (Lem.~\ref{lem:quad}), so the shape Riccati closes on $(\sigma_i,\zeta,\Sigma_S)$. $\hfill\square$
+
+\begin{theorem}[Decentralized separation through the consensus scalar]\label{thm:C}
+For $N$ agents, with load speed $s$ and per-pair projections $h^{(i)},h_i^{(i)},\psi^{(i)}$, the joint information--kinetic metric on $\D_N$ is
+\begin{equation}
+G_\lambda\big|_{\D_N}
+=\Big[M+\sum_{i=1}^N\Big(\tfrac{h^{(i)}}{h_i^{(i)}}\Big)^2\big(m_i-2\lambda\,\psi^{(i)}\big)\Big]\dd s^{\otimes2}
++J\,\dd\eta^{\otimes2}+\sum_i J_i\,\dd\eta_i^{\otimes2}:
+\label{eq:GLN}
+\end{equation}
+the $\dd s$-coefficient is an \emph{additive aggregate of per-agent terms, each depending only on that agent's own shape}, and the $\eta_i$-blocks are decoupled. Consequently, \textbf{conditional on the consensus profile $(s(\cdot),\eta(\cdot))$, the joint deformed geodesic problem separates into $N$ independent two-dimensional shape problems}; the only coordination required is agreement on one scalar function of time, obtainable by aggregating each agent's marginal (energy $-\lambda\cdot$information) cost of speed.
+\end{theorem}
+\emph{Proof.} Per-pair slaving $v_i=s\,h^{(i)}/h_i^{(i)}$ (proofs companion, Prop.~9.2) substituted into kinetic energy and into Lemma~\ref{lem:quad} per agent; the Fisher terms add because the channels are per-agent independent (star structure, Prop.~9.3). Given $(s,\eta)$, the remaining decision variables $(\eta_i)$ and states (shape$_i$) appear in separated blocks of the Lagrangian. $\hfill\square$
+
+\section{Novelty positioning}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.30\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+\toprule
+\textbf{Nearest family} & \textbf{What it does} & \textbf{Distance to this work}\\
+\midrule
+Perception-aware / observability-aware planning (Fisher-information fields; Gramian costs; perception-aware MPC) & Adds an information term or precomputed field to a numerical trajectory optimizer; exteroceptive sensors (vision/LiDAR) & Information enters here through the \emph{constraint force}; the tradeoff is an \emph{exact metric deformation} with an intrinsic capacity $\lambda^*$, not a weighted cost; extremals are geodesics, not solver output\\
+\midrule
+Slung-load / tension-based estimation (load cells, swing EKFs, Udwadia--Kalaba sensorless estimation) & Estimates payload state from tension/IMU given a trajectory & No planning-for-information; the excitation--observability link is at most empirical; no geometric channel model, no blind-set theorem\\
+\midrule
+Belief-space planning (T-LQG, covariance-free collocation, covariance steering); symmetry reduction for deterministic planning; IEKF/EqF filtering & Fights covariance dimensionality numerically; reduces \emph{either} the planning \emph{or} the filtering by symmetry & Theorem~\ref{thm:B} is an \emph{exact structural} reduction of the joint belief-planning problem (cascade $+$ log-linearity), specific to the constrained cooperative class\\
+\midrule
+Self-sensing actuation (piezo duality, SMA resistance); Kalman duality & Material-level transducer coupling; system--adjoint duality & Lemma~\ref{lem:partition}: actuation and sensing as \emph{complementary orthogonal projections induced by a constraint}, with computable shape-dependent ratio --- a geometric, not material or adjoint, statement\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The claimed novel mathematical contribution is therefore the \textbf{package}: Lemma~\ref{lem:partition} (constraint-induced actuation--information complementarity), Lemma~\ref{lem:quad} (exact quadratic Fisher rate under A10), Definition~\ref{def:GL} (the information--kinetic sub-Riemannian structure and its capacity $\lambda^*$), and Theorems~\ref{thm:A}--\ref{thm:C} (Pareto front $=$ deformed geodesics; exact belief reduction; exact decentralization through one scalar). Each ingredient's neighbors exist; the object and the three theorems, to the best of a four-family literature check, do not.
+
+\section{Honest limitations and roadmap}
+
+\emph{(i) Surrogate.} $J_\lambda$ maximizes accumulated Fisher information (a Gramian/CRB surrogate); it equals the true terminal-covariance objective exactly only in the vanishing-process-noise limit. The exact objective couples through the shape Riccati; Theorem~\ref{thm:B} makes that coupled problem five-dimensional per pair, hence tractable --- but the clean geodesic characterization holds for the surrogate.
+\emph{(ii) A10.} The $r_\phi\propto1/T^2$ direction-noise model is physically motivated but chosen to make Lemma~\ref{lem:quad} exact; other models give velocity-quadratic Fisher only approximately (then $G_\lambda$ is the quadratic osculant and Theorem~\ref{thm:A} is first-order).
+\emph{(iii) Taut mode.} $v_i\cos\sigma_i\ge0$ must be carried as a state constraint (slack handled by the hybrid observer; a slack-tolerant planner is an MPCC).
+\emph{(iv) Abnormal extremals} of $(\D,G_\lambda)$ are not classified.
+\emph{(v) Open next steps, in leverage order:} compute the deformed geodesic flow on the shape torus numerically and exhibit the predicted weaving (falsifiable); prove a contraction/uniform-observability bound for the shape Riccati along deformed geodesics away from the blind point (turning Cor.~\ref{cor:blind} into a quantitative persistence-of-excitation theorem); classify the degeneration of $G_\lambda$ at $\lambda^*$ (the ``information highway'' limit); extend $\lambda^*$ to the $N$-agent aggregate of \eqref{eq:GLN} and study its scaling in $N$; SE(3) generalization, where the ambient connection is no longer flat.
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{
+\textbf{Answer in one paragraph.} Yes. The constraint that couples the agents is simultaneously their information channel: actuation and sensing are complementary orthogonal projections of the same wrench space (Lem.~\ref{lem:partition}), the channel's Fisher rate is exactly quadratic in velocity (Lem.~\ref{lem:quad}), and therefore the entire energy--information Pareto front of cooperative transport is the geodesic flow of one intrinsic object --- the information--kinetic sub-Riemannian metric $G_\lambda=G-2\lambda\,\Jinfo$ --- valid up to an explicitly computable capacity $\lambda^*$ \eqref{eq:lstar}. The problem reduces exactly to the shape torus (Thm.~\ref{thm:B}) and separates exactly across agents given one consensus scalar (Thm.~\ref{thm:C}); its geometry predicts, provably, that steady towing is the least informative motion (Cor.~\ref{cor:blind}) and that hauling efficiency peaks at $|\cos\sigma|=|\cos\sigma_i|$ (Cor.~\ref{cor:transfer}).
+}}
+\end{center}
+
+\end{document}

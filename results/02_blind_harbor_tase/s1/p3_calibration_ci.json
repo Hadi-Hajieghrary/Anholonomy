@@ -1,0 +1,131 @@
+{
+ "n": 23,
+ "mean": 0.17764782608695653,
+ "median": 0.1435,
+ "ci": [
+  0.13813684782608698,
+  0.22816304347826086
+ ],
+ "complement_mean": 0.17091304347826086,
+ "complement_ci": [
+  0.13866445652173914,
+  0.2054026086956522
+ ],
+ "per_seed": [
+  {
+   "seed": 0,
+   "anees": 0.0838,
+   "complement": 0.0878
+  },
+  {
+   "seed": 1,
+   "anees": 0.1621,
+   "complement": 0.2112
+  },
+  {
+   "seed": 2,
+   "anees": 0.1328,
+   "complement": 0.1648
+  },
+  {
+   "seed": 3,
+   "anees": 0.2142,
+   "complement": 0.2117
+  },
+  {
+   "seed": 4,
+   "anees": 0.1435,
+   "complement": 0.1387
+  },
+  {
+   "seed": 5,
+   "anees": 0.1417,
+   "complement": 0.1301
+  },
+  {
+   "seed": 6,
+   "anees": 0.0696,
+   "complement": 0.0555
+  },
+  {
+   "seed": 7,
+   "anees": 0.1328,
+   "complement": 0.1179
+  },
+  {
+   "seed": 8,
+   "anees": 0.2184,
+   "complement": 0.254
+  },
+  {
+   "seed": 9,
+   "anees": 0.0894,
+   "complement": 0.071
+  },
+  {
+   "seed": 10,
+   "anees": 0.4917,
+   "complement": 0.271
+  },
+  {
+   "seed": 11,
+   "anees": 0.5024,
+   "complement": 0.3743
+  },
+  {
+   "seed": 12,
+   "anees": 0.1816,
+   "complement": 0.1639
+  },
+  {
+   "seed": 13,
+   "anees": 0.2077,
+   "complement": 0.2308
+  },
+  {
+   "seed": 14,
+   "anees": 0.0804,
+   "complement": 0.0595
+  },
+  {
+   "seed": 15,
+   "anees": 0.1436,
+   "complement": 0.1807
+  },
+  {
+   "seed": 16,
+   "anees": 0.2338,
+   "complement": 0.1744
+  },
+  {
+   "seed": 17,
+   "anees": 0.1386,
+   "complement": 0.1626
+  },
+  {
+   "seed": 18,
+   "anees": 0.1009,
+   "complement": 0.1015
+  },
+  {
+   "seed": 19,
+   "anees": 0.1475,
+   "complement": 0.1862
+  },
+  {
+   "seed": 20,
+   "anees": 0.1074,
+   "complement": 0.1085
+  },
+  {
+   "seed": 21,
+   "anees": 0.1216,
+   "complement": 0.1246
+  },
+  {
+   "seed": 22,
+   "anees": 0.2404,
+   "complement": 0.3503
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+  "n_agents": 5,
+  "nerr": 9,
+  "network_dim": 45,
+  "note": "Phi by central differences of estimator_core.propagate",
+  "production (correction off)|direction": {
+    "rank": 5,
+    "dim": 45,
+    "nullity": 40,
+    "gauge_dim_in_kernel": 3.0,
+    "gauge_information_rel": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rank_on_quotient": 5,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "xi_G.x": 5.0,
+      "xi_G.y": 5.0,
+      "xi_G.th": 5.0,
+      "d_sigma": 5.0,
+      "d_beta": 5.0,
+      "d_b": 5.0,
+      "d_theta_a": 5.0,
+      "d_eta": 5.0
+    }
+  },
+  "production (correction off)|direction+fusion": {
+    "rank": 34,
+    "dim": 45,
+    "nullity": 11,
+    "gauge_dim_in_kernel": 1.0,
+    "gauge_information_rel": [
+      0.001077,
+      0.0004243,
+      7.589e-11
+    ],
+    "rank_on_quotient": 32,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "xi_G.th": 1.0,
+      "d_sigma": 5.0,
+      "d_eta": 5.0
+    }
+  },
+  "production (correction off)|direction+fusion+fiducial": {
+    "rank": 35,
+    "dim": 45,
+    "nullity": 10,
+    "gauge_dim_in_kernel": 0.0,
+    "gauge_information_rel": [
+      0.001091,
+      0.001019,
+      0.0004601
+    ],
+    "rank_on_quotient": 32,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "d_sigma": 5.0,
+      "d_eta": 5.0
+    }
+  },
+  "correction on|direction": {
+    "rank": 25,
+    "dim": 45,
+    "nullity": 20,
+    "gauge_dim_in_kernel": 3.0,
+    "gauge_information_rel": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rank_on_quotient": 25,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "xi_G.x": 5.0,
+      "xi_G.y": 5.0,
+      "xi_G.th": 5.0,
+      "d_theta_a": 5.0
+    }
+  },
+  "correction on|direction+fusion": {
+    "rank": 38,
+    "dim": 45,
+    "nullity": 7,
+    "gauge_dim_in_kernel": 2.0,
+    "gauge_information_rel": [
+      1.349e-05,
+      3.185e-13,
+      2.539e-13
+    ],
+    "rank_on_quotient": 37,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "xi_G.x": 1.0,
+      "xi_G.y": 1.0,
+      "d_theta_a": 5.0
+    }
+  },
+  "correction on|direction+fusion+fiducial": {
+    "rank": 40,
+    "dim": 45,
+    "nullity": 5,
+    "gauge_dim_in_kernel": 0.0,
+    "gauge_information_rel": [
+      1.523e-05,
+      2.275e-08,
+      2.085e-08
+    ],
+    "rank_on_quotient": 37,
+    "quotient_dim": 42,
+    "unobservable_axes": {
+      "d_theta_a": 5.0
+    }
+  }
+}

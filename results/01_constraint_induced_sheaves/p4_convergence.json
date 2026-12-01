@@ -1,0 +1,569 @@
+[
+ {
+  "gamma": 1.0,
+  "form": 0,
+  "seed": 0,
+  "t_conv": 118.01000000002347,
+  "converged": true,
+  "final_rmse": 0.39962410154548905,
+  "init_err": 0.012234449575385314
+ },
+ {
+  "gamma": 1.0,
+  "form": 0,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.5944610994479037,
+  "init_err": 0.015011819833173998
+ },
+ {
+  "gamma": 1.0,
+  "form": 0,
+  "seed": 2,
+  "t_conv": 111.01000000001989,
+  "converged": true,
+  "final_rmse": 0.44443689752865084,
+  "init_err": 0.010298144468484365
+ },
+ {
+  "gamma": 1.0,
+  "form": 1,
+  "seed": 0,
+  "t_conv": 23.010000000000797,
+  "converged": true,
+  "final_rmse": 0.28416929951178377,
+  "init_err": 0.011399265780529513
+ },
+ {
+  "gamma": 1.0,
+  "form": 1,
+  "seed": 1,
+  "t_conv": 106.21000000001743,
+  "converged": true,
+  "final_rmse": 0.48390491058264723,
+  "init_err": 0.020706021715880006
+ },
+ {
+  "gamma": 1.0,
+  "form": 1,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.824528969863888,
+  "init_err": 0.02453577212952024
+ },
+ {
+  "gamma": 1.0,
+  "form": 2,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.2702196805761483,
+  "init_err": 0.012606368881658041
+ },
+ {
+  "gamma": 1.0,
+  "form": 2,
+  "seed": 1,
+  "t_conv": 25.610000000001204,
+  "converged": true,
+  "final_rmse": 0.2601880546031016,
+  "init_err": 0.011449859469058937
+ },
+ {
+  "gamma": 1.0,
+  "form": 2,
+  "seed": 2,
+  "t_conv": 27.410000000001485,
+  "converged": true,
+  "final_rmse": 0.25551066654167154,
+  "init_err": 0.009270275385076006
+ },
+ {
+  "gamma": 1.0,
+  "form": 3,
+  "seed": 0,
+  "t_conv": 28.41000000000164,
+  "converged": true,
+  "final_rmse": 0.41168265357684203,
+  "init_err": 0.012013621816338757
+ },
+ {
+  "gamma": 1.0,
+  "form": 3,
+  "seed": 1,
+  "t_conv": 26.210000000001298,
+  "converged": true,
+  "final_rmse": 0.43537637678676144,
+  "init_err": 0.01007305740992456
+ },
+ {
+  "gamma": 1.0,
+  "form": 3,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.7098042160547304,
+  "init_err": 0.015459554673368162
+ },
+ {
+  "gamma": 1.0,
+  "form": 4,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.4711396785004101,
+  "init_err": 0.015643838722938064
+ },
+ {
+  "gamma": 1.0,
+  "form": 4,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.5923606499787359,
+  "init_err": 0.010200954798038906
+ },
+ {
+  "gamma": 1.0,
+  "form": 4,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.4891631531004816,
+  "init_err": 0.014267703588356306
+ },
+ {
+  "gamma": 1.0,
+  "form": 5,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.6111295019146176,
+  "init_err": 0.012127757642830899
+ },
+ {
+  "gamma": 1.0,
+  "form": 5,
+  "seed": 1,
+  "t_conv": 114.41000000002163,
+  "converged": true,
+  "final_rmse": 0.6078444181090744,
+  "init_err": 0.015201223438618924
+ },
+ {
+  "gamma": 1.0,
+  "form": 5,
+  "seed": 2,
+  "t_conv": 25.410000000001173,
+  "converged": true,
+  "final_rmse": 0.28966808768813673,
+  "init_err": 0.011803991512804202
+ },
+ {
+  "gamma": 1.0,
+  "form": 6,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.952950208326577,
+  "init_err": 0.006585335834128678
+ },
+ {
+  "gamma": 1.0,
+  "form": 6,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.269325134141385,
+  "init_err": 0.013312786149915573
+ },
+ {
+  "gamma": 1.0,
+  "form": 6,
+  "seed": 2,
+  "t_conv": 25.01000000000111,
+  "converged": true,
+  "final_rmse": 0.2826131993644924,
+  "init_err": 0.011373686722671358
+ },
+ {
+  "gamma": 3.0,
+  "form": 0,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.14203872038637,
+  "init_err": 0.030475235469297528
+ },
+ {
+  "gamma": 3.0,
+  "form": 0,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.6200797621005603,
+  "init_err": 0.034524756032101436
+ },
+ {
+  "gamma": 3.0,
+  "form": 0,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.6246946892056726,
+  "init_err": 0.029033490969511622
+ },
+ {
+  "gamma": 3.0,
+  "form": 1,
+  "seed": 0,
+  "t_conv": 88.61000000000843,
+  "converged": true,
+  "final_rmse": 0.3823556470984919,
+  "init_err": 0.03981261355573679
+ },
+ {
+  "gamma": 3.0,
+  "form": 1,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.3738472262663168,
+  "init_err": 0.050248748599577585
+ },
+ {
+  "gamma": 3.0,
+  "form": 1,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.2707794112339683,
+  "init_err": 0.06044780468274304
+ },
+ {
+  "gamma": 3.0,
+  "form": 2,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.3506571761173465,
+  "init_err": 0.032371389245704416
+ },
+ {
+  "gamma": 3.0,
+  "form": 2,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 0.6877520568974134,
+  "init_err": 0.03359155345255835
+ },
+ {
+  "gamma": 3.0,
+  "form": 2,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.2134247696214706,
+  "init_err": 0.021418225242358445
+ },
+ {
+  "gamma": 3.0,
+  "form": 3,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.6184820394020518,
+  "init_err": 0.03173565659778345
+ },
+ {
+  "gamma": 3.0,
+  "form": 3,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.3735535063683626,
+  "init_err": 0.01829737145297361
+ },
+ {
+  "gamma": 3.0,
+  "form": 3,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.5522801679892702,
+  "init_err": 0.04507555366710295
+ },
+ {
+  "gamma": 3.0,
+  "form": 4,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.2359803854096532,
+  "init_err": 0.03581190779759977
+ },
+ {
+  "gamma": 3.0,
+  "form": 4,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.8614923547874136,
+  "init_err": 0.02337690911781768
+ },
+ {
+  "gamma": 3.0,
+  "form": 4,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.3548926416787268,
+  "init_err": 0.03837879567734165
+ },
+ {
+  "gamma": 3.0,
+  "form": 5,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.0781295696832967,
+  "init_err": 0.026549925227827433
+ },
+ {
+  "gamma": 3.0,
+  "form": 5,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.050899769406209,
+  "init_err": 0.04254860007400483
+ },
+ {
+  "gamma": 3.0,
+  "form": 5,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.0748940898302273,
+  "init_err": 0.021488950399420885
+ },
+ {
+  "gamma": 3.0,
+  "form": 6,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.7965290472461657,
+  "init_err": 0.014265721628131675
+ },
+ {
+  "gamma": 3.0,
+  "form": 6,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.372107121398065,
+  "init_err": 0.031789587155661395
+ },
+ {
+  "gamma": 3.0,
+  "form": 6,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 1.1132986085910688,
+  "init_err": 0.03343685982806472
+ },
+ {
+  "gamma": 10.0,
+  "form": 0,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.696007754686708,
+  "init_err": 0.10038535184240652
+ },
+ {
+  "gamma": 10.0,
+  "form": 0,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.0420803533793612,
+  "init_err": 0.10689932615076785
+ },
+ {
+  "gamma": 10.0,
+  "form": 0,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.7617368423377093,
+  "init_err": 0.09928303882024628
+ },
+ {
+  "gamma": 10.0,
+  "form": 1,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.68630229489464,
+  "init_err": 0.14357981065771055
+ },
+ {
+  "gamma": 10.0,
+  "form": 1,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.295377076989795,
+  "init_err": 0.15676163999793755
+ },
+ {
+  "gamma": 10.0,
+  "form": 1,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.002449576386682,
+  "init_err": 0.18726885056313164
+ },
+ {
+  "gamma": 10.0,
+  "form": 2,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.708363037729718,
+  "init_err": 0.10348367595163484
+ },
+ {
+  "gamma": 10.0,
+  "form": 2,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.264521282818963,
+  "init_err": 0.11438359611869546
+ },
+ {
+  "gamma": 10.0,
+  "form": 2,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.1174626685535363,
+  "init_err": 0.0703229350686046
+ },
+ {
+  "gamma": 10.0,
+  "form": 3,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.273496819441755,
+  "init_err": 0.1034486404272387
+ },
+ {
+  "gamma": 10.0,
+  "form": 3,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.477510566979382,
+  "init_err": 0.056075932847010124
+ },
+ {
+  "gamma": 10.0,
+  "form": 3,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.503464523277467,
+  "init_err": 0.15522314144301405
+ },
+ {
+  "gamma": 10.0,
+  "form": 4,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.892063144518329,
+  "init_err": 0.11209729290902141
+ },
+ {
+  "gamma": 10.0,
+  "form": 4,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.867047422425351,
+  "init_err": 0.07429915192371998
+ },
+ {
+  "gamma": 10.0,
+  "form": 4,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.062986568053229,
+  "init_err": 0.12937140383259477
+ },
+ {
+  "gamma": 10.0,
+  "form": 5,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 4.396650026253554,
+  "init_err": 0.07930575306428299
+ },
+ {
+  "gamma": 10.0,
+  "form": 5,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 5.191739383193117,
+  "init_err": 0.14118654677038853
+ },
+ {
+  "gamma": 10.0,
+  "form": 5,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 5.263887286554749,
+  "init_err": 0.06641266515322819
+ },
+ {
+  "gamma": 10.0,
+  "form": 6,
+  "seed": 0,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.7339985206920887,
+  "init_err": 0.05205232247049777
+ },
+ {
+  "gamma": 10.0,
+  "form": 6,
+  "seed": 1,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 3.263263088687805,
+  "init_err": 0.10189989474660306
+ },
+ {
+  "gamma": 10.0,
+  "form": 6,
+  "seed": 2,
+  "t_conv": NaN,
+  "converged": false,
+  "final_rmse": 2.6251297480069153,
+  "init_err": 0.11854299439184271
+ }
+]

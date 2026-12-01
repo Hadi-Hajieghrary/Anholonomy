@@ -1,0 +1,67 @@
+{
+ "n_pairs": 50,
+ "holm_note": "Holm step-down applied within each family separately; the primary family is exactly the three dock-window metrics declared in Section VI (paper vs A2).",
+ "primary_family": {
+  "comparison": "paper (DIEKF-Sigma) vs A2 (un-conjugated ablation)",
+  "m": 3,
+  "members": [
+   "anchored error (Wilcoxon)",
+   "0.5 m crossing rate (exact McNemar)",
+   "drift (Wilcoxon)"
+  ],
+  "raw_p": [
+   0.5272794190915597,
+   0.015625,
+   5.707434524993005e-12
+  ],
+  "holm_p": [
+   0.5272794190915597,
+   0.03125,
+   1.7122303574979014e-11
+  ],
+  "anchored_error": {
+   "test": "Wilcoxon signed-rank",
+   "paper_median": 0.1964029682386007,
+   "a2_median": 0.2301781690920615,
+   "paper_mean": 0.27396194057802764,
+   "a2_mean": 0.2637863543681717,
+   "raw_p": 0.5272794190915597,
+   "holm_p": 0.5272794190915597
+  },
+  "crossing_rate": {
+   "test": "exact (binomial) McNemar",
+   "criterion_m": 0.5,
+   "paper": 0.82,
+   "a2": 0.96,
+   "paper_count": 41,
+   "a2_count": 48,
+   "discordant_paper_only": 0,
+   "discordant_a2_only": 7,
+   "raw_p": 0.015625,
+   "holm_p": 0.03125
+  },
+  "drift": {
+   "test": "Wilcoxon signed-rank",
+   "paper_median": 11.939840436683198,
+   "a2_median": 36.28339355315197,
+   "ratio": 3.038850790809331,
+   "raw_p": 5.707434524993005e-12,
+   "holm_p": 1.7122303574979014e-11
+  }
+ },
+ "secondary_family": {
+  "comparison": "paper (DIEKF-Sigma) vs B2 (naive consensus)",
+  "m": 1,
+  "members": [
+   "dock-window disagreement D (Wilcoxon)"
+  ],
+  "n_pairs": 50,
+  "dock_D": {
+   "test": "Wilcoxon signed-rank",
+   "paper_median": 0.1275405153270967,
+   "b2_median": 0.4945836668822122,
+   "raw_p": 4.4941828036826337e-13,
+   "holm_p": 4.4941828036826337e-13
+  }
+ }
+}

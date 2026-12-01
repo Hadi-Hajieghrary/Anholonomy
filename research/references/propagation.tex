@@ -1,0 +1,483 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,enumitem}
+\usepackage{mathrsfs}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\G}{\mathcal{G}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\atan2}{atan2}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spann}{span}
+
+\title{\vspace{-1.5cm}Constrained Geometric Dynamics and Uncertainty Propagation\\
+\large A worked derivation, configuration manifold to covariance law}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1cm}
+
+\textbf{Setup.} One load and one vehicle, cable length $l$. Configuration
+$q=(x,y,\theta,x_i,y_i,\theta_i)\in Q$, $\dim Q=6$, $Q\simeq \R^2\times S^1\times\R^2\times S^1$.
+Write $c=\cos\theta,\ s=\sin\theta,\ c_i=\cos\theta_i,\ s_i=\sin\theta_i$,
+$\Delta x=x-x_i,\ \Delta y=y-y_i$. Throughout, $\partial_k$ denotes the coordinate
+vector field in the order $(x,y,\theta,x_i,y_i,\theta_i)$, and derivatives without
+further comment are direct computations from these definitions.
+
+\section{Kinematics}
+
+\begin{definition}[Unicycle kinematics]
+\begin{equation}
+\dot x=v\cos\theta,\quad \dot y=v\sin\theta,\quad \dot\theta=\omega,
+\qquad
+\dot x_i=v_i\cos\theta_i,\quad \dot y_i=v_i\sin\theta_i,\quad \dot\theta_i=\omega_i .
+\label{eq:kin}
+\end{equation}
+\end{definition}
+
+\section{Non-holonomic distribution}
+
+\begin{definition}
+\begin{equation}
+\Delta=\spann\{e_1,e_2,e_3,e_4\},\quad
+e_1=c\,\partial_x+s\,\partial_y,\ \ e_2=\partial_\theta,\ \ e_3=c_i\,\partial_{x_i}+s_i\,\partial_{y_i},\ \ e_4=\partial_{\theta_i}.
+\label{eq:Delta}
+\end{equation}
+\end{definition}
+Eq.~\eqref{eq:kin} reads $v_\gamma=v\,e_1+\omega\,e_2+v_i\,e_3+\omega_i\,e_4\in\Delta$.
+
+\begin{proposition}[Annihilator of $\Delta$]
+\begin{equation}
+\Lam=\spann\{\alpha_2,\alpha_1\},\qquad \alpha_2=s\,\dd x-c\,\dd y,\qquad \alpha_1=s_i\,\dd x_i-c_i\,\dd y_i .
+\label{eq:Lambda}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $\alpha_2(e_1)=sc-cs=0$, $\alpha_2(e_2)=0$; symmetrically for $\alpha_1,e_3,e_4$. Since $\rank\Delta=4=\dim Q-2$, this exhausts the annihilator. $\hfill\square$
+
+\section{Holonomic constraint}
+
+\begin{definition}
+\begin{equation}
+C(q)=\tfrac12(\Delta x^2+\Delta y^2),\qquad M_c:=C^{-1}(l^2/2).
+\label{eq:C}
+\end{equation}
+\end{definition}
+
+\begin{proposition}
+$l^2/2$ is a regular value of $C$; $M_c$ is a closed embedded $5$-manifold, and
+\begin{equation}
+\dd C=\Delta x\,\dd x+\Delta y\,\dd y-\Delta x\,\dd x_i-\Delta y\,\dd y_i .
+\label{eq:dC}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $\dd C_q=(\Delta x,\Delta y,0,-\Delta x,-\Delta y,0)\neq0$ whenever $\|\Delta\|=l>0$, i.e. on all of $M_c$; apply the regular value theorem. $\hfill\square$
+
+\section{Unified codistribution and the admissible distribution}
+
+\begin{definition}
+\begin{equation}
+\Sig:=\dd C\oplus\Lam=\spann\{\alpha_1,\alpha_2,\dd C\},\qquad \D:=\Sig^\circ\subset TQ .
+\label{eq:Sigma}
+\end{equation}
+\end{definition}
+
+Introduce the projections of the cable vector onto the two headings:
+\begin{equation}
+h:=\Delta x\,c+\Delta y\,s,\qquad h^\perp:=-\Delta x\,s+\Delta y\,c,\qquad
+h_i:=\Delta x\,c_i+\Delta y\,s_i,\qquad h_i^\perp:=-\Delta x\,s_i+\Delta y\,c_i .
+\label{eq:hh}
+\end{equation}
+Since $(c,s),(-s,c)$ and $(c_i,s_i),(-s_i,c_i)$ are orthonormal frames of $\R^2$,
+\begin{equation}
+h^2+(h^\perp)^2=h_i^2+(h_i^\perp)^2=\Delta x^2+\Delta y^2 \ \big(=l^2\ \text{on } M_c\big).
+\label{eq:pyth}
+\end{equation}
+
+\begin{proposition}[Solution of $\Sig(X)=0$]
+$X=a\partial_x+b\partial_y+\mu\partial_\theta+a_i\partial_{x_i}+b_i\partial_{y_i}+\mu_i\partial_{\theta_i}\in\D_q$ iff
+\begin{equation}
+(a,b)=\varsigma(c,s),\qquad (a_i,b_i)=\varsigma_i(c_i,s_i),\qquad \varsigma h=\varsigma_i h_i,
+\label{eq:solve}
+\end{equation}
+with $\mu,\mu_i$ free. On $\{(h,h_i)\neq(0,0)\}$ the solution set of the last equation is the line $(\varsigma,\varsigma_i)=\rho(h_i,h)$, $\rho\in\R$.
+\end{proposition}
+\emph{Proof.} $\alpha_2(X)=sa-cb=0\iff (a,b)\perp(s,-c)\iff(a,b)\in\R(c,s)$; identically for $\alpha_1$. Substitute into $\dd C(X)=\Delta x(a-a_i)+\Delta y(b-b_i)=\varsigma h-\varsigma_ih_i$. The functional $(\varsigma,\varsigma_i)\mapsto \varsigma h-\varsigma_i h_i$ is nonzero and vanishes on $\R(h_i,h)$. $\hfill\square$
+
+\begin{theorem}[The admissible distribution]
+On $\{(h,h_i)\neq(0,0)\}$,
+\begin{equation}
+\boxed{\ \D=\spann\{X_3,\partial_\theta,\partial_{\theta_i}\},\qquad
+X_3=h_i\,c\,\partial_x+h_i\,s\,\partial_y+h\,c_i\,\partial_{x_i}+h\,s_i\,\partial_{y_i}. \ }
+\label{eq:X3}
+\end{equation}
+Every $v_\gamma\in\D_q$ has load velocity $v=\rho h_i$ along $\theta$ and vehicle velocity $v_i=\rho h$ along $\theta_i$; hence
+\begin{equation}
+\boxed{\ v_i=\dfrac{h}{h_i}\,v\quad (h_i\neq0).\ }
+\label{eq:slave}
+\end{equation}
+\end{theorem}
+\emph{Proof.} Set $\rho:=\varsigma/h_i=\varsigma_i/h$; substitute in \eqref{eq:solve}. \hfill$\square$
+
+\begin{remark}
+\eqref{eq:X3} pairs $h_i$ with the \emph{load} block and $h$ with the \emph{vehicle} block; this is the corrected form of the generator (a swapped-pairing form appears in the source references and fails $\alpha_2(X_3)=0$ off $\{\theta=\theta_i\}$ — direct substitution above confirms \eqref{eq:X3} is the one annihilated by $\Sig$).
+\end{remark}
+
+\begin{proposition}[Rank stratification]
+$\rank\Sig=3$ (so $\rank\D=3$) except on $Q_0:=\{h=h_i=0\}$, where $\rank\Sig=2$, $\rank\D=4$, with
+$\D|_{Q_0}=\spann\{c\partial_x+s\partial_y,\ c_i\partial_{x_i}+s_i\partial_{y_i},\ \partial_\theta,\ \partial_{\theta_i}\}$.
+On $\{h_i=0,\,h\neq0\}$, $\rank\D=3$ but every admissible $X$ has $\varsigma=0$: the load is instantaneously unactuatable there (symmetrically for $\{h=0,h_i\neq0\}$, the vehicle).
+\label{prop:rank}
+\end{proposition}
+\emph{Proof.} $\alpha_1,\alpha_2$ are always independent (unit norm, disjoint support). $\dd C\in\spann\{\alpha_1,\alpha_2\}$ iff $(\Delta x,\Delta y)\parallel(s,-c)$ and $(\Delta x,\Delta y)\parallel(s_i,-c_i)$, i.e. $h=0$ and $h_i=0$. There, \eqref{eq:solve}'s last equation is vacuous. On $\{h_i=0,h\neq0\}$, $\varsigma h=0\Rightarrow\varsigma=0$ by \eqref{eq:solve}. $\hfill\square$
+
+\section{Reduced coordinates}
+
+\begin{definition}[Shape angles]
+For $q\in M_c$ let $\varphi:=\atan2(y_i-y,\,x_i-x)$ and
+\begin{equation}
+\sigma:=\varphi-\theta,\qquad \sigma_i:=\varphi-\theta_i,\qquad \zeta:=\sigma_i-\sigma .
+\label{eq:shape}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Global reduction]
+\begin{equation}
+M_c\ \simeq\ SE(2)_{(x,y,\theta)}\times \T^2_{(\sigma,\sigma_i)},
+\label{eq:reduction}
+\end{equation}
+via $\theta_i=\theta+\sigma-\sigma_i$, $(x_i,y_i)=(x,y)+l(\cos(\theta+\sigma),\sin(\theta+\sigma))$, and
+\begin{equation}
+h=-l\cos\sigma,\qquad h^\perp=-l\sin\sigma,\qquad h_i=-l\cos\sigma_i,\qquad h_i^\perp=-l\sin\sigma_i .
+\label{eq:hshape}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $\Delta x=-l\cos\varphi,\ \Delta y=-l\sin\varphi$ on $M_c$; $h=-l(\cos\varphi\,c+\sin\varphi\,s)=-l\cos(\varphi-\theta)=-l\cos\sigma$, and analogously for the other three. The map is smooth and invertible since $\Delta\neq0$ on $M_c$ makes $\varphi$ well defined. $\hfill\square$
+
+\begin{theorem}[Reduced kinematics]
+Writing the admissible flow $\dot q=\rho X_3+\eta\,\partial_\theta+\eta_i\,\partial_{\theta_i}$ in the chart \eqref{eq:reduction}:
+\begin{align}
+\dot x&=-\rho l\cos\sigma_i\cos\theta, &
+\dot y&=-\rho l\cos\sigma_i\sin\theta, &
+\dot\theta&=\eta, \label{eq:redgroup}\\
+\dot\sigma&=\rho\sin(\sigma_i-\sigma)-\eta, &
+\dot\sigma_i&=\rho\sin(\sigma_i-\sigma)-\eta_i. & &
+\label{eq:redshape}
+\end{align}
+Consequently the shape pair is autonomous (independent of $(x,y,\theta)$), and
+\begin{equation}
+\boxed{\ \dot\zeta=\eta-\eta_i\ }
+\label{eq:zeta}
+\end{equation}
+exactly, with no dependence on $\rho,\sigma,\sigma_i$.
+\end{theorem}
+\emph{Proof.} Group rows: substitute $h_i=-l\cos\sigma_i$ into $v=\rho h_i$. Shape rows: with $\dot x_i-\dot x=\rho(hc_i-h_ic)$, $\dot y_i-\dot y=\rho(hs_i-h_is)$ and $(x_i-x,y_i-y)=l(\cos\varphi,\sin\varphi)$,
+\[
+\dot\varphi=\frac{(\dot y_i-\dot y)(x_i-x)-(\dot x_i-\dot x)(y_i-y)}{l^2}
+=\frac{l\rho\big[h\sin(\theta_i-\varphi)-h_i\sin(\theta-\varphi)\big]}{l^2}
+=\rho\sin(\sigma_i-\sigma),
+\]
+using $h=-l\cos\sigma$, $\theta_i-\varphi=-\sigma_i$, $\theta-\varphi=-\sigma$. Then $\dot\sigma=\dot\varphi-\eta$, $\dot\sigma_i=\dot\varphi-\eta_i$; subtract. $\hfill\square$
+
+\section{Metric and ambient connection}
+
+\begin{definition}[Kinetic-energy metric]
+\begin{equation}
+G=M(\dd x^{\otimes2}+\dd y^{\otimes2})+J\,\dd\theta^{\otimes2}+m_i(\dd x_i^{\otimes2}+\dd y_i^{\otimes2})+J_i\,\dd\theta_i^{\otimes2},
+\label{eq:G}
+\end{equation}
+$M,J,m_i,J_i>0$ constants (masses/inertias).
+\end{definition}
+
+\begin{proposition}
+Since $G_{jk}$ is constant, the Levi-Civita connection of $G$ is $\nabla^G=\partial$ (the flat ambient connection in these coordinates), $\Gamma^G\equiv0$, curvature $R^G\equiv0$.
+\label{prop:flat}
+\end{proposition}
+\emph{Proof.} $\Gamma^{G,q}_{ij}=\tfrac12 G^{qm}(\partial_iG_{mj}+\partial_jG_{mi}-\partial_mG_{ij})=0$ since every $\partial_kG_{ij}=0$. $\hfill\square$
+
+\section{Constraint projection}
+
+\begin{proposition}[$G$-orthogonal projection]
+$\{X_3,\partial_\theta,\partial_{\theta_i}\}$ is $G$-orthogonal. The $G$-orthogonal projection $P$ onto $\D$ (unit masses, $M=J=m_i=J_i=1$) is
+\begin{equation}
+P=\partial_\theta\otimes\dd\theta+\partial_{\theta_i}\otimes\dd\theta_i+\frac{X_3\otimes X_3^\flat}{h^2+h_i^2},\qquad P':=I-P .
+\label{eq:P}
+\end{equation}
+For a one-form force $F=fc\,\dd x+fs\,\dd y+\tau\,\dd\theta+f_ic_i\,\dd x_i+f_is_i\,\dd y_i+\tau_i\,\dd\theta_i$ and $Y:=G^\sharp F$,
+\begin{equation}
+\boxed{\ P(Y)=\dfrac{h_if+hf_i}{h^2+h_i^2}\,X_3+\tau\,\partial_\theta+\tau_i\,\partial_{\theta_i}.\ }
+\label{eq:PY}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $G(X_3,\partial_\theta)=G(X_3,\partial_{\theta_i})=0$ by disjoint/rotational support; orthogonality gives $P=\sum e_a\otimes e_a^\flat/\|e_a\|_G^2$ over the orthogonal generators. $\|X_3\|_G^2=h_i^2\!\cdot\!1+h^2\!\cdot\!1=h^2+h_i^2$ (unit masses). $G(Y,X_3)=F(X_3)=fh_i+f_ih$; divide. $\hfill\square$
+
+\section{Constrained dynamics}
+
+\begin{definition}[Constrained connection]
+\begin{equation}
+\boxed{\ \nabla^{\D}_{v}v:=\nabla^G_vv+\big(\nabla^G_vP'\big)(v).\ }
+\label{eq:nablaD}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Lagrange--d'Alembert]
+If a trajectory satisfies $\nabla^G_{v_\gamma}v_\gamma=G^\sharp F$ with $F$ the applied force, then constraining $v_\gamma\in\D$ throughout gives
+\begin{equation}
+\boxed{\ \nabla^{\D}_{v_\gamma}v_\gamma=P(Y(t)),\qquad Y=G^\sharp F.\ }
+\label{eq:LdA}
+\end{equation}
+\end{proposition}
+\emph{Proof.} Only the $\D$-component of the applied force does work compatible with the constraint; the $P'$-component is annihilated by reaction, which is exactly the content of replacing $\nabla^G$ by $\nabla^{\D}$ per \eqref{eq:nablaD}: writing $v=Pv$ (as $v\in\D$), $\nabla^G_vv=P(Y)-(\nabla^G_vP')(v)$ rearranges to \eqref{eq:LdA}. $\hfill\square$
+
+\begin{proposition}[Quasi-velocities and Poincar\'e equations]
+With $u^1=v,\,u^2=\omega,\,u^3=v_i,\,u^4=\omega_i$ and generalized Christoffel symbols $\Gamma^{\D,a}_{(e)bc}$ of $\nabla^{\D}$ in the (orthogonal) frame $\{e_a\}$,
+\begin{equation}
+\dot u^a+\Gamma^{\D,a}_{(e)bc}u^bu^c=\big[P(Y(t))\big]^a,\qquad a=1,\dots,6,
+\label{eq:poincare}
+\end{equation}
+which by \eqref{eq:PY} unravels (unit masses) to
+\begin{equation}
+\dot u^1+\Gamma^1u^bu^c=\frac{h_if+hf_i}{h^2+h_i^2}h,\quad
+\dot u^2+\Gamma^2u^bu^c=\tau,\quad
+\dot u^3+\Gamma^3u^bu^c=\frac{h_if+hf_i}{h^2+h_i^2}h_i,\quad
+\dot u^4+\Gamma^4u^bu^c=\tau_i,
+\label{eq:poincare2}
+\end{equation}
+with the remaining two components identically zero ($u^5=u^6\equiv0$: no transverse admissible motion).
+\end{proposition}
+
+\section{Torsion and curvature of the constrained connection}
+
+Write $B_X:=(\nabla^G_XP')=\partial_XP'$ (Prop.~\ref{prop:flat}), so $\nabla^{\D}_XY=\partial_XY+B_X Y$.
+
+\begin{proposition}
+\begin{equation}
+T^{\D}(X,Y)=B_XY-B_YX,\qquad
+R^{\D}(\partial_j,\partial_k)Z=\big(\partial_jB_k-\partial_kB_j+[B_j,B_k]\big)Z .
+\label{eq:TR}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $T=\nabla_XY-\nabla_YX-[X,Y]=(\partial_XY-\partial_YX-[X,Y])+B_XY-B_YX$; the bracketed term is $0$ since $\partial$ is torsion-free in a flat chart. For curvature, expand $\nabla_j\nabla_kZ=\partial_j\partial_kZ+(\partial_jB_k)Z+B_k\partial_jZ+B_j\partial_kZ+B_jB_kZ$ and antisymmetrize in $j,k$: the symmetric terms cancel, $[\partial_j,\partial_k]=0$. $\hfill\square$
+
+\begin{proposition}[Domain of smoothness of $B,T^{\D},R^{\D}$]
+$\|X_3\|_G^2=h_i^2+h^2$; in the shape chart \eqref{eq:hshape}, $h^2+h_i^2=l^2(\cos^2\sigma+\cos^2\sigma_i)$, vanishing only on $Q_0=\{\sigma,\sigma_i=\pm\pi/2\}$ (codimension $2$). Hence $B,T^{\D},R^{\D}$ are smooth on $Q\setminus Q_0$.
+\label{prop:smoothB}
+\end{proposition}
+
+\section{The forced Jacobi equation}
+
+Let $\gamma(s,t)$ be a two-parameter family of $\nabla^{\D}$-forced curves, $v=\partial_t\gamma$, $J=\partial_s\gamma$ (the Jacobi/error field).
+
+\begin{lemma}[Commutation identities]
+For any connection with torsion $T$, curvature $R$:
+\begin{equation}
+\nabla_s\partial_t\gamma-\nabla_t\partial_s\gamma=T(J,v),\qquad
+\nabla_s\nabla_tW-\nabla_t\nabla_sW=R(J,v)W .
+\label{eq:commid}
+\end{equation}
+\end{lemma}
+\emph{Proof.} In coordinates, $(\nabla_s\partial_t\gamma)^k=\partial_s\partial_t\gamma^k+\Gamma^k_{ab}\partial_s\gamma^a\partial_t\gamma^b$; antisymmetrizing in $(s,t)$ removes the symmetric second-derivative term and leaves $\Gamma^k_{[ab]}J^av^b=T^k_{ab}J^av^b$. The second identity: expand $\nabla_s\nabla_tW$ fully, antisymmetrize in $(s,t)$; the mixed first-derivative terms are symmetric and cancel, leaving exactly the curvature-operator definition. $\hfill\square$
+
+\begin{theorem}[Forced Jacobi equation with torsion]
+If each $\gamma(s,\cdot)$ solves $\nabla^{\D}_tv=F(t,\gamma)$ (Eq.~\eqref{eq:LdA}, $F$ velocity-independent), then
+\begin{equation}
+\boxed{\ \nabla^{\D2}_tJ+\nabla^{\D}_t\big(T^{\D}(J,v)\big)+R^{\D}(J,v)\,v=\nabla^{\D}_JF.\ }
+\label{eq:jacobi}
+\end{equation}
+\end{theorem}
+\emph{Proof.} Apply $\nabla_s$ to $\nabla_tv=F$:
+\[
+\nabla_s\nabla_tv \overset{\eqref{eq:commid}}{=}\nabla_t(\nabla_sv)+R(J,v)v
+\overset{\eqref{eq:commid}}{=}\nabla_t\big(\nabla_tJ+T(J,v)\big)+R(J,v)v,
+\]
+while $\nabla_sF=\nabla_JF$ by the chain rule for the pullback connection along $\gamma(s,t)$. Equate. $\hfill\square$
+
+\begin{remark}[Closed loop]
+If $F=F(t,\hat q)$ depends on a state \emph{estimate} $\hat q$, $\nabla^{\D}_JF$ on the right is evaluated through the estimation error, coupling tracking and filtering covariances; no separation principle is assumed or claimed.
+\end{remark}
+
+\section{Symmetric product: two channels}
+
+For $X,Y\in\Gamma(\D)$ define $\mathrm{II}(X,Y):=P'(\partial_XY)$ and the symmetric product $\langle X:Y\rangle:=\partial_XY+\partial_YX$.
+
+\begin{proposition}
+$\mathrm{II}$ is $C^\infty(Q)$-bilinear, and
+\begin{equation}
+\mathrm{II}^{\mathrm{sym}}(X,Y)=\tfrac12P'\langle X:Y\rangle,\qquad \mathrm{II}^{\mathrm{anti}}(X,Y)=\tfrac12P'[X,Y].
+\label{eq:IIsplit}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $P'(\partial_X(fY))=X(f)P'Y+f\,P'\partial_XY=f\,\mathrm{II}(X,Y)$ since $P'Y=0$; tensorial in $X$ trivially. Split using $\partial_XY-\partial_YX=[X,Y]$. $\hfill\square$
+
+\begin{theorem}[Geodesic invariance $\iff$ symmetric part vanishes]
+Every $\nabla^G$-geodesic with initial velocity in $\D$ remains in $\D$ for all time iff $P'\langle X:Y\rangle=0$ for all $X,Y\in\Gamma(\D)$.
+\label{thm:geodinv}
+\end{theorem}
+\emph{Proof.} Key identity: for $Y\in\Gamma(\D)$, $0=\nabla_X(P'Y)=(\nabla_XP')Y+P'\nabla_XY$. Let $\gamma$ be a $\nabla^G$-geodesic, $v=\dot\gamma$, $w:=P'v$, $u:=Pv$. Then $\dot w=(\nabla_vP')v$; expand bilinearly in $u+w$: the pure-$u$ term equals $-P'\nabla_UU=-\tfrac12P'\langle U:U\rangle=0$ by hypothesis (any local extension $U\in\Gamma(\D)$ of $u$); the cross- and $w$-terms are $O(\|w\|)$ with locally bounded coefficient. Gr\"onwall with $w(0)=0$ gives $w\equiv0$. Conversely, if $w\equiv0$ for every geodesic started in $\D$, differentiate at $t=0$: $0=(\nabla_{X_q}P')X_q=-P'\nabla_XX|_q$ for any extension; polarize. $\hfill\square$
+
+\begin{proposition}[The exact channel is bracket-proof]
+Let $\mathfrak F:=\{X\in\Gamma(TQ):XC\equiv0\}$. Then $\mathrm{Lie}(\mathfrak F)\subseteq\mathfrak F$, flows of fields in $\mathfrak F$ preserve every level set of $C$, and for a Stratonovich SDE with drift and diffusion fields in $\mathfrak F$, $C(q_t)=C(q_0)$ a.s.\ for all $t$.
+\label{prop:exactchannel}
+\end{proposition}
+\emph{Proof.} $[X,Y]C=X(YC)-Y(XC)=0$, so $\mathfrak F$ is closed under bracket; $\tfrac{\dd}{\dd t}C(\Phi^X_t(q))=(XC)(\Phi^X_t(q))=0$; the Stratonovich chain rule gives $\dd C(q_t)=(bC)\dd t+\sum_\alpha(\sigma_\alpha C)\circ \dd W^\alpha=0$ termwise. $\hfill\square$
+
+\begin{proposition}[The non-integrable channel escapes at bracket depth one]
+For a $1$-form $\alpha$ and $X,Y\in\Gamma(TQ)$: $\dd\alpha(X,Y)=X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])$, so for $X,Y\in\Gamma(\D)$, $\alpha\in\Sig$: $\alpha([X,Y])=-\dd\alpha(X,Y)$. With
+\begin{equation}
+V_1:=[\partial_\theta,X_3]=-h_is\,\partial_x+h_ic\,\partial_y+h^\perp c_i\,\partial_{x_i}+h^\perp s_i\,\partial_{y_i},
+\label{eq:V1}
+\end{equation}
+$\alpha_2(V_1)=-h_i$: the load's lateral direction is generated at bracket depth one wherever $h_i\neq0$.
+\label{prop:bracket1}
+\end{proposition}
+\emph{Proof.} Cartan's formula as stated; $\partial_\theta h_i=0,\ \partial_\theta h=h^\perp$ (direct from \eqref{eq:hh}) give \eqref{eq:V1}; $\alpha_2(V_1)=s(-h_is)-c(h_ic)=-h_i(s^2+c^2)=-h_i$. $\hfill\square$
+
+\begin{theorem}[Bracket-generating structure on $M_c$]
+Let $E=\{X_3,\partial_\theta,\partial_{\theta_i}\}$, $V_1$ as in \eqref{eq:V1}, and
+\begin{equation}
+V_2:=[\partial_{\theta_i},X_3]=h_i^\perp c\,\partial_x+h_i^\perp s\,\partial_y-hs_i\,\partial_{x_i}+hc_i\,\partial_{y_i},\qquad
+W:=[\partial_\theta,V_2].
+\label{eq:V2W}
+\end{equation}
+Then $\spann(E\cup[E,E])(q)=T_qM_c\iff hh_i\neq0$, and $\spann(E\cup[E,E]\cup[E,[E,E]])(q)=T_qM_c$ at every $q\in M_c$: Hörmander's condition holds on all of $M_c$, at step $2$ off $\{h=0\}\cup\{h_i=0\}$ and at step $3$ everywhere.
+\label{thm:hormander}
+\end{theorem}
+\emph{Proof (step 2).} The rotations span the two angular directions; the translation parts of $X_3,V_1,V_2$ form the matrix
+\[
+\begin{pmatrix} h_ic & h_is & hc_i & hs_i\\ -h_is & h_ic & h^\perp c_i & h^\perp s_i\\ h_i^\perp c & h_i^\perp s & -hs_i & hc_i\end{pmatrix},
+\]
+whose four $3\times3$ minors all equal $\pm hh_i\Delta x$ or $\pm hh_i\Delta y$ (expand, using $h_i^\perp c_i+h_is_i=\Delta y$ etc.); since $\|\Delta\|=l>0$, these vanish simultaneously iff $hh_i=0$.
+\emph{(step 3, on $\{h_i=0,h\neq0\}$).} There $h_i^\perp=\pm l$; the translation parts of $\{X_3,V_2,W\}$ are $(0,0,hc_i,hs_i)$, $(\pm lc,\pm ls,-hs_i,hc_i)$, $(\mp ls,\pm lc,-h^\perp s_i,h^\perp c_i)$: a vanishing combination forces the load-block coefficients to zero via the orthonormal pair $(c,s),(-s,c)$, hence all coefficients zero (rank $3$). The case $\{h=0,h_i\neq0\}$ is symmetric; on $\{h=h_i=0\}$, use $\{V_1,V_2,W\}$ (since $X_3=0$ there) by the same argument. $\hfill\square$
+
+\begin{corollary}[Two-channel theorem]
+By Prop.~\ref{prop:exactchannel}, a diffusion driven by fields in $E$ (plus noise) never leaves $M_c$: variance along $\dd C$ is exactly zero for all time if initialized so (permanent collapse). By Thm.~\ref{thm:hormander} and Hörmander's hypoellipticity theorem, the same diffusion has smooth transition densities \emph{within} $M_c$: variance along any direction transverse to the exact channel regrows for $t>0$. The belief's permanently degenerate covariance eigenspace is exactly $\spann\{\dd C\}^\sharp$; every other direction regrows through the bracket structure of Thm.~\ref{thm:hormander}.
+\label{cor:twochannel}
+\end{corollary}
+
+\section{Linearized error propagation}
+
+\begin{proposition}[Linearized shape dynamics]
+With input perturbations $(\delta\rho,\delta\eta,\delta\eta_i)$ around a nominal $(\rho,\eta,\eta_i,\sigma,\sigma_i)$, $\zeta=\sigma_i-\sigma$:
+\begin{equation}
+\delta\dot\sigma=\rho\cos\zeta\,(\delta\sigma_i-\delta\sigma)+\sin\zeta\,\delta\rho-\delta\eta,\quad
+\delta\dot\sigma_i=\rho\cos\zeta\,(\delta\sigma_i-\delta\sigma)+\sin\zeta\,\delta\rho-\delta\eta_i,\quad
+\delta\dot\zeta=\delta\eta-\delta\eta_i .
+\label{eq:linshape}
+\end{equation}
+\end{proposition}
+\emph{Proof.} Differentiate \eqref{eq:redshape}; the last equation is already linear, from \eqref{eq:zeta}. $\hfill\square$
+
+\begin{proposition}[Exact log-linear group-error propagation]
+Let $\dot g=g\hat\xi(t)$, $\dot{\hat g}=\hat g\,\hat\xi_e(t)$ in $SE(2)$, $\eta_e:=\hat g^{-1}g$, $\dot\eta_e=\eta_e\hat\xi-\hat\xi_e\eta_e$. If $\xi_e=\xi$ (homogeneous case) and $A(t)$ solves $\dot A=-\hat\xi A,\ A(0)=I$, then $\eta_e(t)=A(t)\eta_e(0)A(t)^{-1}$; writing $\eta_e(0)=\exp(\hat e_0)$, $\eta_e(t)=\exp(\hat e(t))$ with
+\begin{equation}
+\dot e=-\ad_{\xi(t)}e\quad\text{exactly (linear, time-varying).}
+\label{eq:loglin}
+\end{equation}
+With coupling $\xi_e=\xi+\delta\xi$, to first order
+\begin{equation}
+\dot e=-\ad_\xi e-\delta\xi+O(\|e\|^2+\|e\|\|\delta\xi\|),\qquad
+\delta\xi=\big(\rho l\sin\sigma_i\,\delta\sigma_i-l\cos\sigma_i\,\delta\rho,\ 0,\ \delta\eta\big),
+\label{eq:groupcoupled}
+\end{equation}
+i.e. shape error forces the \emph{longitudinal} slot of the body-twist perturbation.
+\label{prop:iekf}
+\end{proposition}
+\emph{Proof.} $\tfrac{\dd}{\dd t}(\hat g^{-1}g)=-\hat g^{-1}\dot{\hat g}\hat g^{-1}g+\hat g^{-1}\dot g=\eta_e\hat\xi-\hat\xi_e\eta_e$. Homogeneous case: $\tfrac{\dd}{\dd t}(A\eta_e(0)A^{-1})=[A\eta_e(0)A^{-1},\hat\xi]$ by direct differentiation, matching the equation; uniqueness of the linear ODE gives the stated form, and conjugation commutes with $\exp$, giving $\dot e=-\ad_\xi e$. Coupled case: insert $\hat\xi_e=\hat\xi+\widehat{\delta\xi}$, expand $\eta_e=I+\hat e+O(\|e\|^2)$; $\delta\xi$ follows by differentiating $\xi(\rho,\sigma_i,\eta)=(-\rho l\cos\sigma_i,0,\eta)$ of \eqref{eq:redgroup}. $\hfill\square$
+
+\begin{proposition}[Exact invariance of the linearized constraint]
+Let $f(q,u)$ satisfy $\dd C(f(q,u))\equiv0$ (true for $f=\rho X_3+\eta\partial_\theta+\eta_i\partial_{\theta_i}$ by construction of $\D$). Along the variational flow $\delta\dot q=\partial_qf\,\delta q+\partial_uf\,\delta u$, for any input perturbation $\delta u(\cdot)$:
+\begin{equation}
+\boxed{\ \frac{\dd}{\dd t}\Big[\dd C_{q(t)}(\delta q(t))\Big]=0.\ }
+\label{eq:L1}
+\end{equation}
+Hence $\Var[\dd C(\delta q)]=\dd C\,\Sigma(t)\,\dd C^\top$ is constant; a constraint-consistent initialization stays exactly consistent under linearized propagation.
+\label{prop:L1}
+\end{proposition}
+\emph{Proof.} Differentiate $\partial_kC\,f^k\equiv0$: in $q$, $\partial_{jk}C\,f^k+\partial_kC\,\partial_jf^k=0$; in $u$, $\partial_kC\,\partial_uf^k=0$. Then
+\[
+\frac{\dd}{\dd t}\big[\partial_kC\,\delta q^k\big]=\partial_{jk}C\,f^j\delta q^k+\partial_kC\,\partial_jf^k\,\delta q^j+\partial_kC\,\partial_uf^k\,\delta u
+=-\partial_jC\,\partial_kf^j\delta q^k+\partial_jC\,\partial_kf^j\delta q^k+0=0,
+\]
+using symmetry of $\partial_{jk}C$ and relabeling $j\leftrightarrow k$ in the first term. $\hfill\square$
+
+\begin{proposition}[Frozen small-time lateral variance law]
+For $\dd(\delta\theta)=\sqrt\kappa\,\dd W$, $\delta\dot p_\perp=v\,\delta\theta$, zero initial data, $v$ locally constant:
+\begin{equation}
+\mathbb E[\delta p_\perp(t)^2]=v^2\kappa\,\frac{t^3}{3}\quad\text{exactly, as }t\downarrow0,
+\label{eq:t3}
+\end{equation}
+with $v=-\rho l\cos\sigma_i$ (Eq.~\eqref{eq:redgroup}): the constant carries the factor $\cos^2\sigma_i$.
+\label{prop:t3}
+\end{proposition}
+\emph{Proof.} $\delta p_\perp=v\sqrt\kappa\int_0^tW_s\,\dd s$; $\mathbb E\big[(\int_0^tW_s\,\dd s)^2\big]=\int_0^t\!\int_0^t\min(s,s')\,\dd s\,\dd s'=t^3/3$ (standard Brownian double-integral identity). $\hfill\square$
+
+\section{The singular locus revisited}
+
+\begin{proposition}[Slaving sensitivity]
+$v_i/v=\cos\sigma/\cos\sigma_i$ (Eq.~\eqref{eq:slave}, \eqref{eq:hshape}), so
+\begin{equation}
+\pd{}{\sigma_i}\Big(\frac{v_i}{v}\Big)=\cos\sigma\,\frac{\sin\sigma_i}{\cos^2\sigma_i}\ \sim\ \pm\cos\sigma\sec^2\sigma_i\qquad(\sigma_i\to\pm\tfrac\pi2).
+\label{eq:sensitivity}
+\end{equation}
+By Prop.~\ref{prop:rank}, $\{\sigma_i=\pm\pi/2\}$ is exactly $\{h_i=0\}$, where the load is unactuatable. By Prop.~\ref{prop:smoothB}, the connection coefficients themselves stay smooth there ($h^2+h_i^2\to h^2\neq0$ generically on this circle). By Prop.~\ref{prop:t3}, the lateral-variance constant $\propto\cos^2\sigma_i\to0$ there.
+\label{prop:singlocus}
+\end{proposition}
+
+\emph{Reading.} Three separate, exact facts coincide on one locus: (i) the shape$\to$speed map is ill-conditioned (\eqref{eq:sensitivity}), (ii) the load loses instantaneous actuation (Prop.~\ref{prop:rank}), (iii) the frozen lateral-noise gain vanishes (Prop.~\ref{prop:t3}) while the connection stays smooth (Prop.~\ref{prop:smoothB}). Conditioning of the control map and growth of the diffusion coefficient are different objects and are not claimed to coincide.
+
+\section{Multi-agent extension}
+
+\begin{definition}
+$N$ vehicles, one load; $Q_N\simeq SE(2)^{N+1}$, $C_i(q)=\tfrac12\|p_L-p_i\|^2$, $M_c^{(N)}=\bigcap_i C_i^{-1}(l_i^2/2)$.
+\end{definition}
+
+\begin{proposition}[Dimension and rank]
+$M_c^{(N)}$ is a closed embedded submanifold of dimension $2N+3$. Writing $h^{(i)},h_i^{(i)}$ for the pairwise projections of Eq.~\eqref{eq:hh} applied to load/vehicle $i$: $\rank\Sig_N=2N+1$ (so $\rank\D_N=N+2$) iff at most one $i$ has $h_i^{(i)}=0$, and if so, $h^{(i)}\neq0$ for that $i$. On the regular set, quasi-velocities are $(s,\eta,\eta_1,\dots,\eta_N)$ with
+\begin{equation}
+s_i=s\,\frac{h^{(i)}}{h_i^{(i)}}\qquad(\text{one shared load speed }s\text{, }N\text{ slaved vehicle speeds}).
+\label{eq:multislave}
+\end{equation}
+\end{proposition}
+\emph{Proof.} $D\mathbf C$ has row $i$ supported on (load, vehicle $i$) with $\Delta_i\neq0$; independence of rows follows blockwise. Annihilator solving: vehicle-$i$ block forces $c_i=0$ unless $h_i^{(i)}=0$; load block collects $\sum_ic_i\Delta_i\in\R(s,-c)$, a single linear constraint, degenerate iff two or more $c_i$ survive. Free-parameter count: $\dim Q_N-\rank\Sig_N=3(N+1)-(2N+1)=N+2$. $\hfill\square$
+
+\begin{proposition}[Conditional independence of agent errors]
+If $q_L(\cdot)$ is exogenous and each $q_i$ solves $\dd q_i=F_i(q_i,q_L(t),t)\dd t+G_i(q_i,q_L(t),t)\circ\dd W_i$ with independent $W_i$ and independent initial conditions, then $\{q_i(\cdot)\}_{i=1}^N$ are mutually independent given $q_L(\cdot)$; in a joint-Gaussian linearization, the information matrix has star (arrow) sparsity: zero agent--agent cross-blocks, coupling only through the load block.
+\label{prop:star}
+\end{proposition}
+\emph{Proof.} Pathwise uniqueness makes $q_i(\cdot)$ a measurable functional of $(q_i(0),W_i,q_L(\cdot))$; measurable functionals of independent inputs are independent. The log-density decomposes as $\log p(x_L)+\sum_i\log p(x_i\mid x_L)$, each summand depending only on $(x_i,x_L)$, so $\partial^2/\partial x_i\partial x_j=0,\ i\neq j$. $\hfill\square$
+
+\section{Summary}
+
+Chain of the derivation: kinematics \eqref{eq:kin} $\to$ constraint distributions \eqref{eq:Delta},\eqref{eq:C} $\to$ unified annihilator \eqref{eq:Sigma} $\to$ admissible distribution and slaving law \eqref{eq:X3},\eqref{eq:slave} $\to$ reduced shape/group coordinates \eqref{eq:reduction}--\eqref{eq:zeta} $\to$ metric/projection \eqref{eq:G}--\eqref{eq:PY} $\to$ constrained (Lagrange--d'Alembert) dynamics \eqref{eq:nablaD}--\eqref{eq:poincare2} $\to$ its torsion/curvature \eqref{eq:TR} $\to$ forced Jacobi equation \eqref{eq:jacobi}: the exact deterministic error-propagation law. Its two-channel decomposition (Section~11, Cor.~\ref{cor:twochannel}) and linearization (Section~12) give:
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{
+\textbf{Propagation law.} Along a constrained trajectory, the linearized state-estimation error obeys the forced Jacobi equation \eqref{eq:jacobi}. Its component along $\dd C$ is exactly conserved (Prop.~\ref{prop:L1}, Prop.~\ref{prop:exactchannel}: permanent collapse if initialized zero). Its components transverse to $\dd C$ regrow via the bracket structure of Thm.~\ref{thm:hormander} (Hörmander condition holds everywhere on $M_c$), with frozen small-time law $\propto v^2\kappa\,t^3/3$ (Prop.~\ref{prop:t3}), $v=-\rho l\cos\sigma_i$. Approaching $\{h_i=0\}$ the shape$\to$speed map is ill-conditioned as $\sec^2\sigma_i$ (Prop.~\ref{prop:singlocus}) even though the connection itself, and the noise-gain constant, remain smooth and vanishing there respectively.
+}}
+\end{center}
+
+\end{document}

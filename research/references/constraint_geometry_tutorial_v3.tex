@@ -1,0 +1,2516 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+
+% ---------- macros ----------
+\newcommand{\SE}{\mathrm{SE}(2)}
+\newcommand{\SEt}{\mathrm{SE}(3)}
+\newcommand{\se}{\mathfrak{se}(2)}
+\newcommand{\Dd}{\mathcal{D}}
+\newcommand{\Ff}{\mathcal{F}}
+\newcommand{\Gg}{\mathcal{G}}
+\newcommand{\Mc}{M_c}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\newcommand{\Log}{\mathrm{Log}}
+\newcommand{\Expo}{\mathrm{Exp}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+% epistemic tags
+\newcommand{\est}{\textcolor{OliveGreen}{\textsf{\small[EST]}}}
+\newcommand{\prov}{\textcolor{MidnightBlue}{\textsf{\small[PROV]}}}
+\newcommand{\conj}{\textcolor{BrickRed}{\textsf{\small[CONJ]}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{openproblem}{Open Problem}
+\newtheorem{exercise}{Exercise}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{casestudy}{Case Study}
+
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, frame=single,
+  framerule=0.3pt, columns=fullflexible, keepspaces=true,
+  backgroundcolor=\color{gray!6}}
+
+\title{\bfseries Constraint Geometry as Estimation Architecture\\[2mm]
+\large A Project Tutorial on the Information--Kinetic and Estimation-Sheaf
+Framework for Constrained Multi-Agent Systems}
+\author{Project tutorial --- prepared for incoming doctoral researchers\\
+\small Consolidates the project record as of July 14, 2026}
+\date{\small Version 3 --- July 14, 2026\quad(revision history: Appendix~\ref{app:changelog})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This tutorial consolidates, in one document, a research program in which
+the mechanical constraint of a cooperative multi-agent system is treated not as an obstacle
+to be projected away but as the generator of the entire estimation architecture. The program
+develops, in successive layers: a unified co-distribution formulation of constrained
+mechanics; uncertainty propagation through the curvature of the constrained connection; an
+observer theory in which the constraint force is the information channel; an exact
+information--kinetic sub-Riemannian structure whose geodesics realize the
+energy--information Pareto front; and, at the network level, an \emph{estimation sheaf}
+whose restriction maps are induced by the constraint trivialization, yielding a
+cohomological gauge theorem, a distributed invariant filter with spectral contraction rate,
+an intrinsic latency--curvature disagreement floor with an exact symmetry-protection
+corollary, and a Maupertuis characterization of the coordination--estimation trade-off. The
+worked instantiation is a fleet of autonomous surface vehicles towing a shared load through
+taut cables in a GNSS-denied environment; the theory itself is stated for a general class of
+constrained cooperative systems. The document is written for a first-year doctoral student:
+it supplies the prerequisites, the derivational architecture, the verification methodology,
+the empirical program, the honest positioning against the nearest literature, and a graded
+set of exercises and open problems intended as entry points for further research. The
+document is written to be self-contained for a graduate reader: the problem is set up
+from first principles, every technical term is defined at first use (and again in the
+glossary of Appendix~\ref{app:glossary}), the central derivations are carried out on the
+page, and the short list of items that live only in the project record --- none of them
+required to follow the premise or the solution --- is stated explicitly in
+Section~\ref{sec:howto}.
+\end{abstract}
+
+\vspace{2mm}
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{How to read this document}\label{sec:howto}
+% =====================================================================
+
+\paragraph{Purpose.}
+The project record consists of several dense technical documents produced and verified over
+two working sessions, together with an assessment layer produced on July 14, 2026. This
+tutorial is the connective tissue: it presents every major object and result of the program
+in logical order, restores the pedagogical scaffolding that the original exam-style
+documents deliberately omit, and marks precisely what has been proved, what is standard
+machinery correctly applied, and what remains open. A student who works through this
+document, including the exercises of Section~\ref{sec:exercises}, should be able to read the
+project documents directly, reproduce the verified computations, and select a dissertation
+problem from Section~\ref{sec:open}.
+
+\paragraph{Self-containment, stated precisely.}
+This document is written to be read on its own. The problem is posed from scratch in
+Section~\ref{sec:problem}; every tool is introduced with a worked micro-example in
+Section~\ref{sec:prereq}; the reduced kinematics, the slaving law, the trivialization, the
+gauge theorem, the pinning corollary, the floor generators and their commutator, the
+two-agent delay defect, and the Maupertuis correspondence are all \emph{derived on the
+page}, most of them re-verified symbolically during compilation
+(Appendix~\ref{app:code}). What remains only in the project record is a short list of
+depth items, none required to follow the premise or the solution: the component-level
+torsion and curvature bookkeeping behind \eqref{eq:jacobi} and the exact-invariance lemma
+([UP] \S\S6--12); the remaining minors of the H\"ormander verification beyond the first
+bracket displayed in Section~\ref{sec:up}; the coefficient tables $\alpha_k$ for general
+cycles ([MA]); the noise-aware hybrid observer design beyond the minimal instance of
+Section~\ref{sec:obs} ([OBS]); and the full parameter tables of the simulation design
+([SD]). Where one of these is touched, the text says so at that point.
+Appendix~\ref{app:notation} collects all notation, Appendix~\ref{app:glossary} all
+terminology; both are best kept open in parallel from Section~\ref{sec:mech} onward.
+
+\paragraph{Epistemic conventions.}
+Every named result carries one of three tags, a discipline inherited from the project
+record and maintained without exception:
+\begin{itemize}[leftmargin=2.2em, itemsep=1pt]
+\item \est\ --- \textbf{established}: standard machinery from the literature, applied within
+its hypotheses. A citation pointer accompanies each use.
+\item \prov\ --- \textbf{proved in-project}: derived within the program and, where the claim
+is an algebraic identity, verified symbolically in SymPy prior to assertion. The
+verification manifest appears in Section~\ref{sec:verify}; the central identities were
+\emph{re}-verified during the compilation of this tutorial (Appendix~\ref{app:code}).
+\item \conj\ --- \textbf{conjectural}: stated with a precise formulation and, where
+possible, a falsification criterion, but not proved.
+\end{itemize}
+The tags are not decoration. They implement the program's central methodological rule:
+\emph{no mathematical claim enters a document before symbolic verification or an explicit
+conjecture label}. Section~\ref{sec:verify} explains how this rule doubles as a
+reproducibility artifact.
+
+\paragraph{Document abbreviations.}
+The tutorial cites the project documents by the following tags: [T] the source thesis
+(Hajieghrary, Drexel, 2017) and [P] its companion arXiv/conference paper; [GB] the geometric
+technical brief; [AU] the differential-geometry audit of [T]; [UP] the uncertainty
+propagation formulation with complete proofs; [OBS] the observer formulation; [IK] the
+information--kinetic contribution; [MA] the multi-agent estimation-sheaf document; [SD] the
+simulation design document (\emph{Blind Harbor Transit}); [AS] the assessment of July 14,
+2026. Where this tutorial gives a statement and a proof sketch, the full proof resides in
+the tagged document.
+
+\paragraph{Reading paths.}
+The document is layered so that three coherent shorter paths exist inside the full one.
+A reader interested only in the multi-agent theory may take
+Sections~\ref{sec:prereq}, \ref{sec:mech}, \ref{sec:sheaf}--\ref{sec:maupertuis}.
+A reader interested in the single-pair information geometry may take
+Sections~\ref{sec:prereq}--\ref{sec:ik}. A reader preparing to extend the program should
+read everything, with particular attention to Sections~\ref{sec:verify},
+\ref{sec:position}, and \ref{sec:open}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, fill=gray!8,
+              minimum height=8mm, inner sep=4pt, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (mech) {Constrained mechanics\\ $\Sigma,\ \Dd,\ \nabla^{\Dd}$ \quad (\S\ref{sec:mech})};
+\node[box, below left=8mm and -6mm of mech] (up) {Uncertainty propagation\\ Jacobi eq., curvature $F$ \quad (\S\ref{sec:up})};
+\node[box, below right=8mm and -6mm of mech] (obs) {Observer / force channel\\ hybrid taut--slack \quad (\S\ref{sec:obs})};
+\node[box, below=22mm of mech] (ik) {Information--kinetic metric $G_\lambda$,\ capacity $\lambda^*$ \quad (\S\ref{sec:ik})};
+\node[box, below=8mm of ik] (sheaf) {Estimation sheaf $\Ff_\Sigma$,\ gauge theorem \quad (\S\ref{sec:sheaf}--\ref{sec:gauge})};
+\node[box, below left=8mm and -12mm of sheaf] (filt) {DIEKF-$\Sigma$,\\ contraction \ (\S\ref{sec:filter})};
+\node[box, below right=8mm and -12mm of sheaf] (floor) {Latency--curvature floor,\\ symmetry protection \ (\S\ref{sec:floor})};
+\node[box, below=26mm of sheaf] (plan) {Maupertuis coupling, $\beta^*(E)$ \quad (\S\ref{sec:maupertuis})};
+\draw[arr] (mech) -- (up);
+\draw[arr] (mech) -- (obs);
+\draw[arr] (up) -- (ik);
+\draw[arr] (obs) -- (ik);
+\draw[arr] (ik) -- (sheaf);
+\draw[arr] (sheaf) -- (filt);
+\draw[arr] (sheaf) -- (floor);
+\draw[arr] (filt) -- (plan);
+\draw[arr] (floor) -- (plan);
+\end{tikzpicture}
+\caption{The layer structure of the program. One curvature tensor $F$ propagates covariance
+(left branch) and generates the decentralization floor (right branch); the two branches
+close into a single planning metric.}
+\label{fig:layers}
+\end{figure}
+
+\paragraph{The program in two sentences.}
+For a mechanically coupled multi-agent system, the constraint that transmits force between
+the agents is simultaneously their information channel, and every estimation-theoretic
+object of the problem --- the observable and blind directions, the fusion maps, the
+convergence rate, the delay-induced disagreement floor, and the planning trade-off --- is a
+computable consequence of the constraint geometry rather than an externally supplied model.
+The worked case is marine cooperative towing; the theorems are stated so that manipulation,
+grasping, and aerial transport instantiate the same structure.
+
+% =====================================================================
+\section{The problem, in plain language}\label{sec:problem}
+% =====================================================================
+
+Several small autonomous boats tow one heavy load through a harbor, each attached by its
+own cable, all cables taut. The harbor denies GNSS: no boat, and certainly not the load,
+can measure its absolute position. Each boat carries a compass and gyro (so it knows its
+own heading and turn rate well), a drifting odometer (so its dead-reckoned position slowly
+lies), a load cell at the cleat (so it measures the \emph{tension} in its own cable ---
+how hard the cable pulls and in which direction relative to its hull), and an acoustic
+modem (so it can exchange short messages with the other boats, each message arriving a
+delay $\tau$ late). The mission is to carry the load through a dogleg channel and dock
+it; to coordinate at all, every boat must maintain a running estimate of where the load
+is and how the fleet is arranged around it.
+
+\paragraph{The words we will use.}
+A \emph{pose} is a position plus a heading --- an element of $\SE$, written $g$. A
+\emph{twist} $\xi$ is a velocity in the body frame: surge, sway, turn rate. An
+\emph{estimate} $\hat g$ is a best guess of a pose; a \emph{belief} is an estimate
+together with a \emph{covariance}, a matrix recording how uncertain the guess is and in
+which directions. A belief is \emph{consistent} if the covariance is honest --- if the
+true error really is as large as the covariance admits, no smaller claims. \emph{Fusion}
+is the act of combining two agents' beliefs about the same thing. A \emph{constraint} is
+a mechanical restriction on motion --- here, the taut cable, which fixes the distance
+between boat and load exactly. Four more words --- \emph{gauge}, \emph{sheaf},
+\emph{holonomy}, \emph{spectral gap} --- will be defined when they earn their keep
+(Sections~\ref{sec:prereq-sheaf}, \ref{sec:gauge}, \ref{sec:floor}); the glossary of
+Appendix~\ref{app:glossary} holds one-line definitions of every term in the document.
+
+\paragraph{Why the problem is hard.}
+Four difficulties stack. \emph{First}, nothing measures absolute position, so even a
+perfect exchange of information can only ever fix the fleet's picture \emph{relative to
+itself}: where that picture sits in the world remains free. (This will become the
+\emph{gauge} of Section~\ref{sec:gauge} --- and the mathematics will say exactly how
+large the ambiguity is: one rigid motion, no more.) \emph{Second}, the boats have no
+cameras or ranging devices pointed at each other; the only physical signal that crosses
+between bodies is the cable pull itself. If the tension told us nothing, the load would be
+invisible. \emph{Third}, every message is $\tau$ stale, and during those $\tau$ seconds
+everyone has moved and turned; turning and translating do not commute, so ``bring the
+stale message up to date'' is not an innocent operation. \emph{Fourth}, the motion is
+constrained: the taut cable removes a degree of freedom and couples everyone's velocities,
+so uncertainty does not spread the way it would for free vehicles.
+
+\paragraph{The claim of the program.}
+Each of the four difficulties is usually treated by a separate patch: an anchor for the
+first, an extra sensor for the second, timestamp bookkeeping for the third, projection
+tricks for the fourth. The claim developed in this document is that all four are governed
+by \emph{one} object --- the constraint itself --- and that when the constraint is taken
+seriously as geometry, it hands us the estimator: it tells us what is observable and what
+is not (exactly one global pose is not); it \emph{is} the inter-agent sensor (the tension
+channel, with a computable information content); it dictates the correct way to fast-forward
+stale messages, and the exact, unavoidable residue that fast-forwarding leaves (a delay
+floor of size $\tau^2$, cancelled by symmetric formations); and it prices the trade
+between moving efficiently and moving informatively (a metric whose geodesics are the
+optimal maneuvers). The rest of the document is this paragraph, made precise, one layer at
+a time --- Figure~\ref{fig:layers} is its map.
+
+% =====================================================================
+\section{Prerequisite reference and notation}\label{sec:prereq}
+% =====================================================================
+
+This section fixes notation and records, for each tool, the one or two facts the program
+actually uses. Each subsection closes with a reference for systematic study; the annotated
+reading list is Appendix~\ref{app:reading}. A student comfortable with all six subsections
+may skim; none of the material here is original. The section is a reference, not a course:
+a reader meeting any of these subjects for the first time should expect to work through the
+cited text alongside this document rather than learn the subject from these paragraphs.
+
+\subsection{The Lie group $\SE$ and its algebra}\label{sec:prereq-lie}
+
+$\SE$ is the group of orientation-preserving rigid motions of the plane, realized as
+homogeneous matrices $g=\begin{psmallmatrix}R(\theta)&p\\0&1\end{psmallmatrix}$ with
+$R(\theta)\in\mathrm{SO}(2)$, $p\in\R^2$. Its Lie algebra $\se$ consists of matrices
+$\hat\xi=\begin{psmallmatrix}0&-\eta&v_1\\ \eta&0&v_2\\0&0&0\end{psmallmatrix}$, identified
+with $\xi=(v_1,v_2,\eta)\in\R^3$; the bracket is the matrix commutator. The exponential
+$\exp:\se\to\SE$ is surjective; $\Log$ denotes a local inverse. Three facts are used
+throughout.
+\begin{enumerate}[leftmargin=2.2em, itemsep=1pt]
+\item \textbf{Adjoint.} $\Ad_g\xi := (g\hat\xi g^{-1})^\vee$. On $\SE$, with $J$ the rotation
+by $-\pi/2$ acting as $Jp=(p_y,-p_x)$,
+\begin{equation}
+\Ad_{(R(\alpha),\,t)}=\begin{pmatrix} R(\alpha) & Jt\\ 0 & 1\end{pmatrix},
+\qquad
+\ad_{(v_1,v_2,\eta)}=\begin{pmatrix}0&-\eta&v_2\\ \eta&0&-v_1\\ 0&0&0\end{pmatrix}.
+\label{eq:Ad}
+\end{equation}
+Both were derived by conjugation and verified symbolically (manifest items V3, V6a;
+re-verified in this session, Appendix~\ref{app:code}). \prov\ (as computations; the notions
+are \est)
+
+\emph{Worked micro-example.} Let $g=(R(90^\circ),(1,0))$: a frame rotated a quarter turn
+and shifted one unit along $x$. Take the pure-surge twist $\xi=(1,0,0)$. Then
+$Jt=(t_y,-t_x)=(0,-1)$ and \eqref{eq:Ad} gives $\Ad_g\xi=(0,1,0)$: what is ``surge''
+in one frame is ``sway'' in the rotated frame, and the translation contributes nothing
+because $\xi$ has no angular part. $\Ad$ is exactly this: the change-of-frame map for
+velocities, and it is the only nontrivial algebra the sheaf construction of
+Section~\ref{sec:sheaf} will need.
+\item \textbf{Group-commutator defect (BCH).} For $X,Y\in\se$,
+\begin{equation}
+\Log\!\big(e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y}\big)
+=\varepsilon^2[X,Y]+O(\varepsilon^3).
+\label{eq:bch}
+\end{equation}
+This is the infinitesimal engine of the latency--curvature floor
+(Section~\ref{sec:floor}). Verified as a symbolic series (V5; re-verified). \est
+\item \textbf{Group-affine systems and log-linear error.} A dynamics
+$\dot g = g\,\hat\xi(t)$ (left-invariant) is group-affine; the invariant error
+$e=\Log(\hat g^{-1}g)$ then obeys a \emph{linear} time-varying equation exactly, not merely
+to first order. This is the foundation of the invariant EKF (Barrau--Bonnabel) and is used
+verbatim for the group block of every filter in the program. \est
+\end{enumerate}
+\emph{Reference:} Chirikjian, \emph{Stochastic Models, Information Theory, and Lie Groups};
+Barrau--Bonnabel, IEEE TAC 62(4), 2017.
+
+\subsection{Distributions, co-distributions, and constrained mechanics}\label{sec:prereq-dist}
+
+Let $M$ be a smooth ($C^\infty$) configuration manifold. A \emph{co-distribution}
+$\Sigma\subset T^*M$ of rank $k$ encodes $k$ Pfaffian constraints; the admissible motions
+span its annihilator distribution $\Dd=\Sigma^\circ\subset TM$. The program's founding
+observation ([GB], following [T]) is that holonomic and non-holonomic constraints need no
+separate treatment at this level: both are rows of $\Sigma$, and the distinction reappears
+only through the \emph{integrability} of $\Dd$. The Frobenius theorem \est\ states that
+$\Dd$ is integrable if and only if it is involutive, $[\Gamma(\Dd),\Gamma(\Dd)]\subset
+\Gamma(\Dd)$; the failure of involutivity is measured, after a metric is chosen, by the
+curvature of the constrained connection (Section~\ref{sec:up}). Dynamics on $(M,\Dd)$ follow
+the Lagrange--d'Alembert principle \est: constraint forces lie in $\Sigma$ and do no work on
+$\Dd$. The bracket-generating (H\"ormander/Chow) condition --- iterated brackets of
+$\Gamma(\Dd)$ span $TM$ --- guarantees local controllability of the driftless part
+(Chow--Rashevskii \est) and, in this program, governs which uncertainty directions can be
+excited at all ([UP] \S10).
+
+\emph{Worked micro-example (why brackets matter).} The unicycle: state $(x,y,\theta)$,
+admissible fields $X_v=(\cos\theta,\sin\theta,0)$ (drive) and $X_\omega=(0,0,1)$
+(turn). Their bracket is
+$[X_\omega,X_v]=\partial_\theta X_v=(-\sin\theta,\cos\theta,0)$ --- pure sideways
+motion, which is \emph{not} in the span of drive and turn. The constraint (no sideslip)
+is non-integrable, and the escaped direction is exactly what parallel parking exploits:
+compose drive and turn in a commutator pattern and the car steps sideways. The towing
+system of Section~\ref{sec:mech} repeats this structure one level up
+(Section~\ref{sec:up} displays its bracket explicitly), and the delay floor of
+Section~\ref{sec:floor} is the same commutator phenomenon appearing in the
+\emph{estimator} rather than the plant.
+
+\emph{Reference:} Bullo--Lewis, \emph{Geometric Control of Mechanical Systems}; Bloch,
+\emph{Nonholonomic Mechanics and Control}.
+
+\subsection{Connections, curvature, holonomy}\label{sec:prereq-conn}
+
+Given a Riemannian metric $G$ on $M$ (the kinetic-energy metric), the $G$-orthogonal
+projection $P:TM\to\Dd$ defines the \emph{constrained connection}
+$\nabla^{\Dd}_X Y := P\,\nabla_X Y$ for $X,Y\in\Gamma(\Dd)$, with $\nabla$ the Levi-Civita
+connection of $G$. Its curvature
+$F(X,Y)Z=\nabla^{\Dd}_X\nabla^{\Dd}_YZ-\nabla^{\Dd}_Y\nabla^{\Dd}_XZ-\nabla^{\Dd}_{[X,Y]}Z$
+is the tensor that this program forces into two roles at once: it drives the second-order
+(Jacobi-type) propagation of uncertainty along constrained trajectories
+(Section~\ref{sec:up}), and it generates the delayed-fusion holonomy at the network level
+(Section~\ref{sec:floor}). The \emph{holonomy} of a loop $\gamma$ is the parallel-transport
+map $\Hol(\gamma)$ around it --- in plain terms, the net transformation left over after
+carrying a frame around a closed circuit and returning to the start. The standard picture:
+transport a tangent arrow from the equator of a sphere to the pole and back down a
+different meridian; it returns rotated, and the rotation angle equals the enclosed
+curvature. Ambrose--Singer \est\ makes the picture a theorem: the Lie algebra of the
+holonomy group is generated by the curvature values. In this document loops arise not on a
+sphere but in the \emph{communication pattern} of the fleet (Section~\ref{sec:floor}),
+and the ``arrow that returns rotated'' is a belief. One warning the
+project record makes explicit and that the student should internalize early: the
+\emph{na\"ive frame projection is oblique} --- the projection onto $\Dd$ along coordinate
+frames is not the $G$-orthogonal $P$ unless the frame is adapted, and conflating the two is
+precisely the projection inconsistency documented in the source thesis
+(Case Study~\ref{cs:audit}).
+
+\emph{Reference:} Kobayashi--Nomizu, \emph{Foundations of Differential Geometry}, Vol.~I,
+Ch.~II--III.
+
+\subsection{Sub-Riemannian structures and the Maupertuis correspondence}\label{sec:prereq-sr}
+
+A sub-Riemannian structure is a triple $(M,\Dd,G|_{\Dd})$: only $\Dd$-horizontal curves are
+admissible, and their length is measured by $G$ restricted to $\Dd$. Geodesics split into
+\emph{normal} extremals --- projections of the Hamiltonian flow of
+$H(q,p)=\tfrac12\|p\|^2_{(G|_\Dd)^*}$ --- and possibly \emph{abnormal} extremals, which
+depend on $\Dd$ alone; abnormals can be optimal, and their classification for the program's
+structures is open (Section~\ref{sec:open}). The Maupertuis--Jacobi correspondence \est\
+states that for a natural Hamiltonian $H=\tfrac12\|p\|^2+V(q)$ on an energy level
+$\{H=E\}\cap\{E-V>0\}$, trajectories coincide, up to reparametrization, with geodesics of
+the conformally rescaled metric $2(E-V)\,G$. Because the argument uses only the
+fiberwise-quadratic structure of $H$, it passes to the sub-Riemannian setting for normal
+extremals verbatim --- the form in which the program uses it twice
+(Theorems~\ref{thm:A} and~\ref{thm:maupertuis}).
+
+\emph{Worked micro-picture.} Fermat's principle is the oldest Maupertuis statement:
+light in a medium of index $n(q)$ follows geodesics of the rescaled metric $n^2(q)\,g$,
+bending toward where propagation is cheap. Replace ``optical index'' by
+$\sqrt{2(E-V)}$ and the statement above is exact; Section~\ref{sec:maupertuis} will
+replace $V$ by a \emph{network information potential} and read the fleet's optimal
+formations as refraction. The full proof is carried out in
+Theorem~\ref{thm:maupertuis}.
+
+\emph{Reference:} Montgomery, \emph{A Tour of Subriemannian Geometries}; Arnold,
+\emph{Mathematical Methods of Classical Mechanics}, \S45 (Maupertuis).
+
+\subsection{Cellular sheaves and the sheaf Laplacian}\label{sec:prereq-sheaf}
+
+Let $\Gg=(V,E)$ be a graph. A \emph{cellular sheaf} $\Ff$ of finite-dimensional vector
+spaces on $\Gg$ assigns a stalk $\Ff(v)$ to each vertex, a stalk $\Ff(e)$ to each edge, and
+to each incidence $v\trianglelefteq e$ a linear restriction map
+$\rho_{v\trianglelefteq e}:\Ff(v)\to\Ff(e)$. The coboundary
+$\delta:\bigoplus_v\Ff(v)\to\bigoplus_e\Ff(e)$ acts on an edge $e=(u,v)$ by
+$(\delta x)_e=\rho_{u\trianglelefteq e}x_u-\rho_{v\trianglelefteq e}x_v$, and the
+\emph{sheaf Laplacian} is $L_\Ff=\delta^{*}\delta$ (with respect to chosen inner products on
+the stalks). Two facts carry the program. First, $\ker L_\Ff = \ker\delta = H^0(\Ff)$, the
+space of \emph{global sections}: assignments consistent across every edge. Second, the
+smallest nonzero eigenvalue $\lambda_2(L_\Ff)$ controls the convergence rate of the sheaf
+diffusion $\dot x=-L_\Ff x$ toward the section space, exactly as the Fiedler value does for
+graph consensus \est\ (Hansen--Ghrist). A convention used throughout: $\lambda_2(L_\Ff)$
+denotes the smallest eigenvalue on the orthogonal complement of $H^0$ --- the
+graph-Laplacian convention transported to sheaves. When $\dim H^0=3$, as in
+Theorem~\ref{thm:gauge}, $\lambda_2$ is therefore the \emph{fourth} ordered eigenvalue;
+the code of Appendix~\ref{app:code} selects it accordingly.
+
+\begin{example}[A two-vertex sheaf, computed completely]\label{ex:twosheaf}
+Vertices $u,v$, one edge $e$; stalks $\Ff(u)=\Ff(v)=\Ff(e)=\R$; restriction maps
+$\rho_{u\trianglelefteq e}=a$, $\rho_{v\trianglelefteq e}=b$ with $a,b\neq0$. Then
+$\delta(x_u,x_v)=ax_u-bx_v$ and
+$L_\Ff=\begin{psmallmatrix}a^2&-ab\\-ab&b^2\end{psmallmatrix}$, with
+$H^0=\{(x_u,x_v):ax_u=bx_v\}$ one-dimensional and $\lambda_2=a^2+b^2$. The miniature
+already shows the two facts used later: the kernel encodes agreement \emph{relative to the
+maps}, and the gap is set by the maps, not by the graph alone.
+\end{example}
+
+In the literature the restriction maps are supplied
+as data --- measured, learned, or designed. The program's departure is to \emph{derive} them
+from the mechanical constraint (Section~\ref{sec:sheaf}); a useful preparatory exercise is
+to read Hansen--Ghrist and mark every point where the maps enter as inputs
+(Exercise~\ref{ex:hg}).
+
+\emph{Reference:} Hansen--Ghrist, ``Toward a spectral theory of cellular sheaves,''
+\emph{J.~Appl.~Comput.~Topol.}~3 (2019); Curry's thesis for foundations.
+
+\subsection{Invariant filtering and graph-spectral consensus}\label{sec:prereq-filter}
+
+The invariant (or geometric) EKF defines the estimation error multiplicatively on the group,
+$e=\Log(\hat g^{-1}g)$, and exploits group-affinity to obtain error dynamics whose Jacobians
+do not depend on the state estimate --- the property responsible for its consistency
+advantages in robot-localization problems \est. Distributed variants (the DInEKF family)
+fuse relative-pose \emph{measurements} between free agents over one-hop links. On the
+consensus side, the standard results \est\ tie the convergence rate of Laplacian protocols
+to $\lambda_2$, quantify delay margins, and --- for \emph{heterogeneous} input delays ---
+exhibit bounded steady-state disagreement. The program's floor theorem must be read against
+this backdrop: it produces a disagreement floor under \emph{uniform} delay, by a geometric
+mechanism (non-integrability $\times$ motion) with no analogue in the linear theory
+(Section~\ref{sec:position}).
+
+\emph{Three worked micro-examples.} (i) \emph{Log-linear error, smallest case.}
+Heading-only filtering on the circle: $\dot\theta=\omega+w$, measurement
+$y=\theta+v$. The error $e=\hat\theta-\theta$ obeys $\dot e=-ke+(\cdot)$ ---
+\emph{exactly} linear, with coefficients independent of the estimate. Group-affinity is
+the property that makes the same exactness hold for the full pose error
+$e=\Log(\hat g^{-1}g)$ on $\SE$; nothing more mysterious is meant by ``log-linear.''
+(ii) \emph{Fisher information, smallest case.} A scalar measurement $y=h(x)+v$,
+$v\sim\mathcal N(0,r)$, carries information $I=h'(x)^2/r$ about $x$; the
+Cram\'er--Rao bound says no unbiased estimator beats variance $1/I$, and independent
+measurements \emph{add} their $I$. Every ``information rate'' in
+Section~\ref{sec:ik} is this object, accumulated along a trajectory. (iii)
+\emph{Consensus rate, smallest case.} Two agents averaging their scalars,
+$\dot x=-Lx$ with $L=\bigl(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\bigr)$:
+the disagreement $x_1-x_2$ decays at rate $\lambda_2(L)=2$, the smallest nonzero
+eigenvalue. The sheaf Laplacian of Section~\ref{sec:sheaf} generalizes $L$; its
+$\lambda_2$ will play exactly this role for the fleet.
+
+\emph{Reference:} Barrau--Bonnabel (op.~cit.); Olfati-Saber--Fax--Murray, Proc.~IEEE 95(1),
+2007.
+
+% =====================================================================
+\section{The mechanical substrate: the single-pair system}\label{sec:mech}
+% =====================================================================
+
+\subsection{The general framework}
+
+The program's starting point, distilled from [T] and formalized in [GB], is the following
+class of systems. A configuration manifold $M$ carries a kinetic-energy metric $G$ and a
+constraint co-distribution $\Sigma\subset T^*M$ collecting \emph{all} constraints ---
+holonomic and non-holonomic --- as one object; admissible velocities span
+$\Dd=\Sigma^\circ$. Actuation enters as forces in a co-distribution of actuated directions;
+constraint forces live in $\Sigma$ and are determined by the Lagrange--d'Alembert principle.
+Two structural consequences, elementary but load-bearing, follow immediately. First,
+since by standing assumption SA2 below $T^*_qM=\mathcal{A}_q\oplus\Sigma_q$ splits
+$G^*$-orthogonally, \emph{the constraint-force channel is the complementary orthogonal
+projection of the actuation channel} --- the observation that later becomes
+Lemma~\ref{lem:partition} and seeds the entire information-geometric layer. Second, the
+integrable and non-integrable parts of $\Sigma$ behave differently under the flow: exact
+constraint directions are bracket-proof (uncertainty entering them collapses permanently),
+whereas non-integrable directions leak at bracket depth one ([UP] \S10). Everything
+downstream is an elaboration of these two facts.
+
+\begin{assumption}[Standing assumptions SA1--SA5]\label{ass:standing}
+The class of systems is delimited as follows; every \prov\ result below is stated under
+SA1--SA5 unless a stronger hypothesis appears in its statement.
+\begin{enumerate}[leftmargin=3.0em, itemsep=1pt, label=\textbf{SA\arabic*.}]
+\item $M$ is smooth with kinetic-energy metric $G$; the constraint co-distribution
+$\Sigma\subset T^*M$ has constant rank $k$, so $\Dd=\Sigma^\circ$ has constant rank
+$\dim M-k$.
+\item The actuation co-distribution $\mathcal{A}$ is complementary and $G^*$-orthogonal to
+the constraints: $T^*_qM=\mathcal{A}_q\oplus\Sigma_q$, orthogonally in the cometric. For
+the worked pair this is a computation, not an assumption ([IK],
+Lemma~\ref{lem:partition}); for the general class it is the defining hypothesis.
+\item Taut regime: all unilateral constraints are active with positive multipliers
+($T>0$), and shapes remain in the open set away from the trivialization's singular locus
+$\{\cos\sigma_i=0\}$.
+\item Dynamics follow Lagrange--d'Alembert: constraint forces take values in $\Sigma$ and
+are workless on $\Dd$.
+\item Sensing per agent consists of the tension magnitude and direction channels with the
+noise model of Section~\ref{sec:ik} (Assumption~\ref{ass:a10} where invoked).
+\end{enumerate}
+\end{assumption}
+
+\subsection{The worked instantiation: a boat towing a load}\label{sec:pair}
+
+One autonomous surface vehicle (the boat, pose $g_i\in\SE$, heading $\theta_i$) tows a
+buoyant load (pose $g_L\in\SE$, heading $\theta$, position $(x,y)$) through an inextensible
+cable of length $l$, assumed taut. Let $\varphi=\operatorname{atan2}(y_i-y,\,x_i-x)$ be the
+world bearing of the cable and define the \textbf{shape angles}
+\begin{equation}
+\sigma:=\varphi-\theta \quad(\text{cable seen from the load frame}),\qquad
+\sigma_i:=\varphi-\theta_i \quad(\text{cable seen from the boat frame}).
+\label{eq:shape}
+\end{equation}
+Set $h=-l\cos\sigma$, $h_i=-l\cos\sigma_i$. The taut constraint eliminates the relative
+distance, and the configuration manifold factors ([UP] \S3, verified):
+\begin{equation}
+\boxed{\;\Mc \;\simeq\; \SE_{(x,y,\theta)}\;\times\;\T^2_{(\sigma,\sigma_i)}.\;}
+\label{eq:split}
+\end{equation}
+The group factor is the load pose; the torus is the \emph{shape space}. The boat pose
+reconstructs as $\theta_i=\theta+\sigma-\sigma_i$,
+$(x_i,y_i)=(x,y)+l(\cos\varphi,\sin\varphi)$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.05, >={Stealth[length=2mm]}]
+% load
+\draw[fill=gray!15, rotate around={20:(0,0)}] (-0.55,-0.35) rectangle (0.55,0.35);
+\draw[->, thick] (0,0) -- ({1.0*cos(20)},{1.0*sin(20)}) node[right,font=\small] {$\theta$};
+\node[below left,font=\small] at (-0.3,-0.3) {load, $g_L$};
+% cable
+\draw[very thick] (0,0) -- (3.4,1.7);
+\node[font=\small, above] at (1.6,0.95) {cable, length $l$, taut};
+% boat
+\begin{scope}[shift={(3.4,1.7)}]
+\draw[fill=gray!25, rotate=55] (-0.45,-0.22) -- (0.35,-0.22) -- (0.62,0) -- (0.35,0.22) -- (-0.45,0.22) -- cycle;
+\draw[->, thick] (0,0) -- ({1.0*cos(55)},{1.0*sin(55)}) node[above,font=\small] {$\theta_i$};
+\node[right,font=\small] at (0.55,-0.25) {boat, $g_i$};
+\end{scope}
+% bearing phi
+\draw[->, dashed] (0,0) -- (1.4,0);
+\draw (0.8,0) arc (0:26.6:0.8);
+\node[font=\small] at (1.05,0.22) {$\varphi$};
+% sigma arcs (schematic)
+\node[font=\small, below] at (0.75,-0.12) {$\sigma=\varphi-\theta$};
+\node[font=\small] at (4.9,1.35) {$\sigma_i=\varphi-\theta_i$};
+\end{tikzpicture}
+\caption{The boat--load pair. The taut cable removes one degree of freedom; the remaining
+configuration splits as load pose $\times$ shape torus, Eq.~\eqref{eq:split}.}
+\label{fig:pair}
+\end{figure}
+
+\subsubsection*{Deriving the reduced kinematics from first principles}
+
+Three modeling assumptions, stated once (they instantiate SA1--SA4 for this system):
+\textbf{M1}, both hulls are no-sideslip (unicycle) bodies --- the load moves with surge
+$u$ along its heading $\theta$, the boat with surge $v_i$ along $\theta_i$, with heading
+rates $\eta$, $\eta_i$; \textbf{M2}, the cable is inextensible and taut,
+$\|p_i-p\|=l$; \textbf{M3}, the analysis is kinematic --- forces enter only later,
+through the tension model of Section~\ref{sec:ik}. Everything below follows by
+differentiation. (This derivation was verified symbolically in this session, manifest item
+V7, Appendix~\ref{app:code}.)
+
+\emph{Step 1 (radial: the taut condition slaves the surges).} Differentiating
+$\|p_i-p\|^2=l^2$ says the radial components of the two velocities agree along the cable
+direction $\hat r=(\cos\varphi,\sin\varphi)$. The load's radial component is
+$u\cos(\theta-\varphi)=u\cos\sigma$; the boat's is $v_i\cos\sigma_i$. Hence
+\begin{equation}
+u\cos\sigma=v_i\cos\sigma_i .
+\label{eq:radial}
+\end{equation}
+This is one equation on two surges: a one-parameter family of admissible hauls survives.
+Parametrize it symmetrically by a \emph{haul coordinate} $\rho$ through
+\begin{equation}
+\boxed{\;u=\rho\,h_i=-\rho\,l\cos\sigma_i,\qquad v_i=\rho\,h=-\rho\,l\cos\sigma,\;}
+\label{eq:slaving}
+\end{equation}
+which satisfies \eqref{eq:radial} identically. Equation~\eqref{eq:slaving} is the
+\emph{slaving law}: each body's speed is the haul rate times the \emph{other} body's
+alignment factor. It reappears verbatim as the decentralization mechanism of
+Theorem~\ref{thm:C}.
+
+\emph{Step 2 (tangential: how the cable bearing turns).} The bearing rate is the
+tangential relative velocity over the length,
+$l\dot\varphi=\hat t\cdot(\dot p_i-\dot p)$ with
+$\hat t=(-\sin\varphi,\cos\varphi)$. Substituting the hull velocities and
+\eqref{eq:slaving},
+\begin{equation}
+l\dot\varphi=u\sin\sigma-v_i\sin\sigma_i
+=\rho l\,(\cos\sigma\sin\sigma_i-\cos\sigma_i\sin\sigma)
+\quad\Longrightarrow\quad
+\dot\varphi=\rho\sin(\sigma_i-\sigma).
+\label{eq:phidot}
+\end{equation}
+
+\emph{Step 3 (assembly).} The group block is the load pose: $\dot x=u\cos\theta$,
+$\dot y=u\sin\theta$, $\dot\theta=\eta$ with $u$ from \eqref{eq:slaving}. The shape
+block follows from the definitions \eqref{eq:shape}:
+$\dot\sigma=\dot\varphi-\eta$ and $\dot\sigma_i=\dot\varphi-\eta_i$ with
+$\dot\varphi$ from \eqref{eq:phidot}. Together, with controls
+$(\rho,\eta,\eta_i)$:
+\begin{equation}
+\underbrace{\begin{aligned}
+\dot x &= -\rho\, l\cos\sigma_i\,\cos\theta,\\
+\dot y &= -\rho\, l\cos\sigma_i\,\sin\theta,\\
+\dot \theta &= \eta,
+\end{aligned}}_{\textstyle\text{group block: left-invariant on }\SE,\;\;
+\xi=(-\rho l\cos\sigma_i,\,0,\,\eta)}
+\qquad\qquad
+\underbrace{\begin{aligned}
+\dot\sigma &= \rho\sin(\sigma_i-\sigma)-\eta,\\
+\dot\sigma_i &= \rho\sin(\sigma_i-\sigma)-\eta_i,
+\end{aligned}}_{\textstyle\text{shape block: closed in }(\sigma,\sigma_i)}
+\label{eq:kin}
+\end{equation}
+Every line of \eqref{eq:kin} was just derived; nothing was imported. Two consequences
+fall out of \eqref{eq:kin} and organize everything that follows. \prov
+\begin{enumerate}[leftmargin=2.2em, itemsep=1pt]
+\item \textbf{The cascade.} The shape subsystem is autonomous --- it does not see the group.
+The error system is therefore a cascade, shape $\to$ group: absolute pose uncertainty is
+\emph{slaved} to shape uncertainty. Shape uncertainty (what the constraint cares about) and
+group uncertainty (what tracking cares about) are different geometric species and must be
+represented separately.
+\item \textbf{The difference law.} With $\zeta:=\sigma_i-\sigma$,
+\begin{equation}
+\boxed{\;\dot\zeta=\eta-\eta_i:\;}
+\label{eq:zeta}
+\end{equation}
+the cable-geometry error is \emph{pure integrated heading-rate disagreement}. This single
+line already predicts, qualitatively, that heading coordination is the currency of shape
+certainty (Exercise~\ref{ex:zeta}).
+\end{enumerate}
+The group block of \eqref{eq:kin} is left-invariant on $\SE$; consequently the invariant-EKF
+log-linear machinery of Section~\ref{sec:prereq-lie} applies to it verbatim \est, a fact
+exploited by every filter in the program.
+
+\begin{casestudy}[Auditing the source: three errata]\label{cs:audit}
+The program began by auditing [T] and [P] before building on them ([AU]). Three findings
+are recorded, and the student should study them as method, not gossip. (i) A
+\emph{swapped-pairing error} in the generator $X_3$ of the constraint algebra, present in
+both the thesis and the published companion paper --- caught by recomputing the pairing from
+the definitions rather than transcribing it. (ii) A \emph{projection inconsistency}: the
+frame displayed in [T] induces an oblique projection, whereas the downstream computations
+use the $G$-orthogonal one; the audit pinned down which object each later formula actually
+uses. (iii) Minor notation errors in the Chapter~2 preliminaries. One flag raised during
+the audit was itself wrong and was retracted upon review --- the record keeps the
+retraction visible. The lesson generalizes: \emph{trust is established by recomputation};
+an audit that finds nothing has usually not been performed. \prov\ (as findings about [T])
+\end{casestudy}
+
+% =====================================================================
+\section{Uncertainty propagation: curvature as the carrier}\label{sec:up}
+% =====================================================================
+
+This section answers: \emph{how does uncertainty propagate along constrained
+trajectories?} The structure and the operative computations are carried out here; the one
+item deliberately left in the record is the component-level bookkeeping of the connection
+coefficients ([UP] \S\S6--12), which adds precision but no idea.
+
+\paragraph{Physical picture.}
+Tow a trailer around a corner. Two trailer states that start identical but follow slightly
+different admissible paths do not end identical, because the set of admissible directions
+itself turns along the way; nearby constrained paths shear apart at a rate set by how the
+constraint twists. That shearing rate is what the curvature $F$ of $\nabla^{\Dd}$
+measures, and the forced Jacobi equation below is nothing more than the shearing law
+written for an uncertainty ellipsoid carried along the trajectory.
+
+\paragraph{Error representation.}
+The belief splits according to \eqref{eq:split}: a group error
+$e_G=\Log(\hat g^{-1}g)\in\se$, exactly log-linear because the group block is left-invariant
+\est\ (the ``banana'' densities of Chirikjian are its exponential-coordinate picture), and
+an additive shape error $e_S=(\delta\sigma,\delta\sigma_i)$ on $\T^2$. The cascade of
+Section~\ref{sec:pair} makes the joint error triangular: shape error drives group error,
+never conversely. \prov
+
+\paragraph{The constrained connection and the forced Jacobi equation.}
+On $(\Mc,G)$ the $G$-orthogonal projection $P$ onto $\Dd$ --- computed explicitly in [UP]
+\S6, precisely because the na\"ive frame projection is oblique (Case
+Study~\ref{cs:audit}) --- defines $\nabla^{\Dd}=P\nabla$. [UP] \S9 computes its torsion and
+curvature and assembles the \textbf{forced Jacobi equation}: along a constrained
+trajectory $\gamma$ with admissible velocity $\dot\gamma$, an infinitesimal perturbation
+$J$ is transported by a second-order law of the structural form
+\begin{equation}
+\nabla^{\Dd}_{\dot\gamma}\nabla^{\Dd}_{\dot\gamma}J
+\;+\;F(J,\dot\gamma)\,\dot\gamma
+\;+\;\mathcal{T}\big(J;\dot\gamma,u\big)\;=\;P\,\delta f,
+\label{eq:jacobi}
+\end{equation}
+where $\delta f$ collects input and noise forcing and $\mathcal{T}$ collects the torsion
+and projection-derivative terms whose exact bookkeeping is the content of [UP] \S9. The
+display fixes what this tutorial needs --- second-order transport plus curvature forcing,
+with $F$ the curvature of $\nabla^{\Dd}$ --- without reproducing that bookkeeping; the
+precise coefficients are derived and verified in [UP]. Covariance therefore
+propagates through $F$ --- this is the first of the two roles the same tensor plays in the
+program (the second is Section~\ref{sec:floor}). \prov\ (assembly; the Jacobi formalism is
+\est)
+
+\paragraph{Two channels of the constraint.}
+[UP] \S10 proves a geodesic-invariance theorem via the symmetric product and then separates
+$\Sigma$ into its exact and non-integrable parts. The exact part is \emph{bracket-proof}:
+uncertainty entering it collapses permanently, since no iterated bracket can regenerate an
+exact constraint direction. The non-integrable part \emph{escapes at bracket depth one}.
+The dichotomy is not an abstraction; here is the first bracket, computed on the page.
+On coordinates $(x,y,\theta,\sigma,\sigma_i)$ the admissible frame read off
+\eqref{eq:kin} is
+\[
+X_\rho=(-l\cos\sigma_i\cos\theta,\,-l\cos\sigma_i\sin\theta,\,0,\,
+\sin(\sigma_i-\sigma),\,\sin(\sigma_i-\sigma)),\qquad
+X_\eta=(0,0,1,-1,0),\qquad
+X_{\eta_i}=(0,0,0,0,-1),
+\]
+and a direct computation (verified, manifest item V8) gives
+\begin{equation}
+[X_\eta,X_\rho]
+=\big(l\cos\sigma_i\sin\theta,\;-l\cos\sigma_i\cos\theta,\;0,\;
+\cos(\sigma-\sigma_i),\;\cos(\sigma-\sigma_i)\big),
+\label{eq:bracket}
+\end{equation}
+whose translational part is the load's \emph{lateral} direction --- perpendicular to
+anything in $\operatorname{span}\{X_\rho,X_\eta,X_{\eta_i}\}$, so the four fields
+have rank $4$ at generic shapes. Turning while hauling steps the load sideways: the
+parallel-parking mechanism of the micro-example in Section~\ref{sec:prereq-dist},
+one level up. This single bracket already certifies non-integrability; the full
+H\"ormander verification --- iterated brackets span all five directions, checked by hand
+in [UP] \S10 through all four $3\times3$ minors and all three step-3 cases --- upgrades
+``one escaped direction'' to ``every non-exact direction is eventually excitable,'' and is
+the only part of this argument left to the record. \prov
+
+\paragraph{Quantitative consequences.}
+Three results from [UP] \S\S11--12 recur downstream. (i) An \emph{exact-invariance lemma}
+for the linearized constraint, which is what later makes the sheaf's edge maps
+instantaneously exact (Section~\ref{sec:sheaf}). (ii) The \emph{frozen $t^3$ variance law}:
+under frozen linearization, the group-block variance along the slaved direction grows
+cubically in time. The mechanism is elementary and worth having in closed form: if shape
+noise random-walks, $\dot\zeta=w$ with intensity $q$, and the slaved position integrates
+a shape-proportional velocity, $\dot e\propto\zeta$, then
+$\mathrm{Var}[e(t)]\propto\mathrm{Var}\big[\int_0^t W_s\,\dd s\big]=q\,t^3/3$ ---
+the double-integrator law \est, arriving here through the cascade.
+(iii) The \emph{singular-locus reading}: near the parameterization singularity
+$\{h_i=0\}$ (boat broadside to the cable, $\cos\sigma_i\to0$) the slaving ratio has
+sensitivity growing as $\sec^2\sigma_i$, so \emph{estimation degrades before the constraint
+geometry does} --- the estimation-relevant singularity is codimension~1 while the geometric
+one is codimension~2. A precise blow-up rate remains \conj\ (computable). One design
+implication was recorded immediately: the parallel-attitude control law of [T] Ch.~4 is
+therefore also a variance-conditioning law. \prov
+
+% =====================================================================
+\section{The observer problem: force as the only window}\label{sec:obs}
+% =====================================================================
+
+[OBS] inverts the roles: the \emph{boat} is the observed body, the \emph{load} is hidden,
+and the cable constraint is demoted to an intermittently active inequality --- taut
+$\Leftrightarrow$ equality, slack $\Leftrightarrow$ set membership only.
+
+\paragraph{Physical picture.}
+This is towing at night: the trailer is invisible, and everything the tractor will ever
+learn about it arrives through the hitch. The two facts below make the image exact --- if
+the hitch transmitted nothing, no amount of watching the tractor would locate the trailer;
+and while the cable is taut, the pull's direction and magnitude pin the trailer down
+algebraically.
+
+Before any observer
+is written, two structural facts dictate the architecture. \prov
+\begin{enumerate}[leftmargin=2.2em, itemsep=1pt]
+\item \textbf{Blindness without force.} With pose-only sensing of an exogenously driven
+leader, the follower is \emph{provably unobservable}: information about the hidden body can
+enter only through the force channel or through taut--slack transition events. This is the
+observer-theoretic face of the complementarity that Section~\ref{sec:ik} makes exact.
+\item \textbf{Algebraic observability in taut mode.} In the taut mode, once a
+tension-direction channel is available, the load pose becomes \emph{algebraically}
+observable in closed form --- no persistency-of-excitation argument is needed for the pose
+itself; excitation governs accuracy, not solvability.
+\end{enumerate}
+The second fact deserves its chain on the page, schematically. The tension direction, read
+in the boat frame, gives $\hat\sigma_i$; since the boat pose is observed, the world cable
+bearing follows, $\hat\varphi=\theta_i+\hat\sigma_i$. The tension magnitude then
+determines the load-side shape through the model of Section~\ref{sec:ik},
+$T=\gamma v_i\cos\sigma_i\sec^2\sigma$, inverted for $\hat\sigma$ (the two-fold branch
+is fixed by the taut-mode sign $v_i\cos\sigma_i\ge0$ and by continuity). The load pose
+follows algebraically: $\hat\theta=\hat\varphi-\hat\sigma$ and
+$(\hat x,\hat y)=(x_i,y_i)-l(\cos\hat\varphi,\sin\hat\varphi)$. The display is a
+sketch in one respect only: the branch. Inverting the magnitude relation gives
+$\cos^2\hat\sigma=\gamma v_i\cos\hat\sigma_i/T$, a two-fold ambiguity
+$\hat\sigma=\pm\arccos\sqrt{\gamma v_i\cos\hat\sigma_i/T}$; the taut-mode sign
+condition $v_i\cos\sigma_i\ge0$ removes half of it, and continuity of the estimate
+across samples removes the rest away from the singular circles.
+
+\paragraph{A minimal taut-mode observer, on the page.}
+The chain above turns directly into a working observer, stated here so that the section
+does not end at architecture. Propagate the load-pose belief with the group block of
+\eqref{eq:kin} (an IEKF prediction, exact in Log coordinates \est). At each tension
+sample, reconstruct the load pose $g_{\mathrm{rec}}$ algebraically by the chain, form the
+invariant innovation $z=\Log(\hat g^{-1}g_{\mathrm{rec}})\in\se$, and correct
+$\hat g\leftarrow\hat g\,\Expo(Kz)$ with a gain $K$ weighted by the information
+tensor $\Xi$ of Section~\ref{sec:ik} (so that broadside samples, where the
+reconstruction degrades as $\sec^2\sigma_i$, are automatically down-weighted). In slack
+mode, predict only and inflate the covariance along the reachable set; re-engage at the
+taut guard $T>0$. This is a \emph{minimal instance}, reconstructed for the tutorial from
+the two structural facts; the noise-aware design --- optimal handling of the branch under
+noise, the transition covariance, the guard hysteresis --- is [OBS]'s content and is depth,
+not premise.
+
+The resulting observer is \emph{hybrid}: a taut-mode invariant filter driven by the tension
+channel, a slack-mode set-valued predictor, and guard conditions at the transitions. The
+taut-mode contact condition $v_i\cos\sigma_i\ge0$ must be carried as a state constraint;
+planners that tolerate slack become mathematical programs with complementarity constraints
+([IK] limitation (iii)). The hybrid structure is standard machinery \est; the two structural
+facts and the closed-form taut-mode solution are project results \prov.
+
+% =====================================================================
+\section{The information--kinetic structure}\label{sec:ik}
+% =====================================================================
+
+This section presents the first genuinely novel object of the program: a sub-Riemannian
+metric in which transport energy and Fisher information are one geometry. The logic proceeds
+in three steps --- a channel lemma, an exactness lemma, and then the object and its
+theorems.
+
+\subsection{The channel and its Fisher rate}
+
+\paragraph{Physical picture.}
+Push a box that slides along a wall. The push splits into the component along the wall,
+which moves the box, and the component into the wall, which returns as the normal force
+felt at the hand. Motion and sensation are carried by complementary components of one and
+the same push, and it is the constraint that performs the split.
+Lemma~\ref{lem:partition} is this sentence made exact for the cable, with
+$G$-orthogonality in the wrench space replacing ``perpendicular to the wall.''
+
+\begin{lemma}[Constraint-induced actuation--information complementarity; {[IK]}]
+\label{lem:partition}
+For the class of Section~\ref{sec:mech}, the actuation channel and the constraint-force
+channel are complementary $G$-orthogonal projections of the same wrench space. In
+particular, the cable tension is not an auxiliary sensor bolted onto the mechanics: it is
+the orthogonal complement of the actuation, with a computable, shape-dependent split ratio.
+\prov
+\end{lemma}
+
+The tension channel is modeled with magnitude and direction components. The magnitude
+observation has sensitivity $H_T=\partial_\xi T=\gamma v_i\,g^\top$, linear in the boat
+speed $v_i$ (quasi-static drag model with coefficient $\gamma$; $T=\gamma
+v_i\cos\sigma_i\sec^2\sigma$ in the reduced variables); the direction observation has
+sensitivity $H_\phi=e_1^\top$ with noise modeled by:
+
+\begin{assumption}[A10; {[IK]}]\label{ass:a10}
+The direction-channel noise intensity scales as $r_\phi\propto 1/T^2$ --- a taut cable
+transmits its bearing more crisply the harder it pulls.
+\end{assumption}
+
+\begin{lemma}[Exact quadratic Fisher rate; {[IK]}]\label{lem:quad}
+Under Assumption~\ref{ass:a10}, the Fisher information rate of the tension channel is
+exactly quadratic in velocity: the magnitude part contributes
+$H_T^\top H_T/r_T = v_i^2\gamma^2 g g^\top/r_T$, and the direction part contributes
+$(T^2/r_0)\,e_1e_1^\top$ with $T^2=\gamma^2v_i^2\cos^2\sigma_i\sec^4\sigma$. Writing
+$\Xi(\sigma,\sigma_i)$ for the resulting shape-dependent information tensor, the scalar rate
+is $\tr(W\dot{\mathcal I})=\rho^2h^2\,\psi(\sigma,\sigma_i)$ with
+$\psi:=\tr(W\,\Xi)$ for any weight $W\succeq0$: a quadratic form on $\Dd$. \prov
+\end{lemma}
+
+Two symbols in the lemma deserve definition at first use rather than an appendix entry. The
+weight $W\succeq0$ is a fixed matrix selecting which estimated directions matter for the
+mission; it enters only through $\psi$. The information tensor is the assembled
+per-unit-rate object: with $v_i=\rho h$ on $\Dd$ (the slaving of
+Section~\ref{sec:pair}), $r_T$ the magnitude-channel noise intensity, and
+$r_\phi=r_0/T^2$ the direction-channel intensity of Assumption~\ref{ass:a10},
+\begin{equation}
+\Xi(\sigma,\sigma_i)\;=\;\gamma^2\Big[\frac{g\,g^\top}{r_T}
+\;+\;\frac{\cos^2\sigma_i\,\sec^4\sigma}{r_0}\,e_1e_1^\top\Big],
+\label{eq:Xi}
+\end{equation}
+where $g$ is the shape-dependent direction of the tension gradient $\partial_\xi T$ (its
+components are recorded in [IK]) and $e_1$ is the cable axis in the measurement frame. The
+lemma is now a four-line computation, displayed in full. The magnitude channel contributes
+$I_T=H_T^\top H_T/r_T=\gamma^2v_i^2\,gg^\top/r_T$; the direction channel contributes
+$I_\phi=H_\phi^\top H_\phi/r_\phi=(T^2/r_0)\,e_1e_1^\top
+=(\gamma^2v_i^2\cos^2\sigma_i\sec^4\sigma/r_0)\,e_1e_1^\top$, using
+$r_\phi=r_0/T^2$ (Assumption~\ref{ass:a10}) and
+$T=\gamma v_i\cos\sigma_i\sec^2\sigma$. Both are proportional to $v_i^2$; substituting
+the slaving $v_i=\rho h$ of \eqref{eq:slaving} gives
+$I_T+I_\phi=\rho^2h^2\,\Xi(\sigma,\sigma_i)$ with $\Xi$ exactly \eqref{eq:Xi}, and
+tracing against $W$ yields the scalar rate $\rho^2h^2\psi$. Assumption~\ref{ass:a10}
+enters once, to make the direction channel velocity-quadratic; everything else is
+substitution.
+
+Assumption~\ref{ass:a10} is the modeling pivot of the layer, and the record is candid about
+it ([IK] limitation (ii)): it is physically motivated but chosen so that
+Lemma~\ref{lem:quad} is \emph{exact}; other noise models yield velocity-quadratic Fisher
+only approximately, in which case the metric below is the quadratic osculant and
+Theorem~\ref{thm:A} holds to first order.
+
+\subsection{The metric, the capacity, and the theorems}
+
+\begin{definition}[Information--kinetic sub-Riemannian structure; {[IK]}]\label{def:GL}
+In the frame $(\rho,\eta,\eta_i)$ on $\Dd$ (unit masses), define for $\lambda\ge0$
+\begin{equation}
+\boxed{\;G_\lambda\big|_{\Dd}
+=\big[(h^2+h_i^2)-2\lambda\,h^2\,\psi(\sigma,\sigma_i)\big]\dd\rho^{\otimes2}
++\dd\eta^{\otimes2}+\dd\eta_i^{\otimes2}.\;}
+\label{eq:GL}
+\end{equation}
+$(\Mc,\Dd,G_\lambda)$ is a genuine sub-Riemannian structure for all $\lambda<\lambda^*$,
+where
+\begin{equation}
+\boxed{\;\lambda^*=\min_{(\sigma,\sigma_i)\in\T^2}
+\frac{h^2+h_i^2}{2h^2\,\psi}
+=\min_{(\sigma,\sigma_i)}\frac{\cos^2\sigma+\cos^2\sigma_i}{2\cos^2\sigma\;\psi(\sigma,\sigma_i)}\;}
+\label{eq:lstar}
+\end{equation}
+is the \emph{information capacity of the cooperative geometry}: the maximal admissible
+exchange rate between transport energy and information before the variational problem
+degenerates. \prov
+\end{definition}
+
+Where \eqref{eq:lstar} comes from is a one-line positivity argument, worth displaying:
+$G_\lambda$ is a metric exactly while the $\dd\rho^{\otimes2}$ coefficient stays
+positive, i.e.\ while $(h^2+h_i^2)-2\lambda h^2\psi>0$ at every shape; solving for
+$\lambda$ and taking the worst shape gives \eqref{eq:lstar}. At $\lambda=\lambda^*$
+the metric degenerates first along the haul direction $\partial_\rho$ at the minimizing
+shape: the maximally informative maneuver becomes free, and the variational problem stops
+penalizing it --- the precise sense in which $\lambda^*$ is a capacity.
+
+\begin{theorem}[Energy--information Pareto front $=$ deformed geodesics; {[IK] Thm.~A}]
+\label{thm:A}
+For $0\le\lambda<\lambda^*$, the extremals of
+\begin{equation}
+J_\lambda[\gamma]=\int_0^{t_f}\Big[\tfrac12 G(v,v)-\lambda\,\tr\big(W\dot{\mathcal I}(q,v)\big)\Big]\dd t,
+\qquad v\in\Dd_{\gamma(t)},
+\label{eq:Jlam}
+\end{equation}
+over admissible curves with fixed endpoints are exactly the normal sub-Riemannian geodesics
+of $(\Dd,G_\lambda)$. Sweeping $\lambda\in[0,\lambda^*)$ traces the \emph{supported}
+(scalarization-reachable) points of the Pareto front between transport energy and
+accumulated Fisher information --- recovering every Pareto point would require convexity of
+the attainable objective set, which is not established for this nonlinear problem; at $\lambda=0$ one recovers the
+minimum-energy transport geodesics, and as $\lambda\uparrow\lambda^*$ the metric degenerates
+along the maximally informative velocity direction at the minimizing shape. \prov
+\end{theorem}
+\begin{proof}[Proof idea]
+By Lemma~\ref{lem:quad} the integrand is
+$\tfrac12G(v,v)-\lambda\rho^2h^2\psi=\tfrac12G_\lambda(v,v)$: the cost is again a
+\emph{pure kinetic energy}, for the deformed metric \eqref{eq:GL}. The Pareto claim is
+weighted-sum scalarization of the bi-objective problem, read through the deformation;
+scalarization reaches exactly the supported points, whence the qualifier in the statement.
+\end{proof}
+The supported-front qualifier is a correction introduced by the present revision; it
+propagates to [IK], where Theorem~A states the sweep without it.
+
+\begin{theorem}[Exact belief reduction; {[IK] Thm.~B}]\label{thm:B}
+The joint belief-planning problem for one pair reduces exactly --- not approximately --- to
+a five-dimensional problem: the belief state over the shape torus, namely the two shape
+means $(\sigma,\sigma_i)$ together with the three independent entries of the $2\times2$
+shape covariance --- the state of the shape Riccati. The cascade of
+Section~\ref{sec:pair} plus
+the log-linearity of the group block factor the belief so that only the shape marginal
+enters the planning coupling. \prov
+\end{theorem}
+
+\begin{theorem}[Exact decentralization through one scalar; {[IK] Thm.~C}]\label{thm:C}
+For $N$ agents towing a common load in the star structure, the joint problem separates
+exactly across agents given one consensus scalar. The scalar is not invented: each cable
+imposes its own radial condition \eqref{eq:radial} against the \emph{same} load surge
+$u=s$, so per pair the slaving
+$v_i=s\,h^{(i)}/h_i^{(i)}$ is forced --- Step 1 of the kinematics derivation, repeated
+once per cable. Substituting it into the kinetic energy and into Lemma~\ref{lem:quad}
+per agent makes the Fisher terms add (the channels are per-agent independent), and, given
+the pair $(s,\eta)$, the remaining decisions $(\eta_i)$ and shape states appear in
+separated blocks of the Lagrangian. \prov
+\end{theorem}
+
+\begin{corollary}[Blind motion; {[IK]}]\label{cor:blind}
+Steady towing is the least informative motion of the pair: the information rate vanishes on
+the corresponding locus. \prov
+\end{corollary}
+
+\begin{corollary}[Transfer efficiency; {[IK]}]\label{cor:transfer}
+Hauling efficiency peaks at $|\cos\sigma|=|\cos\sigma_i|$. \prov
+\end{corollary}
+
+\paragraph{Honest limitations of the layer ([IK]).}
+(i) $J_\lambda$ maximizes accumulated Fisher information, a Gramian/CRB \emph{surrogate};
+it equals the true terminal-covariance objective exactly only in the vanishing-process-noise
+limit --- the exact objective couples through the shape Riccati, which Theorem~\ref{thm:B}
+at least renders five-dimensional and hence tractable. (ii) Assumption~\ref{ass:a10}, as
+discussed. (iii) The taut-mode inequality $v_i\cos\sigma_i\ge0$ must be carried as a state
+constraint. (iv) Abnormal extremals of $(\Dd,G_\lambda)$ are unclassified. \conj\ items
+(i), (iv) are restated as research problems in Section~\ref{sec:open}.
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\small
+\textbf{The layer in one paragraph ([IK]).} The constraint that couples the agents is
+simultaneously their information channel: actuation and sensing are complementary orthogonal
+projections of the same wrench space (Lemma~\ref{lem:partition}), the channel's Fisher rate
+is exactly quadratic in velocity (Lemma~\ref{lem:quad}), and therefore the entire
+energy--information Pareto front of cooperative transport is the geodesic flow of one
+intrinsic object --- the information--kinetic sub-Riemannian metric
+$G_\lambda=G-2\lambda\mathcal{J}$ --- valid up to an explicitly computable capacity
+$\lambda^*$ \eqref{eq:lstar}. The problem reduces exactly to the shape torus
+(Theorem~\ref{thm:B}) and separates exactly across agents given one consensus scalar
+(Theorem~\ref{thm:C}); its geometry predicts, provably, that steady towing is the least
+informative motion (Corollary~\ref{cor:blind}) and that hauling efficiency peaks at
+$|\cos\sigma|=|\cos\sigma_i|$ (Corollary~\ref{cor:transfer}).}}
+\end{center}
+
+% =====================================================================
+\section{From one pair to a network: the estimation sheaf}\label{sec:sheaf}
+% =====================================================================
+
+The multi-agent layer ([MA]) asks: $N$ boats tow one load; each boat runs a local filter;
+boats exchange beliefs over a communication graph $\Gg$ with latency; there is no GNSS.
+\emph{What is the intrinsic object of this problem?} The answer is a cellular sheaf whose
+restriction maps are not data but consequences of the mechanics. In plain terms: because
+every boat is bolted to the same load, each already knows how a neighbor's frame relates to
+its own --- the constraint has performed the calibration --- and the sheaf is the
+bookkeeping that takes this fact seriously.
+
+\subsection{The constraint trivialization}
+
+\begin{lemma}[Constraint trivialization; {[MA]}, verified V1--V3]\label{lem:triv}
+For agent $j$ with shape pair $s_j=(\sigma^{(j)},\sigma_j^{(j)})$, the taut constraint
+factors the world pose through the load pose,
+\begin{equation}
+g_j \;=\; g_L\cdot m(s_j),
+\qquad
+\boxed{\;m(\sigma,\sigma_i)=\big(R(\sigma-\sigma_i),\;l(\cos\sigma,\sin\sigma)\big)\in\SE,\;}
+\label{eq:m}
+\end{equation}
+a \emph{shape-only} map: $m$ satisfies all three constraint identities, and the induced
+edge comparison maps are independent of $g_L$. \prov
+\end{lemma}
+\begin{proof}
+From \eqref{eq:shape}, $\sigma-\sigma_i=(\varphi-\theta)-(\varphi-\theta_i)
+=\theta_i-\theta$: the boat's heading relative to the load is $R(\sigma-\sigma_i)$.
+The boat's position in the load frame is
+$R(\theta)^\top(p_i-p)=R(\theta)^\top l(\cos\varphi,\sin\varphi)
+=l(\cos(\varphi-\theta),\sin(\varphi-\theta))=l(\cos\sigma,\sin\sigma)$. Hence
+$g_j=g_L\,m(s_j)$ with $m$ exactly \eqref{eq:m} --- shape-only. For the edge maps,
+$\Ad$ is a group homomorphism, so
+$\Ad_{g_Lm(s_i)}^{-1}\Ad_{g_Lm(s_j)}
+=\Ad_{m(s_i)}^{-1}\Ad_{g_L}^{-1}\Ad_{g_L}\Ad_{m(s_j)}
+=\Ad_{m(s_i)}^{-1}\Ad_{m(s_j)}$: $g_L$ cancels.
+\end{proof}
+
+The independence claim is the functorial heart of the construction: because
+$\Ad_{g_Lm}=\Ad_{g_L}\Ad_m$ \est, the composite
+$\Ad_{m(s_i)}^{-1}\Ad_{g_L}^{-1}\Ad_{g_L}\Ad_{m(s_j)}=\Ad_{m(s_i)}^{-1}\Ad_{m(s_j)}$
+depends on the shapes alone. Each agent can therefore compute its edge maps \emph{locally},
+from quantities its own sensors reach --- no shared frame is presupposed by the very maps
+whose purpose is to synthesize one. (Verified symbolically in the original session, V1--V2,
+and re-verified numerically in this session; Appendix~\ref{app:code}.)
+
+\subsection{The sheaf}
+
+\begin{definition}[Estimation sheaf; {[MA]}]\label{def:sheaf}
+Fix the communication graph $\Gg=(V,E)$ and shapes $s=(s_j)_{j\in V}$. The
+\emph{estimation sheaf} $\Ff_\Sigma(s)$ assigns to each vertex the belief stalk
+$\Ff(j)=\se\oplus(\text{shape block})$, to each edge the stalk $\Ff(e)=\se$, and to each
+incidence the restriction map, on load blocks,
+\begin{equation}
+\rho_{j\trianglelefteq e}\;=\;\Ad_{m(s_j)}\,\pi_L,
+\label{eq:rest}
+\end{equation}
+where $\pi_L$ projects onto the load block: agent $j$'s local perturbation, expressed in the
+common load frame. The coboundary $\delta$ and the weighted sheaf Laplacian
+$L_\Ff(s)=\delta^\top W\delta$ are as in Section~\ref{sec:prereq-sheaf}, with edge weights
+$w_e$ supplied by the tension-channel information (S3/S4). \prov\ (as a construction)
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}, node distance=26mm]
+\node[circle,draw,fill=gray!10,minimum size=11mm,font=\small] (a) {$\se$};
+\node[circle,draw,fill=gray!10,minimum size=11mm,font=\small, right=34mm of a] (b) {$\se$};
+\node[circle,draw,fill=gray!10,minimum size=11mm,font=\small, above right=20mm and 14mm of a] (c) {$\se$};
+\node[below=1mm of a,font=\small] {agent $1$};
+\node[below=1mm of b,font=\small] {agent $2$};
+\node[above=1mm of c,font=\small] {agent $3$};
+\draw[<->] (a) -- node[below,font=\footnotesize] {$\Ad_{m(s_1)}x_1=\Ad_{m(s_2)}x_2$} (b);
+\draw[<->] (a) -- node[left,font=\footnotesize,xshift=-1mm] {$\Ad_{m(s_1)}x_1=\Ad_{m(s_3)}x_3$} (c);
+\draw[<->] (b) -- node[right,font=\footnotesize,xshift=1mm] {$\Ad_{m(s_2)}x_2=\Ad_{m(s_3)}x_3$} (c);
+\end{tikzpicture}
+\caption{The estimation sheaf on a triangle. Stalks are belief perturbations; the edge
+compatibility conditions are imposed by the restriction maps \eqref{eq:rest}, which each
+agent computes from its own shape. A global section is a family $(x_j)$ satisfying every
+edge condition simultaneously.}
+\label{fig:sheaf}
+\end{figure}
+
+For a first pass, read Definition~\ref{def:sheaf} against Example~\ref{ex:twosheaf}:
+Figure~\ref{fig:sheaf} is that miniature with $\R$ replaced by $\se$ and the scalars
+$a,b$ by the maps $\Ad_{m(s_j)}$. The fully numerical instance --- three concrete shape
+pairs, the assembled $9\times9$ load-block Laplacian, its spectrum --- is the V4 script of
+Appendix~\ref{app:code}, which the reader can run in a minute. Its headline numbers, for
+shapes $s_1=(0.3,0.7)$, $s_2=(1.1,0.2)$, $s_3=(-0.6,0.9)$ and $l=1$: the spectrum is
+$\{0,0,0,\,1.167,\,1.389,\,3.000,\,4.153,\,6.482,\,7.809\}$ --- three exact zeros
+(the gauge of Theorem~\ref{thm:gauge}), then a gap $\lambda_2=1.167$ that
+Theorem~\ref{thm:contract} will convert into a convergence rate.
+
+\begin{proposition}[Flat but not unitarily flat; {[MA]}, verified V4]\label{prop:flat}
+The edge maps assemble into a flat cocycle (consistent around every cycle at zero latency),
+but the sheaf is not \emph{unitarily} flat: no orthogonal change of stalk bases makes all
+edge maps isometries. Consequently the spectral data of $L_\Ff$ --- in particular
+$\lambda_2$ --- are genuine functions of the shape configuration, not combinatorial
+invariants of $\Gg$. \prov
+\end{proposition}
+
+\begin{remark}[Functoriality]
+A morphism of constrained cooperative systems (an $\SE$-equivariant map intertwining
+constraint co-distributions and attachment structure, together with a graph map) induces a
+morphism of estimation sheaves, since every datum in Definition~\ref{def:sheaf} is built
+from $m$ and $\Ad$, both natural. The assignment $(\Sigma,\Gg)\mapsto\Ff_\Sigma$ is thus
+functorial; only its object level is used below. \prov\ (routine, category as stated)
+\end{remark}
+
+\paragraph{Why this is the departure.}
+In every neighboring literature the restriction maps of a sheaf over a network are
+\emph{inputs}: measured relative transforms, learned maps, or designer choices
+(Section~\ref{sec:position}). Here they are \emph{outputs} of the mechanics --- Lemma
+\ref{lem:triv} induces them, shape-dependently and locally computably. The nearest
+structural precedent, identified in the July~14 assessment [AS], is the
+Cooperband--Ghrist use of cellular (co)sheaves for trusses and mechanisms, where restriction
+maps encode structural constraints; that construction is static and kinematic, whereas
+here the maps are $\Ad$-valued, state-dependent, and feed a filter under dynamics and
+latency. Both the kinship and the distance must be stated when publishing
+(Section~\ref{sec:position}).
+
+% =====================================================================
+\section{The gauge theorem}\label{sec:gauge}
+% =====================================================================
+
+\paragraph{Physical picture.}
+Agents with only relative information can compare notes until every pairwise story is
+perfectly consistent --- and still not know where the consistent picture sits in the
+world. The theorem below states that this folklore is exact here, and exactly sized: the
+surviving ambiguity is one rigid motion of the plane, no more and no less. The pinning
+corollary then states what everyone expects: a single absolute fix removes it.
+
+\begin{theorem}[The gauge theorem: $H^0(\Ff_\Sigma)\cong\se$; {[MA] Thm.~5.1},
+verified V4]\label{thm:gauge}
+Let $\Gg$ be connected and all cables taut (shapes away from the trivialization's singular
+locus). Then, restricted to the load blocks,
+\begin{equation}
+\boxed{\;\ker L_\Ff=\big\{\big(\Ad_{m(s_j)}^{-1}c\big)_{j\in V}\;:\;c\in\se\big\}
+\;\cong\;\se\;=\;H^0(\Ff_\Sigma),\;}
+\label{eq:gauge}
+\end{equation}
+i.e.\ the harmonic sections are exactly the images of one common load-frame perturbation
+$c$ seen from each body frame. The full kernel of $L_\Ff$ is
+$H^0\oplus(\text{shape blocks})$: fusion alone neither sees nor constrains the shapes.
+\prov
+\end{theorem}
+\begin{proof}
+$x\in\ker L_\Ff\iff\delta x=0\iff\Ad_{m(s_i)}x_i=\Ad_{m(s_j)}x_j$ on every edge;
+connectedness propagates the common value $c$. All $\Ad$ are invertible, so the section is
+determined by $c$, and $c\mapsto x$ is injective.
+\end{proof}
+
+\begin{corollary}[Combined observability modulo one gauge]\label{cor:obs}
+Augment fusion with the local sensing: under SA5 the per-agent tension channel is full-rank
+on the shape blocks away from the singular circles of Corollary~\ref{cor:inherit}, so the
+kernel of the combined information operator $L_\Ff+\sum_j H_j^\top R_j^{-1}H_j$ is
+exactly the gauge sections of \eqref{eq:gauge}. The decentralized problem is therefore
+observable \emph{exactly modulo one global $\SE$ gauge}: no less (the gauge is intrinsic
+to GNSS denial), no more (nothing else survives fusion plus local sensing). Two operators,
+two facts: the theorem is about $L_\Ff$; observability is about the sum. \prov
+\end{corollary}
+
+(In [MA] the two statements are bundled into a single theorem; they are separated here so
+that the reader does not attribute shape observability to $L_\Ff$ itself. The separation
+should propagate to the T-CNS/TAC manuscript.)
+
+Numerically (V4, original session): on the triangle the Laplacian is positive semidefinite
+with kernel of dimension exactly $3$, and the gauge section is annihilated to
+$6\times10^{-16}$. The re-run of this session reproduces both facts (annihilation at
+$8.3\times10^{-16}$; Appendix~\ref{app:code}).
+
+\begin{corollary}[Pinning; {[MA]}]\label{cor:pin}
+If one agent carries an absolute pose channel (an anchor), its stalk acquires a full-rank
+vertex potential and the kernel collapses to zero: a single anchor removes the gauge, and
+$\lambda_{\min}$ becomes the relevant convergence rate. \prov
+\end{corollary}
+\begin{proof}
+Say agent $1$ is anchored: the operator becomes $L_\Ff+\mathrm{diag}(P_1,0,\dots,0)$
+with $P_1\succ0$. A kernel element must satisfy both quadratic forms separately (both are
+positive semidefinite): $\delta x=0$ forces the gauge form
+$x_j=\Ad_{m(s_j)}^{-1}c$ of \eqref{eq:gauge}, and $P_1x_1=0$ forces $x_1=0$, hence
+$c=\Ad_{m(s_1)}x_1=0$, hence $x=0$.
+\end{proof}
+
+\begin{corollary}[Network inheritance of conditioning singularities; {[MA]}, verified V4]
+\label{cor:inherit}
+The tension-channel weights degenerate as either endpoint approaches broadside,
+$w_e\to0$ as $\cos\sigma_j^{(j)}\to0$, hence $\lambda_2(L_\Ff)\to0$: the per-agent singular
+circles of Section~\ref{sec:up} reappear as \emph{network-level} estimation collapse.
+(Original session: $\lambda_2:2.17\to0.08$ toward broadside on the triangle; this session's
+re-run with schematic weights: $0.506\to0.0006$ --- the values are weight-dependent, the
+collapse is the invariant content.) The monotonicity of the rate is \conj. \prov
+\end{corollary}
+
+\paragraph{Honest positioning.}
+The \emph{content} of Theorem~\ref{thm:gauge} and Corollary~\ref{cor:obs} --- that relative sensing leaves exactly one
+global rigid transformation unobservable --- is classical in cooperative localization, where
+the unobservable subspace spanned by global translation and rotation, and its removal by a
+single absolute reference, are textbook results derived from linearized observability
+matrices [AS]. What the theorem adds is the \emph{form}: the statement is exact and global
+(cohomological, not linearization-order), and it is a consequence of the constraint
+trivialization rather than a computation on an observability matrix. In manuscripts, the
+theorem must be positioned as a structural recovery-and-upgrade of a known fact --- novelty
+on the method axis only. This framing is also a strength: a framework that fails to
+reproduce the classical blind set would be wrong.
+
+% =====================================================================
+\section{The distributed filter and its contraction}\label{sec:filter}
+% =====================================================================
+
+\begin{definition}[DIEKF-$\Sigma$; {[MA] Def.~6.1}]\label{def:filter}
+Each agent $j$ runs three coupled processes.
+\begin{enumerate}[leftmargin=2.2em, itemsep=1pt]
+\item[(a)] \textbf{Propagation.} IEKF propagation of the load-block belief under the
+left-invariant $\SE$ model of \eqref{eq:kin}. The group-affine property holds, so the
+log-linear error machinery applies verbatim. \est
+\item[(b)] \textbf{Local update.} Tension-channel update with gain built from the
+information tensor $\Xi$ of Lemma~\ref{lem:quad}.
+\item[(c)] \textbf{Fusion.} At rate $\kappa$, a sheaf-diffusion correction
+\begin{equation}
+\dot x_j\;\ni\;-\kappa\sum_{e\ni j}\rho_{j\trianglelefteq e}^{\top}\,w_e
+\big(\rho_{j\trianglelefteq e}\,x_j-\rho_{j'\trianglelefteq e}\,\tilde x_{j'}\big),
+\label{eq:fusion}
+\end{equation}
+where $\tilde x_{j'}$ is the neighbor's lagged belief brought to the present by the
+\emph{conjugated fast-forward}: the received state is propagated through the sender's
+motion model and conjugated by the corresponding $\Ad$ transport, so that at zero latency
+the correction is exactly the sheaf Laplacian flow. \prov\ (construction)
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Frozen-linearization contraction; {[MA] Thm.~6.2}]\label{thm:contract}
+Freeze the shapes at $s$ and linearize. On the gauge complement (Theorem~\ref{thm:gauge}),
+the filter error contracts at rate at least
+\begin{equation}
+\mu(s)\;+\;\kappa\,\lambda_2\big(L_\Ff(s)\big)\;-\;c_A,
+\label{eq:rate}
+\end{equation}
+where $\mu(s)$ is the local (single-agent) contraction rate at the frozen shape and
+$c_A$ is any constant dominating the operator-norm gap between the frozen and instantaneous
+error generators over the operating envelope --- the price of freezing, assumed bounded. Convergence is \emph{modulo gauge}: the $\se$ direction
+of \eqref{eq:gauge} is untouched, exactly as Theorem~\ref{thm:gauge} demands. \prov\
+(frozen/LTV only)
+\end{theorem}
+
+\begin{proof}[Proof (reconstructed for the tutorial at the frozen/LTV level)]
+Stack the load-block errors $e=(e_j)$. With shapes frozen at $s$: propagation and the
+local tension updates contribute a block-diagonal generator $A(s)$ whose symmetric part is
+bounded by $-\mu(s)$ on each stalk (the single-agent contraction rate, from the IEKF
+log-linear error \est\ plus the update gain of Definition~\ref{def:filter}(b)); the
+fusion term \eqref{eq:fusion} at zero lag is exactly $-\kappa L_\Ff(s)e$. On the gauge
+complement $\mathcal{H}^\perp$, $L_\Ff\succeq\lambda_2 I$, so
+$V=\|e_\perp\|^2$ obeys $\dot V\le-2(\mu(s)+\kappa\lambda_2)V$. Un-freezing
+replaces $A(s)$ by $A(t)$ with $\|A(t)-A(s)\|\le c_A$ over the envelope, costing at most
+$+2c_AV$; Gr\"onwall gives the rate \eqref{eq:rate}. The gauge direction is annihilated
+by $L_\Ff$ and untouched by relative updates, so convergence is modulo gauge --- exactly
+as Theorem~\ref{thm:gauge} requires. ([MA] Thm.~6.2 is the original; this reconstruction
+uses only its stated ingredients.)
+\end{proof}
+
+\paragraph{The honest gap.}
+Theorem~\ref{thm:contract} is a frozen-linearization statement. Under fast shape variation,
+frozen rates can fail; the nonlinear contraction --- most plausibly via the cascade of
+Section~\ref{sec:pair} plus a small-gain argument on the shape block --- is open and is
+Problem~\ref{op:contract}. Experiment E2 of the empirical program
+(Section~\ref{sec:empirical}) is designed to close the gap empirically in the interim: it
+tests the \emph{rate formula} \eqref{eq:rate}, not merely convergence.
+
+% =====================================================================
+\section{The latency--curvature floor}\label{sec:floor}
+% =====================================================================
+
+This is the program's central result: communication delay, agent motion, and constraint
+non-integrability jointly generate an \emph{intrinsic} disagreement floor --- an obstruction
+no algorithm in the declared protocol class can remove --- and formation symmetry cancels
+its leading order exactly.
+
+\paragraph{Physical picture.}
+Two moving observers synchronize notebooks by mail. Every letter takes $\tau$ to arrive,
+and each recipient fast-forwards the stale note through the sender's declared motion before
+comparing. If all motions commuted, the fast-forward would be exact and the delay harmless.
+On a group they do not commute, and around a communication cycle the leftover is a
+Lie-bracket residue of size $\tau^2$ --- a holonomy of the underlying connection.
+Identical motions produce identical fast-forwards, which is why symmetric formations
+cancel the residue.
+
+\subsection{The generators and the defect}
+
+In the body-frame reduction, the frozen transport generator of agent $j$'s load block is the
+conjugated operator
+\begin{equation}
+C_j(s_j;\xi)\;=\;\Ad_{m(s_j)}\,\ad_\xi\,\Ad_{m(s_j)}^{-1},
+\qquad
+\ad_{(v,0,\eta)}=\begin{pmatrix}0&-\eta&0\\ \eta&0&-v\\ 0&0&0\end{pmatrix},
+\label{eq:Cj}
+\end{equation}
+with $\xi$ the common load twist (the $\ad$ matrix is manifest item V6a; re-verified).
+The generator has a closed form that makes everything downstream a hand computation
+(derived by block multiplication using $RJR^\top=J$ in the plane; verified, manifest item
+V9): writing $J$ for the quarter-turn, $b_j=\sigma^{(j)}-\sigma^{(j)}_j$ for agent $j$'s
+relative heading, and $\xi=(v,0,\eta)$,
+\begin{equation}
+C_j=\begin{pmatrix}\eta J & c_j\\ 0 & 0\end{pmatrix},
+\qquad
+c_j=\begin{pmatrix}-\eta\,l\cos\sigma^{(j)}+v\sin b_j\\[1mm]
+-\eta\,l\sin\sigma^{(j)}-v\cos b_j\end{pmatrix}:
+\label{eq:Cexp}
+\end{equation}
+the rotational block is \emph{shape-independent}; all shape dependence sits in the
+translational column $c_j$. Two generators therefore commute or not through their columns
+alone:
+\begin{equation}
+[C_i,C_j]=\begin{pmatrix}0 & \eta J\,(c_j-c_i)\\ 0 & 0\end{pmatrix},
+\label{eq:Ccomm}
+\end{equation}
+a pure translation --- zero exactly when the columns coincide, which for a common twist
+happens exactly at equal shape pairs.
+
+\begin{lemma}[Group-commutator defect; {[MA] Lem.~7.2}, verified V5]\label{lem:bch}
+For $X,Y\in\se$,
+$\Log\big(e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y}\big)
+=\varepsilon^2[X,Y]+O(\varepsilon^3)$. \prov\ (symbolic series; the identity is classical
+BCH \est)
+\end{lemma}
+
+\begin{example}[The delay defect, end to end, for two agents]\label{ex:roundtrip}
+The simplest closed communication circuit is one edge traversed both ways. Agents $1,2$
+exchange with lag $\tau$; each fast-forwards what it receives through the sender's frozen
+transport. The there-and-back composition of the four one-lag transports takes the
+commutator pattern, so by Lemma~\ref{lem:bch} and \eqref{eq:Ccomm},
+\[
+e^{\tau C_1}e^{\tau C_2}e^{-\tau C_1}e^{-\tau C_2}
+=\Expo\!\Big(\tau^2\begin{pmatrix}0&\eta J(c_2-c_1)\\0&0\end{pmatrix}
++O(\tau^3)\Big):
+\]
+per round trip the two beliefs shear apart by a \emph{pure translation} of magnitude
+$\tau^2|\eta|\,\|c_2-c_1\|$, rotation-free at leading order. Every ingredient of the
+theorem below is already visible in miniature: the lag ($\tau^2$), the motion ($\eta$
+and $v$ inside the columns), the shape asymmetry ($c_2-c_1$), and the cancellation ---
+equal shapes give equal columns and a defect of order $\tau^3$. (The composition pattern
+is the illustrative two-agent model of the general per-cycle bookkeeping; the general
+coefficients $\alpha_k$ are [MA]'s.)
+\end{example}
+
+\subsection{The theorem}
+
+The statement below incorporates the protocol-class amendment recommended in [AS]: the
+class is part of the hypothesis, inside the theorem, because outside it the conclusion is
+false --- delayed-state augmentation and out-of-sequence-update schemes reconstruct
+consistency in the linear-Gaussian limit by expanding the state, at the price the class
+excludes.
+
+\begin{theorem}[Latency--curvature floor; {[MA] Thm.~7.3}]\label{thm:floor}
+Consider protocols in the class $\mathcal{P}$: causal, one-hop, fixed-lag ($\tau$) exchange
+of \emph{current} beliefs with local fast-forwarding, without delayed-state augmentation or
+acausal smoothing. Let $c=(j_1\cdots j_m)$ be a cycle of $\Gg$, all lags equal to $\tau$,
+agents in persistent motion with common load twist $\xi\neq0$. Then the composed lagged edge
+maps around $c$ equal the holonomy of the linearized constrained flow along an associated
+loop $\gamma_c(\tau)$; by Ambrose--Singer its logarithm lies in the algebra generated by the
+curvature values of $\nabla^{\Dd}$, and to leading order
+\begin{equation}
+\boxed{\;\Log\Hol(\gamma_c)\;=\;\tau^2\sum_k\alpha_k\,\big[C_{j_k},\,C_{j_{k+1}}\big]
+\;+\;O(\tau^3),\;}
+\label{eq:floor}
+\end{equation}
+with explicit combinatorial coefficients $\alpha_k$, determined by the traversal order of
+the cycle (values tabulated in [MA]). Consequently the lagged sheaf is non-flat whenever
+the bracket sum is nonzero, and no exactly consistent decentralized assignment exists
+within $\mathcal{P}$: writing $\delta_\tau$ for the \emph{lagged} coboundary ($\delta$
+with each edge comparison composed with the corresponding one-lag transports), for any
+gauge choice the weighted disagreement obeys the frustration bound
+\begin{equation}
+\min_{\mathrm{gauge}}\ \sum_{e\in c}W_e\big\|(\delta_\tau x)_e\big\|^2
+\;\ge\;\eta_c\,\|x\|^2,
+\qquad
+\eta_c\;\asymp\;\tfrac1m\big\|\Log\Hol(\gamma_c)\big\|^2.
+\label{eq:frust}
+\end{equation}
+The frustration inequality for connection Laplacians is \est; the identification of its
+generator with the constraint curvature under latency and motion is the contribution.
+\prov\ (leading order, deterministic; sharp constants and the stochastic steady-state floor
+are \conj)
+\end{theorem}
+\begin{proof}[Proof sketch]
+Freeze generators over one lag; each edge comparison composes $e^{\tau C_j}$-type
+propagators with the instantaneously exact $m$-transports (the exact-invariance lemma of
+[UP] \S11 is what makes them exact); telescoping kills the flat part, and
+Lemma~\ref{lem:bch} isolates the $\tau^2$ commutators; Ambrose--Singer identifies the
+all-orders object.
+\end{proof}
+
+\begin{remark}[Scaling bookkeeping: one mechanism, three orders]\label{rem:orders}
+Three quantities with three different $\tau$-orders circulate around
+Theorem~\ref{thm:floor}, and conflating them makes the section appear self-contradictory.
+\emph{(i) Holonomy amplitude:} $\|\Log\Hol(\gamma_c)\|=O(\tau^2)$ by
+\eqref{eq:floor} --- proved, leading order. \emph{(ii) Frustration certificate:}
+$\eta_c\asymp\frac1m\|\Log\Hol\|^2=O(\tau^4)$ in \eqref{eq:frust} is an
+\emph{impossibility certificate} --- no assignment, however chosen, achieves zero
+disagreement. Its $\tau$-order is quartic and deliberately loose; it is \emph{not} the
+source of the experimental prediction. \emph{(iii) Dynamic steady state:} the filter does
+not solve the static frustrated least-squares problem; it is \emph{driven} by the defect
+through its own dynamics and settles higher. The balance heuristic: per exchange (every
+$\tau$) a cycle injects a gauge-invariant defect of amplitude $\approx\beta_c\tau^2$,
+with $\beta_c=\|\sum_k\alpha_k[C_{j_k},C_{j_{k+1}}]\|$ (state and motion scales
+absorbed), against per-interval contraction $e^{-r\tau}$ at rate
+$r=\mu+\kappa\lambda_2-c_A$; the geometric sum gives steady amplitude
+$e_{\mathrm{ss}}\approx\beta_c\tau^2/(1-e^{-r\tau})\approx\beta_c\tau/r$, hence
+\begin{equation}
+D_{\mathrm{ss}}\;\approx\;\Big(\frac{\beta_c}{r}\Big)^{\!2}\,\tau^2.
+\label{eq:balance}
+\end{equation}
+This --- not \eqref{eq:frust} --- is the mechanism behind E3's slope-$2$ prediction, the
+pilot's fitted $2.01$, and the conjectured stochastic floor of Problem~\ref{op:stoch};
+and it is consistent with (ii), since $c\,\tau^2\ge\eta_c\|x\|^2=O(\tau^4)$ for
+small $\tau$. Under exact symmetry $\beta_c=0$: the per-exchange defect is $O(\tau^3)$,
+so $e_{\mathrm{ss}}=O(\tau^2)$ and $D_{\mathrm{ss}}=O(\tau^4)$ --- the phrase ``the
+symmetric floor is $O(\tau^3)$'' refers to the holonomy \emph{amplitude}, while E3's
+``slope-$2$ component below the noise floor'' is the corresponding $D_{\mathrm{ss}}$
+statement. Status: (i) and the inequality of (ii) are as tagged in the theorem; the
+balance heuristic and hence the $\tau^2$ law \eqref{eq:balance} are \conj\ --- they are
+exactly Problem~\ref{op:stoch}. This remark is a clarification introduced by the present
+revision; the separation of (ii) from (iii) must be made equally explicit in [MA] and in
+the L-CSS manuscript.
+\end{remark}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}, scale=1.0]
+\node[circle,draw,fill=gray!10,minimum size=7mm,font=\small] (n1) at (0,0) {$1$};
+\node[circle,draw,fill=gray!10,minimum size=7mm,font=\small] (n2) at (3.1,0) {$2$};
+\node[circle,draw,fill=gray!10,minimum size=7mm,font=\small] (n3) at (1.55,2.2) {$3$};
+\draw[->, thick] (n1) to[bend left=12] node[below,font=\footnotesize] {$e^{\tau C_1}\!\cdot m$-transport} (n2);
+\draw[->, thick] (n2) to[bend left=12] node[right,font=\footnotesize,xshift=1mm] {$e^{\tau C_2}\!\cdot$} (n3);
+\draw[->, thick] (n3) to[bend left=12] node[left,font=\footnotesize,xshift=-1mm] {$e^{\tau C_3}\!\cdot$} (n1);
+\node[font=\small, align=center] at (1.55,0.95)
+{$\Log\Hol=\tau^2\!\sum_k\alpha_k[C_{j_k},C_{j_{k+1}}]+O(\tau^3)$};
+\end{tikzpicture}
+\caption{Composing lagged edge transports around a cycle. At $\tau=0$ the composition is the
+identity (flat cocycle, Prop.~\ref{prop:flat}); under lag and motion the commutator defect
+of Lemma~\ref{lem:bch} survives and is, by Ambrose--Singer, holonomy of the constraint
+connection.}
+\label{fig:hol}
+\end{figure}
+
+\begin{corollary}[Symmetry protection; {[MA] Cor.~7.4}, verified V6]\label{cor:sym}
+If all agents on the cycle hold identical shape pairs, then $C_{j_k}\equiv C_{j_{k'}}$ and
+the $\tau^2$ term cancels identically: symmetric formations are protected to leading
+order, with residual holonomy amplitude $O(\tau^3)$ (hence $D_{\mathrm{ss}}=O(\tau^4)$;
+Remark~\ref{rem:orders}). Generic shapes give a strictly positive coefficient. \prov
+\end{corollary}
+\begin{proof}
+By \eqref{eq:Ccomm}, $[C_i,C_j]$ is the translation $\eta J(c_j-c_i)$; equal shape pairs
+give equal columns and hence zero, killing every commutator in \eqref{eq:floor}. For
+generic shapes $c_j\neq c_i$ (the columns \eqref{eq:Cexp} separate points of the shape
+torus for $\eta\neq0$), so the coefficient is strictly positive --- the sample values
+$0.241$ and $0.712$ of the two verification runs are instances.
+\end{proof}
+
+Three candid annotations, from the record and from [AS]. First, the cancellation identity
+$[C_i,C_j]|_{s_i=s_j}=0$ is \emph{immediate} once \eqref{eq:Cj} is in place (equal shapes
+give equal generators); the corollary's value lies not in the identity but in the
+identification of the floor coefficient with that commutator, in the generic non-vanishing
+(the original session's sample gave $\|[C_i,C_j]\|=0.241$; this session's independent sample
+gives $0.712$ --- the value is sample-dependent, the non-vanishing is the content), and in
+the $\epsilon^2$ scaling for near-symmetric formations. Present it as a design theorem.
+Second, the residual $O(\tau^3)$ amplitude claim --- equivalently the $O(\tau^4)$
+energy of Remark~\ref{rem:orders} --- is what the pilot's suppression measurements probe.
+Third, the theorem's protocol class $\mathcal{P}$ is load-bearing:
+Exercise~\ref{ex:protocol} constructs the counterexample outside it.
+
+\begin{remark}[One curvature, two roles; switch-off limits]\label{rem:tworoles}
+The tensor $F$ that propagates covariance through the forced Jacobi equation
+(Section~\ref{sec:up}) is the same tensor that generates the floor of
+Theorem~\ref{thm:floor}. Three independent switch-offs each kill the floor and recover the
+classical consistent-fusion regime: $\tau\to0$ (no lag), $\xi=0$ (no motion), and $F=0$
+(integrable $\Dd$, purely holonomic constraints). A framework that produces new obstructions
+should also reproduce the classical absences; these three limits are the sanity gates.
+\prov
+\end{remark}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (0,0) -- (6.0,0) node[right,font=\small] {$\log\tau$};
+\draw[->] (0,0) -- (0,4.0) node[above,font=\small] {$\log D_{\mathrm{ss}}$};
+\draw[very thick] (0.5,0.6) -- (5.3,3.6) node[pos=0.62, above, sloped, font=\small]
+{generic formation, slope $2$ (pilot fit: $2.01$)};
+\draw[very thick, dashed] (0.5,-0.05) -- (5.3,1.35) node[pos=0.55, below, sloped, font=\small]
+{symmetric formation ($\approx400\times$ suppressed in pilot)};
+\draw[<->, gray] (4.6,3.17) -- (4.6,1.18);
+\node[gray, font=\footnotesize, right] at (4.65,2.2) {suppression};
+\end{tikzpicture}
+\caption{Schematic of the floor experiment (E3). The steady-state disagreement energy
+$D_{\mathrm{ss}}$ scales as $\tau^2$ on generic formations; symmetric formations cancel
+the leading order (order bookkeeping: Remark~\ref{rem:orders}). The pilot (closed-loop DIEKF-$\Sigma$ with lag buffers, biased odometry, and
+fusion corrections) fits slope $2.01$ and observes roughly $400\times$ suppression at every
+latency; the assessment [AS] predicts the robust suppression under realistic heterogeneous
+lags and noise to land in the $10$--$50\times$ range, which the full study must report as
+the headline.}
+\label{fig:floorplot}
+\end{figure}
+
+% =====================================================================
+\section{Closing the loop: coordination coupling and the Maupertuis form}
+\label{sec:maupertuis}
+% =====================================================================
+
+In plain terms: the network's convergence rate is itself a function of the formation's
+shape, so the fleet can steer its own estimator; this section prices that steering against
+transport energy. The pricing has an optical form: light refracts toward media where
+propagation is cheap, and Theorem~\ref{thm:maupertuis} makes formations refract toward
+shapes where network information is cheap, with $2(E-\beta\Phi)$ as the squared index.
+The spectral gap $\lambda_2(L_\Ff(s))$ is, by
+Proposition~\ref{prop:flat} and
+Corollary~\ref{cor:inherit}, a function on the shape torus. Define the \emph{network
+information rate} $\Phi(s):=\kappa\,\lambda_2(L_\Ff(s))\ge0$ and the joint
+coordination--estimation functional over horizontal curves of the $N$-agent distribution
+$\Dd_N$,
+\begin{equation}
+J_{\lambda_1,\beta}[\gamma]
+=\int_0^{t_f}\Big[\tfrac12\,G_{\lambda_1}(v,v)\;-\;\beta\,\Phi(s(t))\Big]\dd t,
+\label{eq:Jnet}
+\end{equation}
+whose first block is the per-agent information--kinetic deformation of
+Section~\ref{sec:ik} and whose second is the network term --- a \emph{potential}, not a
+metric term, because spectral information accrues at a state-dependent,
+velocity-independent rate. ([MA] denotes this trade weight $\lambda_2$; it is renamed
+$\beta$ here to avoid collision with the spectral gap $\lambda_2(L_\Ff)$.)
+
+\begin{theorem}[Maupertuis form of the coordination--estimation front; {[MA] Thm.~8.1}]
+\label{thm:maupertuis}
+Fix $\lambda_1<\lambda_1^*$ and an energy level $E$ of
+$H=\tfrac12\|p\|^2_{(G_{\lambda_1}|_{\Dd})^*}+\beta\Phi$. On $\{E-\beta\Phi>0\}$,
+the normal extremals of \eqref{eq:Jnet} coincide, up to reparametrization, with the normal
+sub-Riemannian geodesics of the \emph{network information--kinetic metric}
+\begin{equation}
+\boxed{\;G_{\lambda_1,\beta,E}\big|_{\Dd_N}
+=2\big(E-\beta\,\Phi(s)\big)\,G_{\lambda_1}\big|_{\Dd_N}.\;}
+\label{eq:netmetric}
+\end{equation}
+Minimizing extremals are drawn toward high-$\Phi$ shape regions (the Jacobi length element
+shrinks there). \prov\ (normal part; abnormal extremals untouched)
+\end{theorem}
+\begin{proof}[Proof]
+Write $K(q,p)=\|p\|^2_{(G_{\lambda_1}|_{\Dd_N})^*}$ for the sub-Riemannian kinetic
+Hamiltonian, so $H=\tfrac12K+\beta\Phi$, and define
+$\widetilde H=K/\big(4(E-\beta\Phi)\big)$. On the level set $\{H=E\}$ one has
+$K=2(E-\beta\Phi)$, hence $\widetilde H=\tfrac12$ there, and
+\[
+\dd\widetilde H
+=\frac{\dd K}{4(E-\beta\Phi)}+\frac{K\,\beta\,\dd\Phi}{4(E-\beta\Phi)^2}
+\;\overset{K=2(E-\beta\Phi)}{=}\;
+\frac{\tfrac12\dd K+\beta\,\dd\Phi}{2(E-\beta\Phi)}
+=\frac{\dd H}{2(E-\beta\Phi)} .
+\]
+The Hamiltonian vector fields are therefore parallel on the set,
+$X_{\widetilde H}=X_H/\big(2(E-\beta\Phi)\big)$, so the two flows share unparametrized
+characteristics. But $\widetilde H$ is precisely the kinetic Hamiltonian of the
+conformally rescaled structure: scaling the metric by $2(E-\beta\Phi)$ scales the
+cometric by its inverse, so $\widetilde H=\tfrac12\|p\|^2$ for
+\eqref{eq:netmetric}, and its characteristics on $\{\widetilde H=\tfrac12\}$ are the
+unit-speed \emph{normal} geodesics of that metric \est. Only the fiberwise-quadratic
+structure of $K$ was used, so the argument holds on the distribution $\Dd_N$ verbatim;
+abnormal extremals, which do not arise as characteristics of $K$, are untouched.
+\end{proof}
+
+\begin{definition}[Network information capacity; {[MA] Def.~8.2}]\label{def:cap2}
+$\beta^*(E):=E/\max_s\Phi(s)$. For $\beta<\beta^*(E)$ the metric
+\eqref{eq:netmetric} is defined globally on the energy level; as
+$\beta\uparrow\beta^*(E)$ the conformal factor degenerates first at the
+$\Phi$-maximizing shapes --- \emph{information wells}: configurations that pay more in
+network information than motion costs, where minimizers develop lingering arcs. The precise
+degeneration is \conj\ (the mirror of the $\lambda_1^*$ analysis of Section~\ref{sec:ik}).
+\end{definition}
+
+\begin{remark}[Refraction; the symmetry--connectivity trade]\label{rem:refraction}
+Across an interface where $\Phi$ jumps (an edge gained or lost), geodesics of
+\eqref{eq:netmetric} obey the Snell law of the index $n=\sqrt{2(E-\beta\Phi)}$:
+formations refract toward connectivity. Together with Corollary~\ref{cor:sym} the planner
+faces a genuine, quantified trade --- symmetric shapes minimize the latency floor,
+asymmetric shapes can raise $\Phi$ --- and the Pareto surface of \eqref{eq:Jnet} with the
+floor of Theorem~\ref{thm:floor} as a constraint is the full design space. \prov\
+(refraction law; the trade as a design statement)
+\end{remark}
+
+\paragraph{Epistemic note on $\Phi$.}
+$\Phi=\kappa\lambda_2$ is a design \emph{surrogate} for the network information rate; its
+exactness class --- the network analogue of Assumption~\ref{ass:a10} --- is unresolved
+([MA] limitation (iv)) and is Problem~\ref{op:phi}. Theorem~\ref{thm:maupertuis} is exact
+mathematics about a modeled quantity; referees at the flagship venues will press exactly
+there, and the manuscript must say so first.
+
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\small
+\textbf{The layer in one paragraph ([MA]).} The intrinsic object of the decentralized
+problem is the estimation sheaf $\Ff_\Sigma$: a cellular sheaf over the communication graph
+whose restriction maps are not data but consequences of the constraint,
+$\rho_j=\Ad_{m(s_j)}\pi_L$ with $m$ the constraint trivialization \eqref{eq:m}. Its
+cohomology answers observability: $H^0(\Ff_\Sigma)\cong\se$, one global gauge, exactly
+(Theorem~\ref{thm:gauge}). Its spectral gap answers convergence: DIEKF-$\Sigma$ contracts
+modulo gauge at rate $\mu(s)+\kappa\lambda_2(L_\Ff(s))$ (Theorem~\ref{thm:contract}), and
+the gap inherits the constraint's conditioning singularities (Corollary~\ref{cor:inherit}).
+Its failure to stay flat under latency answers delay: the lagged fusion defect \emph{is} the
+holonomy of the constraint connection, generated by the same curvature $F$ that propagates
+covariance --- an intrinsic $\tau^2$ floor, cancelled exactly at leading order by symmetric
+formations (Theorem~\ref{thm:floor}, Corollary~\ref{cor:sym}). And its spectrum closes the
+loop with planning: the coordination--estimation front is the geodesic flow of the doubly
+deformed metric $2(E-\beta\Phi)\,G_{\lambda_1}$, with a second, network-level capacity
+$\beta^*(E)$ beside the $\lambda_1^*$ of the single-pair theory
+(Theorem~\ref{thm:maupertuis}, Definition~\ref{def:cap2}).}}
+\end{center}
+
+% =====================================================================
+\section{Verification methodology: identities as artifacts}\label{sec:verify}
+% =====================================================================
+
+The program's methodological rule bears repeating because it is unusual in its strictness:
+\emph{no mathematical claim enters a project document before it is either verified
+symbolically or explicitly labeled conjectural}. The rule has three consequences worth
+internalizing early in a doctoral career.
+
+First, it changes what a derivation \emph{is}. A derivation in this program is not finished
+when the final line looks right; it is finished when a machine has confirmed the identity
+from the definitions, independently of the author's algebra. The confirmation catches
+transcription slips (the class of error found in [T] itself, Case
+Study~\ref{cs:audit}), sign conventions that drift between sections, and the silent
+substitution of an oblique projection for an orthogonal one.
+
+Second, it converts the theory into a test suite. Every verified identity is a unit test;
+the simulation design [SD] declares the manifest below as the reproducibility package's test
+layer, which is precisely the ``reproduce from declared artifacts'' bar a senior reviewer
+applies ([AS]). A student extending the framework should extend the manifest in the same
+motion: a new lemma ships with its verification script.
+
+Third, it makes retraction cheap and visible. The audit record keeps one flag that was itself wrong, together
+with its retraction --- the point being that a
+verification culture treats its own errors as first-class objects.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Item} & \textbf{Claim verified} & \textbf{Method} & \textbf{Re-run 2026-07-14}\\
+\midrule
+V1 & $m(\sigma,\sigma_i)$ satisfies the taut-constraint identities & symbolic & --- \\
+V2 & Edge maps independent of $g_L$ (Lemma~\ref{lem:triv}) & symbolic & exact spot checks\\
+V3 & $\Ad$ closed form on $\SE$, Eq.~\eqref{eq:Ad} & symbolic conjugation & pass\\
+V4 & Triangle $L_\Ff$: PSD, $\dim\ker=3$, gauge annihilated; & numeric &
+pass ($8.3\times10^{-16}$;\\
+   & \quad broadside collapse of $\lambda_2$ (Cor.~\ref{cor:inherit}) & &
+\quad $0.506\to0.0006$)\\
+V5 & BCH commutator defect, Eq.~\eqref{eq:bch} & symbolic series & pass\\
+V6 & $\ad_{(v,0,\eta)}$ matrix; $[C_i,C_j]|_{s_i=s_j}=0$; & symbolic $+$ sample &
+pass (generic norm\\
+   & \quad generic non-vanishing (Cor.~\ref{cor:sym}) & & \quad $0.712$ at new sample)\\
+V7 & First-principles kinematics $\Rightarrow$ \eqref{eq:kin}, & symbolic & added this
+session\\
+   & \quad slaving \eqref{eq:slaving}, $\dot\varphi$ \eqref{eq:phidot} & & \\
+V8 & Bracket \eqref{eq:bracket}; rank $4$ escape & symbolic $+$ rank & added this
+session\\
+V9 & Closed forms \eqref{eq:Cexp}--\eqref{eq:Ccomm} & symbolic & added this session\\
+\bottomrule
+\end{tabular}
+\caption{The verification manifest V1--V6 of the project record, with the outcome of this
+session's independent re-run (scripts and raw outputs in Appendix~\ref{app:code}). Values
+marked as sample- or weight-dependent differ across runs by design; the invariant content
+--- kernel dimension, annihilation, cancellation, collapse --- reproduces exactly.}
+\label{tab:manifest}
+\end{table}
+
+Two practical notes on tooling. The symbolic layer is SymPy; matrix exponentials and
+logarithms are handled by truncated series with explicit order bookkeeping (never by
+floating-point \texttt{expm} when the claim is an identity), and trigonometric
+simplification is applied only after the structure of the expression is fixed. The numeric
+layer (V4) is plain \texttt{numpy} eigendecomposition with a declared tolerance. Both
+layers print their claims as booleans so that a failed identity fails loudly.
+
+% =====================================================================
+\section{The empirical program: \emph{Blind Harbor Transit}}\label{sec:empirical}
+% =====================================================================
+
+Theory of this kind earns publication only when paired with an experimental design that can
+kill it. The design document [SD] specifies such a study at implementation grade around a
+named problem no existing method solves jointly.
+
+\paragraph{Scenario.}
+\emph{Blind Harbor Transit}: a fleet of ASVs tows a load through a GNSS-denied dogleg
+channel. Communication is acoustic only, with distance-dependent latency and loss; the
+tension channel is the only inter-agent measurement; an absolute anchor becomes visible only
+in the final $30$~m of the run --- a live test of the pinning corollary
+(Cor.~\ref{cor:pin}). The document specifies plant, sensor, and communication models with
+every numerical parameter, the DIEKF-$\Sigma$ implementation including the conjugated
+fast-forward and a covariance-intersection variant of the fusion step (a fusion rule that
+remains consistent under unknown cross-correlation, at the price of conservatism), the
+Monte Carlo and
+power analysis, and the reproducibility package in which the manifest of
+Table~\ref{tab:manifest} is the unit-test layer.
+
+\paragraph{Baselines and ablations.}
+[SD] enumerates six baselines; the four that carry the structural ablations are the ones a
+student should understand first. \textbf{B2}, a naive consensus KF with identity edge maps
+and no conjugated fast-forward, ablates the constraint-induced sheaf itself. \textbf{B3}, a
+DInEKF-style filter granted synthetic relative-pose measurements at $1$~Hz with
+$\sigma=(0.1\,\mathrm{m},1^\circ)$, tests whether the tension sheaf matches a dedicated
+sensor it does not have. \textbf{B4}, the shared-scalar method of Theorem~\ref{thm:C},
+ablates full decentralization (it requires a broadcast). \textbf{B5}, the same
+DIEKF-$\Sigma$ under a shortest-path planner, ablates the coordination coupling of
+Section~\ref{sec:maupertuis}. The ablations: \textbf{A1} no lag compensation
+($\tilde x_{j'}$ replaced by the stale belief); \textbf{A2} un-conjugated fast-forward (the
+$\Ad$ term of the transport dropped); \textbf{A3} uniform weights $w_e\equiv1$; \textbf{A4}
+symmetric- versus generic-formation reference, feeding E3.
+
+\paragraph{Metrics.}
+M1 gauge-aligned load ATE (absolute trajectory error --- pose error after optimally
+aligning the one free gauge; m, deg); M2 shape RMSE (deg); M3 ANEES on the gauge
+complement (average normalized estimation error squared: squared error weighted by the
+filter's own covariance, so a consistent filter scores near $1$), target $[0.8,1.3]$; M4 disagreement energy
+$D(t)=\sum_e w_e\|\Log(\hat G_i^{-1}\hat G_j)\|^2$ and its steady state $D_{\mathrm{ss}}$
+(last $30\%$ of the run); M5 measured cycle holonomy
+$\|\Log\prod_c(\text{applied transports})\|$; M6 online $\lambda_2(L_\Ff(\hat s))$; M7 the
+information-per-energy Pareto point and the docking success rate. Note the deliberate
+pairing: M4/M5 measure the floor's cause and effect separately, and M3 is computed on the
+gauge complement because Theorem~\ref{thm:gauge} says consistency \emph{on the full state}
+is the wrong demand.
+
+\paragraph{Experiment matrix.}
+Each experiment is keyed to a theorem and carries a quantitative prediction \emph{and an
+explicit falsifier} --- the discipline that turns a demo into evidence.
+
+\begin{description}[leftmargin=1.6em, itemsep=2pt]
+\item[E1 (Gauge, Thm.~\ref{thm:gauge} $+$ Cor.~\ref{cor:pin}).] No beacon: aligned error
+bounded; unaligned error drifts only along a 3-dimensional orbit; the empirical covariance
+of $\{\Log(\hat G_jG^{-1})\}_j$ has numerical rank $3$ across agents. Beacon window:
+full-rank collapse within $10$~s. \emph{Falsifier:} residual rank $>3$
+($\sigma_4/\sigma_3>0.1$) without beacon.
+\item[E2 (Contraction, Thm.~\ref{thm:contract}).] Step-perturb all $\hat G_j$ by
+$\Expo(\delta)$, $\|\delta\|=0.5$; the fitted decay rate of the gauge-complement error must
+agree with the frozen prediction $\mu(s)+\kappa\lambda_2(L_\Ff(s))-c_A$ within $\pm25\%$
+over a $4\times$ range of $\kappa$ and two topologies. \emph{Falsifier:} measured rate
+insensitive to $\kappa\lambda_2$ (slope of rate versus $\kappa\lambda_2$ below $0.5$).
+\item[E3 (Floor $+$ symmetry, Thm.~\ref{thm:floor}, Cor.~\ref{cor:sym}).] Factorial design
+$\tau\in\{0.05,\dots,1.6\}$~s $\times$ \{generic, symmetric, near-symmetric
+$\epsilon=0.05$\} formations, sensor biases on. Prediction: $\log D_{\mathrm{ss}}$ versus
+$\log\tau$ slope $2.0\pm0.2$ on generic formations (the $D_{\mathrm{ss}}$ order of
+Remark~\ref{rem:orders}); the symmetric curve suppressed
+$\ge10\times$ at $\tau=0.4$~s with its slope-2 component below the noise floor;
+near-symmetric intermediate, scaling $\propto\epsilon^2$. \emph{Falsifier:} symmetric
+$\approx$ generic within confidence intervals, or generic slope $<1.5$.
+\item[E4 (Planner, Thm.~\ref{thm:maupertuis}).] Pareto of (energy used, terminal aligned
+error / integrated $\lambda_2$) for the deformed-geodesic planner versus B5 versus a
+CRLB-potential baseline: the deformed geodesic dominates (lower error at equal energy) on
+$\ge80\%$ of the budget grid; refraction visible at a communication-loss interface
+(Rem.~\ref{rem:refraction}). \emph{Falsifier:} the shortest path Pareto-dominates.
+\item[E5 (Information wells, Def.~\ref{def:cap2}).] Probes the well prediction as
+$\beta\uparrow\beta^*(E)$: minimizers should develop lingering arcs at
+$\Phi$-maximizing shapes. The quantitative prediction and falsifier are specified in [SD].
+\end{description}
+
+\noindent The full matrix in [SD] runs to E8; the three further experiments (documented
+there with the same prediction--falsifier structure) extend the campaign to the remaining
+corollaries and robustness axes and are not reproduced here.
+
+\paragraph{Pilot results and the honest headline.}
+A closed-loop pilot --- the actual DIEKF-$\Sigma$ with lag buffers, biased odometry, and
+fusion corrections, not an open-loop holonomy computation --- has already run. It reproduces
+the floor at fitted slope $\mathbf{2.01}$ on generic formations, and the symmetric formation
+suppresses the floor by roughly $\mathbf{400\times}$ at every latency tested. The assessment
+[AS] adds the necessary caution: $400\times$ is a clean-conditions number; under realistic
+heterogeneous lags and noise the leading-order cancellation is expected to erode to
+$\mathbf{10}$--$\mathbf{50\times}$ (the near-symmetric $\epsilon^2$ scaling and the
+$O(\tau^3)$ residual both bite), and the full study must report the robust figure as the
+headline, with the clean figure as the mechanism check. A result that survives at
+$20\times$ under honest noise is a better publication than one that claims $400\times$ and
+is caught.
+
+% =====================================================================
+\section{Positioning in the literature}\label{sec:position}
+% =====================================================================
+
+Honest novelty positioning is a stated principle of the record: every contribution is
+located relative to its nearest existing work, with the distance named. The table below
+consolidates the five families of the original documents with the sixth family and the
+three sharpenings added by the adversarial literature sweep of July 14, 2026 [AS].
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{0.26\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+\toprule
+\textbf{Nearest family} & \textbf{What it does} & \textbf{Distance to this work}\\
+\midrule
+Sheaf-Laplacian fusion and coordination sheaves (Hansen--Ghrist spectral theory; 2026
+sheaf-Laplacian multi-sensor fusion, arXiv:2606.19529; sheaf-theoretic task planning,
+arXiv:2605.01879; Robinson's sensor-fusion sheaves) &
+Consensus, fusion, and planning over a cellular sheaf whose restriction maps are measured,
+learned, or designed &
+Here the maps are \emph{induced} by the constraint trivialization
+(Lemma~\ref{lem:triv}) --- functorial in the mechanics, locally computable, shape-dependent;
+the spectral data become mechanical quantities\\
+\midrule
+Structural (co)sheaves for trusses, mechanisms, origami (Cooperband--Ghrist) &
+Restriction maps encode static/kinematic structural constraints; homology counts
+mechanisms and self-stresses &
+Closest structural precedent and mandatory citation; but static and kinematic only --- no
+dynamics, no estimation, no latency, no filter\\
+\midrule
+Distributed invariant filtering (DInEKF family, arXiv:2405.04000 and successors; CI
+variants; constraints-as-pseudo-measurements IEKF, Goffin et al.\ 2024) &
+Invariant filters for free agents fused through relative-pose \emph{measurements};
+constraints injected as pseudo-measurements &
+Constraints here are \emph{architecture}, not measurements: they generate the state space,
+the edge maps, and the observability structure; B3 tests the gap empirically\\
+\midrule
+Synchronization and holonomy obstructions (Singer's angular synchronization;
+Gao--Brodzki--Mukherjee; Tron--Afsari--Vidal; Markdahl) &
+Frustration/holonomy of connection Laplacians as obstruction to exact synchronization &
+The frustration inequality is imported \est; the contribution is identifying its generator
+with the \emph{mechanical constraint curvature under latency and motion}
+(Thm.~\ref{thm:floor})\\
+\midrule
+Delay and consistency in cooperative localization; delay-consensus floors
+(Reh\'ak--Lynnyk and the heterogeneous-delay literature) &
+Bounded steady-state disagreement under \emph{heterogeneous} delays, generated by
+asymmetry; consistency repairs by state augmentation &
+The floor here exists under \emph{uniform} delay, generated by non-integrability $\times$
+motion, and cancels under formation symmetry --- the sharpest one-line contrast in the
+program\\
+\midrule
+Active / perception-aware planning (Fisher-information fields; Gramian costs;
+perception-aware MPC; STLOG-type observability planning) &
+Adds an information term or precomputed field to a numerical trajectory optimizer,
+typically for exteroceptive sensors &
+Information enters through the \emph{constraint force}; the trade-off is an exact metric
+deformation with intrinsic capacities $\lambda_1^*,\beta^*$, and extremals are
+geodesics, not solver output (Thms.~\ref{thm:A}, \ref{thm:maupertuis})\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Six nearest families and the distance to each, consolidating [IK],
+[MA], and the July 14, 2026 sweep [AS].}
+\label{tab:families}
+\end{center}
+
+Three sharpenings from [AS] deserve their own paragraph because they modify how the results
+must be written up. First, the gauge theorem: its \emph{content} is classical (the
+cooperative-localization unobservable subspace of global translation and rotation, the
+Roumeliotis--Huang line, observability-matching and KD-EKF remedies); its novelty is
+confined to the \emph{method} axis (exact, cohomological, constraint-induced), and
+manuscripts must frame it as recovery-and-upgrade (Section~\ref{sec:gauge}). Second,
+tension-as-localization has precedents --- mooring-line tension localization
+(tension-to-range EKF for a single structure, \emph{Ocean Engineering} 2022) and dual-UAV
+bar-payload observability from odometry (arXiv:2512.09377) --- so the claim must be
+``first \emph{structural orthogonal-complement} formulation of the force channel,'' never
+``first use of tension.'' Third, timing: sheaf methods for autonomy are visibly heating in
+2026, but in all published instances the sheaf is given as data; ``induced'' is the defensible distinction,
+and it argues for submitting the first paper this quarter rather than polishing.
+
+\paragraph{Publication strategy ([AS], confirmed).}
+The split is: (i) a 6-page \textbf{L-CSS} (CDC option) paper on
+Theorem~\ref{thm:floor} $+$ Corollary~\ref{cor:sym} alone --- self-contained, contestable,
+now with closed-loop evidence; verdict today Major Revision, upgradeable to Accept/Minor by
+two edits already incorporated in this tutorial's statements: the protocol class
+$\mathcal{P}$ inside the theorem, and a proof or precise citation for the frustration
+constant $\eta_c$. (ii) The flagship at \textbf{T-CNS} or \textbf{TAC}: sheaf, gauge,
+contraction, Maupertuis, with the frozen-contraction limitation either upgraded
+(Problem~\ref{op:contract}) or framed as LTV with E2 as empirical closure; expected arc
+12--18 months. (iii) An \textbf{RA-L/ICRA} companion carrying DIEKF-$\Sigma$ and Blind
+Harbor Transit --- which today fails the reproduce-from-artifacts criterion (a pilot is not
+an artifact) and requires the full E1--E8 campaign plus code release. The anticipated
+objections and their mitigations: frozen-only contraction (E2), the leading-order
+floor and protocol premise (the amended statement plus Exercise~\ref{ex:protocol}'s
+counterexample made explicit), and consensus double-counting (the CI variant as a
+first-class implementation, not a footnote).
+
+% =====================================================================
+\section{Open problems: where you come in}\label{sec:open}
+% =====================================================================
+
+Each problem below is stated at dissertation scale: a formulation, an entry point, the
+tools required, and what success looks like. They are ordered roughly by leverage for the
+program, not by difficulty.
+
+\begin{openproblem}[Nonlinear contraction for DIEKF-$\Sigma$]\label{op:contract}
+Upgrade Theorem~\ref{thm:contract} from frozen linearization to a nonlinear or semi-global
+statement. \emph{Entry point:} the cascade of Section~\ref{sec:pair} --- treat the shape
+block as a bounded-rate disturbance into the group block and run an ISS small-gain argument;
+alternatively, LTV contraction with an explicit bound on $c_A$ in terms of shape velocity.
+\emph{Tools:} contraction analysis on Lie groups, ISS cascades, the log-linear error
+property. \emph{Success:} convergence modulo gauge under an explicit bound on
+$\|\dot s\|_\infty$, with E2 as the empirical check of the rate formula.
+\end{openproblem}
+
+\begin{openproblem}[Stochastic floor with sharp constants]\label{op:stoch}
+Theorem~\ref{thm:floor} is deterministic and leading-order. Prove the stochastic
+steady-state statement: for the filter under process and measurement noise,
+$\mathbb{E}[D_{\mathrm{ss}}]=c\,\tau^2\|\sum_k\alpha_k[C_{j_k},C_{j_{k+1}}]\|^2+O(\tau^3)$
+with explicit $c$, and settle the constant in $\eta_c\asymp\frac1m\|\Log\Hol\|^2$.
+\emph{Entry point:} stochastic averaging over one lag interval, making the balance
+heuristic of Remark~\ref{rem:orders} rigorous; the connection-Laplacian Cheeger
+inequalities give the frustration side. \emph{Tools:} Bandeira--Singer--Spielman
+frustration theory; stationary Riccati analysis. \emph{Success:} predicted-versus-measured
+$D_{\mathrm{ss}}$ within stated constants across E3's factorial design.
+\end{openproblem}
+
+\begin{openproblem}[Optimal fusion weights on $\Ff_\Sigma$]\label{op:ci}
+The CI variant of the fusion step avoids double-counting at a conservatism cost. Pose and
+solve the optimal-weight problem: choose $w_e$ (and CI exponents) to maximize
+$\lambda_2(L_\Ff)$ subject to consistency. \emph{Entry point:} the problem is spectral
+optimization over a shape-parametrized family. \emph{Tools:} convex optimization, matrix
+concavity of $\lambda_2$, consistency calculus for CI. \emph{Success:} provably consistent
+decentralized weights with a quantified optimality gap, benchmarked against A3 and the CI
+baseline.
+\end{openproblem}
+
+\begin{openproblem}[The exactness class of $\Phi$]\label{op:phi}
+Characterize the noise and protocol classes for which $\Phi=\kappa\lambda_2(L_\Ff)$ is the
+\emph{exact} network information rate --- the network analogue of
+Assumption~\ref{ass:a10} --- and prove the osculant statement outside the class.
+\emph{Entry point:} compare the spectral rate against the exact filter information flow on
+small graphs. \emph{Tools:} filtering information identities, spectral graph theory.
+\emph{Success:} a theorem replacing ``surrogate'' by a named class, with
+Theorem~\ref{thm:maupertuis} exact inside it.
+\end{openproblem}
+
+\begin{openproblem}[Abnormal extremals]\label{op:abnormal}
+Classify the abnormal extremals of $(\Dd,G_\lambda)$ and of the network metric
+\eqref{eq:netmetric}, and determine whether any lie on the Pareto fronts of
+Theorems~\ref{thm:A} and~\ref{thm:maupertuis}. \emph{Entry point:} the structures here are
+rank-3 distributions on 5-dimensional manifolds with explicit frames --- a setting where
+the abnormal equations are computable. \emph{Tools:} Montgomery; Agrachev--Sachkov.
+\emph{Success:} either a proof of absence on the front or an exhibited abnormal minimizer
+--- both publishable.
+\end{openproblem}
+
+\begin{openproblem}[SE(3) generalization]\label{op:se3}
+Rebuild the stack on $\SEt$: cable direction on $S^2$, trivialization
+$m:S^2\times\cdot\to\SEt$, sheaf, gauge theorem, floor. The ambient connection is no longer
+flat, so new curvature terms enter both roles of $F$. \emph{Entry point:} the aerial
+slung-load literature supplies the plant; the trivialization lemma is the first thing to
+re-prove. \emph{Tools:} $\SEt$ invariant filtering, connections on sphere bundles.
+\emph{Success:} the $\SEt$ analogues of Theorems~\ref{thm:gauge} and \ref{thm:floor}, with
+the extra curvature terms identified and one simulation confirming the modified floor.
+\end{openproblem}
+
+\begin{openproblem}[Spectral scaling laws]\label{op:scaling}
+Determine how $\lambda_2(L_\Ff)$ scales with $N$ and with shape dispersion for ring, star,
+and expander communication topologies, and derive design rules (formation and topology
+co-design). \emph{Entry point:} Proposition~\ref{prop:flat} says the answer is a genuine
+shape function; start with symmetric formations where the spectrum may be computable in
+closed form. \emph{Tools:} representation theory for symmetric configurations,
+expander bounds for connection Laplacians. \emph{Success:} asymptotic formulas validated
+numerically to $N\sim10^2$.
+\end{openproblem}
+
+\begin{openproblem}[Degeneration at the network capacity]\label{op:wells}
+Make Definition~\ref{def:cap2} sharp: as $\beta\uparrow\beta^*(E)$, classify the
+limiting behavior of minimizers (lingering arcs, concentration at $\Phi$-maximizing shapes)
+--- the mirror of the $\lambda_1^*$ degeneration of Section~\ref{sec:ik}. \emph{Tools:}
+conformal-degeneration analysis; possibly $\Gamma$-convergence. \emph{Success:} a
+classification theorem plus E5 as the empirical probe.
+\end{openproblem}
+
+\begin{openproblem}[Other constraint classes]\label{op:classes}
+Re-instantiate the framework for grasping (contact normals as the co-distribution; the
+grasp map as trivialization) and for aerial bar/cable transport, using the functoriality
+remark of Section~\ref{sec:sheaf} to transport the theorem set. \emph{Success:} one
+non-marine worked instantiation in which the gauge theorem, the floor, and the symmetry
+protection are re-derived and simulated --- the cleanest demonstration that the theory is
+about constraints, not boats.
+\end{openproblem}
+
+\begin{openproblem}[Blow-up rate at the estimation singularity]\label{op:blowup}
+[UP] records the sensitivity $\sim\sec^2\sigma_i$ of the slaving ratio near broadside and
+conjectures a precise blow-up rate for the variance. Compute it. \emph{Entry point:} the
+frozen $t^3$ law away from the locus; matched asymptotics near it. \emph{Success:} the rate,
+plus a variance-aware barrier for the control law of [T] Ch.~4.
+\end{openproblem}
+
+\begin{openproblem}[Experimental validation]\label{op:exp}
+Run the full E1--E8 campaign of [SD], release the code and the manifest-as-test-suite, and
+carry at least E3 to hardware (a tension-instrumented tow tank or small ASV fleet).
+\emph{Success:} the RA-L/ICRA paper of the publication plan, and the first hardware
+observation of the symmetry-protected floor --- the program's most falsifiable and most
+visible prediction.
+\end{openproblem}
+
+% =====================================================================
+\section{Exercises}\label{sec:exercises}
+% =====================================================================
+
+The exercises are graded: [W] warm-up, [C] core (every reader), [H] challenge, [P] project
+(a week or more; suitable as a first-semester deliverable). Solutions are deliberately not
+provided; the verification scripts of Appendix~\ref{app:code} serve as answer keys for the
+computational items.
+
+\begin{exercise}[W --- the difference law]\label{ex:zeta}
+Derive $\dot\zeta=\eta-\eta_i$, Eq.~\eqref{eq:zeta}, from the reduced kinematics
+\eqref{eq:kin}. Explain in one paragraph why this single line already implies that heading
+coordination, not position agreement, is the currency of shape certainty.
+\end{exercise}
+
+\begin{exercise}[W --- the adjoint]
+Reproduce V3: compute $\Ad_{(R(\alpha),t)}$ on $\SE$ by conjugating the basis of $\se$, by
+hand and then in SymPy, and confirm Eq.~\eqref{eq:Ad}. Where in Eq.~\eqref{eq:rest} does the
+$Jt$ block matter physically?
+\end{exercise}
+
+\begin{exercise}[C --- the cascade]
+Show from \eqref{eq:kin} that the shape block is autonomous, write the triangular structure
+of the joint linearized error, and prove that the group-block covariance is slaved to the
+shape covariance. Where exactly does left-invariance enter?
+\end{exercise}
+
+\begin{exercise}[C --- non-involutivity by hand]
+On coordinates $(x,y,\theta,\sigma,\sigma_i)$ the admissible frame from \eqref{eq:kin} is
+\[
+X_\rho=(-l\cos\sigma_i\cos\theta,\,-l\cos\sigma_i\sin\theta,\,0,\,\sin(\sigma_i-\sigma),\,
+\sin(\sigma_i-\sigma)),\quad
+X_\eta=(0,0,1,-1,0),\quad
+X_{\eta_i}=(0,0,0,0,-1).
+\]
+Compute $[X_\eta,X_\rho]$ and show it lies outside
+$\operatorname{span}\{X_\rho,X_\eta,X_{\eta_i}\}$ for generic shapes. Relate the result to
+the two-channel dichotomy and the H\"ormander claim of Section~\ref{sec:up}.
+\end{exercise}
+
+\begin{exercise}[C --- the kernel]
+Reproduce V4 numerically on a triangle (Appendix~\ref{app:code} is the answer key). Then
+prove: for the estimation sheaf on a forest with $k$ connected components,
+$\dim\ker L_\Ff=3k$ on the load blocks. Why does the proof of Theorem~\ref{thm:gauge} not
+care whether the graph has cycles?
+\end{exercise}
+
+\begin{exercise}[C --- pinning]
+Prove Corollary~\ref{cor:pin}: adding a full-rank vertex potential at one agent makes the
+Laplacian positive definite. Quantify: how does $\lambda_{\min}$ depend on the anchor's
+information matrix in the weak-anchor limit?
+\end{exercise}
+
+\begin{exercise}[W --- the defect]
+Reproduce V5: expand
+$e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y}$ to third order and
+verify Eq.~\eqref{eq:bch}. Which term of the expansion dies because the composition is a
+\emph{group commutator} rather than a product?
+\end{exercise}
+
+\begin{exercise}[C --- symmetry protection]
+Compute $[C_i,C_j]$ from \eqref{eq:Cj} symbolically; verify the cancellation at equal
+shapes and the generic non-vanishing at a sample point of your choice. Your generic norm
+will differ from both recorded samples ($0.241$, $0.712$); explain why that is expected and
+what the invariant content of the check is.
+\end{exercise}
+
+\begin{exercise}[H --- the protocol class is load-bearing]\label{ex:protocol}
+Construct the counterexample outside $\mathcal{P}$: a two-node linear-Gaussian system with
+uniform delay $\tau$ in which delayed-state augmentation (state-augmented Kalman filtering)
+achieves exact consistency --- no floor. Identify precisely which clause of $\mathcal{P}$
+the construction violates, and conclude that Theorem~\ref{thm:floor} is a statement about a
+protocol class, not about delay per se. Estimate the memory cost of the augmentation as a
+function of $\tau$ and the state dimension --- the price the class refuses to pay.
+\end{exercise}
+
+\begin{exercise}[C --- Maupertuis warm-up]
+Prove the Riemannian Maupertuis correspondence: trajectories of
+$H=\tfrac12\|p\|_g^2+V(q)$ on $\{H=E\}\cap\{E-V>0\}$ are, up to reparametrization, geodesics
+of $2(E-V)g$. Then identify the single property of $H$ used, and explain why the argument
+passes verbatim to normal sub-Riemannian extremals (Theorem~\ref{thm:maupertuis}) but says
+nothing about abnormal ones.
+\end{exercise}
+
+\begin{exercise}[W --- capacity]
+For constant $\psi\equiv\psi_0$, evaluate $\lambda^*$ from \eqref{eq:lstar}, find the
+minimizing shapes, and describe the velocity direction along which $G_\lambda$ degenerates
+as $\lambda\uparrow\lambda^*$.
+\end{exercise}
+
+\begin{exercise}[P --- the capstone]
+Implement DIEKF-$\Sigma$ (Definition~\ref{def:filter}) on a triangle with lag buffers,
+biased odometry, and the conjugated fast-forward. (i) Reproduce a miniature E2: fit the
+decay rate after a step perturbation and compare against \eqref{eq:rate} over a $4\times$
+range of $\kappa$. (ii) Reproduce a miniature E3: sweep $\tau$, fit the slope of
+$\log D_{\mathrm{ss}}$ versus $\log\tau$ on a generic formation, then run the symmetric
+formation and measure the suppression. Report your numbers against the pilot's ($2.01$;
+$\approx400\times$) and against the robust prediction of [AS] ($10$--$50\times$ under
+heterogeneous lags --- try adding them).
+\end{exercise}
+
+\begin{exercise}[C --- reading with the grain]\label{ex:hg}
+Read Hansen--Ghrist, ``Toward a spectral theory of cellular sheaves'' (2019). Mark every
+point at which the restriction maps enter as \emph{data}. Write one page on what changes
+--- mathematically and operationally --- when they are instead \emph{induced} by
+Lemma~\ref{lem:triv}, and one paragraph on what is lost (generality) and gained
+(computability, physical meaning of the spectrum).
+\end{exercise}
+
+\appendix
+
+% =====================================================================
+\section{Notation}\label{app:notation}
+% =====================================================================
+
+\begin{longtable}{@{}ll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$\SE,\ \se$ & planar rigid motions; its Lie algebra, $\xi=(v_1,v_2,\eta)$\\
+$\hat\cdot,\ (\cdot)^\vee$ & algebra--matrix isomorphism and its inverse\\
+$\Ad_g,\ \ad_\xi$ & adjoint action of the group; of the algebra, Eq.~\eqref{eq:Ad}\\
+$\exp,\ \Log,\ \Expo$ & exponential; local log; $\Expo=\exp$ on $\se$ in filter updates\\
+$g_L,\ g_j$ & load pose; world pose of agent $j$\\
+$\theta,\ \theta_i,\ \varphi$ & load heading; boat heading; world cable bearing\\
+$\sigma,\ \sigma_i,\ \zeta$ & shape angles \eqref{eq:shape}; $\zeta=\sigma_i-\sigma$\\
+$h,\ h_i,\ l$ & $-l\cos\sigma$, $-l\cos\sigma_i$; cable length\\
+$\rho,\ \eta,\ \eta_i$ & haul rate; load and boat heading rates (frame on $\Dd$)\\
+$\xi$ & load twist $(-\rho l\cos\sigma_i,0,\eta)$ in \eqref{eq:kin}\\
+$\Mc,\ \Sigma,\ \Dd$ & constraint manifold \eqref{eq:split}; constraint co-distribution;
+$\Dd=\Sigma^\circ$\\
+$G,\ P,\ \nabla^{\Dd},\ F$ & kinetic metric; $G$-orthogonal projection; constrained
+connection; its curvature\\
+$T,\ \gamma$ & cable tension; drag coefficient of the tension model\\
+$\Xi,\ W,\ \psi$ & tension-channel information tensor; weight; $\psi=\tr(W\Xi)$\\
+$G_\lambda,\ \lambda^*\ (=\lambda_1^*)$ & information--kinetic metric \eqref{eq:GL};
+its capacity \eqref{eq:lstar}\\
+$J_\lambda,\ J_{\lambda_1,\beta}$ & pair and network functionals \eqref{eq:Jlam},
+\eqref{eq:Jnet}\\
+$\Gg=(V,E),\ w_e$ & communication graph; tension-informed edge weights\\
+$\Ff_\Sigma,\ \rho_{j\trianglelefteq e}$ & estimation sheaf; restriction maps
+\eqref{eq:rest}\\
+$m(\sigma,\sigma_i),\ s_j$ & constraint trivialization \eqref{eq:m}; shape pair of agent
+$j$\\
+$\delta,\ L_\Ff,\ H^0,\ \lambda_2$ & coboundary; sheaf Laplacian; global sections; spectral
+gap\\
+$\kappa,\ \mu(s),\ c_A$ & fusion rate; local contraction rate; freezing correction
+\eqref{eq:rate}\\
+$\tau,\ C_j,\ \alpha_k,\ \eta_c$ & lag; conjugated generators \eqref{eq:Cj}; cycle
+coefficients; frustration constant \eqref{eq:frust}\\
+$\Hol(\gamma_c)$ & holonomy of the lagged cycle loop, Eq.~\eqref{eq:floor}\\
+$\Phi,\ \beta,\ \beta^*(E)$ & rate $\kappa\lambda_2(L_\Ff)$; trade weight ($\lambda_2$ in [MA]); network capacity
+(Def.~\ref{def:cap2})\\
+$D(t),\ D_{\mathrm{ss}}$ & disagreement energy; its steady state (metric M4)\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Glossary}\label{app:glossary}
+% =====================================================================
+
+One line per term; the reference points to first substantive use.
+
+\begin{description}[leftmargin=1.6em, itemsep=0pt, font=\normalfont\itshape]
+\item[abnormal extremal] a sub-Riemannian candidate optimum determined by the distribution
+alone, invisible to the metric (\S\ref{sec:prereq-sr}).
+\item[Ad, ad (adjoint)] the change-of-frame map for twists, and its infinitesimal
+version; Eq.~\eqref{eq:Ad} (\S\ref{sec:prereq-lie}).
+\item[ANEES] average normalized estimation error squared; $\approx1$ iff the covariance
+is honest (\S\ref{sec:empirical}, M3).
+\item[ATE] absolute trajectory error after aligning the free gauge
+(\S\ref{sec:empirical}, M1).
+\item[belief] estimate plus covariance (\S\ref{sec:problem}).
+\item[BCH / commutator defect] the $\varepsilon^2[X,Y]$ residue of a group commutator,
+Eq.~\eqref{eq:bch}.
+\item[bracket (Lie)] the vector field measuring failure of two flows to commute; the
+escape mechanism of Eq.~\eqref{eq:bracket}.
+\item[cascade] triangular dependence: shape drives group, never conversely
+(\S\ref{sec:pair}).
+\item[cellular sheaf] stalks on vertices and edges plus restriction maps; the
+compatibility bookkeeping of \S\ref{sec:prereq-sheaf}.
+\item[coboundary $\delta$] the edge-wise comparison operator; $\ker\delta=$ global
+sections (\S\ref{sec:prereq-sheaf}).
+\item[consistency] the covariance does not under-report the true error
+(\S\ref{sec:problem}).
+\item[constraint co-distribution $\Sigma$] all constraint one-forms as one object;
+$\Dd=\Sigma^\circ$ (\S\ref{sec:mech}).
+\item[contraction rate] exponential decay rate of the estimation error,
+Eq.~\eqref{eq:rate}.
+\item[covariance intersection] fusion that stays consistent under unknown correlation,
+at a conservatism price (\S\ref{sec:empirical}).
+\item[Cram\'er--Rao bound] no unbiased estimator beats variance $1/I$
+(\S\ref{sec:prereq-filter}).
+\item[disagreement energy $D(t)$] weighted squared inter-agent belief mismatch
+(\S\ref{sec:empirical}, M4).
+\item[distribution $\Dd$] the field of admissible velocity subspaces
+(\S\ref{sec:prereq-dist}).
+\item[Fisher information] the quadratic sensitivity-to-noise ratio of a measurement;
+additive across independent channels (\S\ref{sec:prereq-filter}).
+\item[frustration] the impossibility residue of a non-flat (here: lagged) sheaf,
+Eq.~\eqref{eq:frust}.
+\item[fusion] combining two agents' beliefs; here the sheaf-diffusion step
+\eqref{eq:fusion}.
+\item[gauge] the unobservable common transformation --- here one rigid motion,
+Eq.~\eqref{eq:gauge}.
+\item[group-affine] the dynamics class for which the invariant error is exactly
+log-linear (\S\ref{sec:prereq-lie}).
+\item[haul coordinate $\rho$] the surviving one-parameter freedom of the taut pair,
+Eq.~\eqref{eq:slaving}.
+\item[holonomy] the net transformation left after transport around a loop
+(\S\ref{sec:prereq-conn}, Eq.~\eqref{eq:floor}).
+\item[H\"ormander condition] iterated brackets span everything; all uncertainty
+directions eventually excitable (\S\ref{sec:up}).
+\item[information tensor $\Xi$] the per-unit-rate Fisher content of the tension channel,
+Eq.~\eqref{eq:Xi}.
+\item[innovation] measured-minus-predicted, in Log coordinates here
+(\S\ref{sec:obs}).
+\item[invariant EKF] the filter built on the multiplicative error
+$\Log(\hat g^{-1}g)$ (\S\ref{sec:prereq-filter}).
+\item[Lagrange--d'Alembert] constraint forces do no work on admissible motion
+(\S\ref{sec:prereq-dist}).
+\item[log-linear error] the invariant error obeys an exactly linear equation
+(\S\ref{sec:prereq-lie}).
+\item[Maupertuis correspondence] fixed-energy trajectories $=$ geodesics of a
+conformally rescaled metric (\S\ref{sec:prereq-sr}, Thm.~\ref{thm:maupertuis}).
+\item[pose, twist] position-plus-heading $g\in\SE$; body-frame velocity
+$\xi\in\se$ (\S\ref{sec:problem}).
+\item[restriction map] the stalk-to-edge comparison map; here induced,
+Eq.~\eqref{eq:rest}.
+\item[Riccati equation] the covariance propagation law of a filter; its shape-block
+state gives Theorem~\ref{thm:B}'s five dimensions.
+\item[section (global), $H^0$] a stalk assignment consistent on every edge
+(\S\ref{sec:prereq-sheaf}).
+\item[shape variables $(\sigma,\sigma_i)$] the cable seen from load and boat frames,
+Eq.~\eqref{eq:shape}.
+\item[sheaf Laplacian $L_\Ff$] $\delta^\top W\delta$; kernel $=$ sections, gap
+$=$ agreement rate (\S\ref{sec:prereq-sheaf}).
+\item[slaving] the constraint-forced velocity ratio, Eq.~\eqref{eq:slaving}.
+\item[spectral gap $\lambda_2$] smallest eigenvalue above the section space; the
+network agreement rate (\S\ref{sec:prereq-sheaf}).
+\item[stalk] the data space sitting over a vertex or edge
+(\S\ref{sec:prereq-sheaf}).
+\item[sub-Riemannian structure] lengths measured only along admissible directions
+(\S\ref{sec:prereq-sr}).
+\item[taut / slack] cable constraint active as equality / as set membership
+(\S\ref{sec:obs}).
+\item[tension channel] magnitude and direction of the cable pull as measurements
+(\S\ref{sec:ik}).
+\item[trivialization $m(\sigma,\sigma_i)$] the shape-only factor of the world pose,
+Eq.~\eqref{eq:m}.
+\item[unicycle (no-sideslip) hull] velocity constrained along heading; assumption M1
+(\S\ref{sec:pair}).
+\end{description}
+
+% =====================================================================
+\section{Epistemic ledger}\label{app:ledger}
+% =====================================================================
+
+Every named result of the tutorial, its tag, and its verification pointer. The ledger is
+the document's audit trail; a reader who disputes a claim should start here.
+
+\begin{longtable}{@{}p{0.42\textwidth}p{0.10\textwidth}p{0.40\textwidth}@{}}
+\toprule
+\textbf{Result} & \textbf{Tag} & \textbf{Verification / notes}\\
+\midrule
+Shape--group split \eqref{eq:split}; reduced kinematics \eqref{eq:kin} & \prov & [UP]
+\S3; $\dot\varphi$ collapse verified\\
+Cascade; difference law \eqref{eq:zeta} & \prov & immediate from \eqref{eq:kin}\\
+Log-linear group error & \est & Barrau--Bonnabel; group-affinity of \eqref{eq:kin}\\
+Forced Jacobi propagation via $F$ & \prov & [UP] \S9 (assembly); Jacobi formalism \est\\
+Two channels; H\"ormander at step $\le3$ & \prov & [UP] \S10, by hand (4 minors, 3 cases)\\
+Exact-invariance lemma; frozen $t^3$ law & \prov & [UP] \S\S11--12\\
+$\sec^2\sigma_i$ blow-up \emph{rate} & \conj & computable; Problem~\ref{op:blowup}\\
+{}[OBS] blindness without force; taut-mode algebraic observability & \prov & [OBS];
+hybrid machinery \est\\
+Lemma~\ref{lem:partition} (complementarity) & \prov & [IK]\\
+Lemma~\ref{lem:quad} (quadratic Fisher) & \prov & exact under A10
+(Assumption~\ref{ass:a10})\\
+Definition~\ref{def:GL}; capacity \eqref{eq:lstar} & \prov & [IK]\\
+Theorems~\ref{thm:A}--\ref{thm:C}; Cors.~\ref{cor:blind}, \ref{cor:transfer} & \prov &
+[IK]; surrogate caveat (i); Pareto sweep qualified to supported points and
+Thm.~\ref{thm:B}'s five dimensions itemized in this revision --- both propagate to
+[IK]\\
+Lemma~\ref{lem:triv} (trivialization) & \prov & V1--V3; re-verified\\
+Prop.~\ref{prop:flat} (flat, not unitarily flat) & \prov & V4\\
+Theorem~\ref{thm:gauge} (sheaf kernel) $+$ Cor.~\ref{cor:obs} (combined observability)
+& \prov & V4; re-verified; content classical, form new; one bundled theorem in [MA],
+separated here\\
+Cor.~\ref{cor:pin}; Cor.~\ref{cor:inherit} & \prov & V4; monotone rate \conj\\
+Definition~\ref{def:filter} (DIEKF-$\Sigma$) & \prov & construction; (a) is \est\\
+Theorem~\ref{thm:contract} (contraction) & \prov & frozen/LTV only;
+Problem~\ref{op:contract}\\
+Lemma~\ref{lem:bch} (defect) & \est & classical BCH; symbolic series V5\\
+Theorem~\ref{thm:floor} (floor) & \prov & leading order, deterministic, class
+$\mathcal{P}$; sharp constants and stochastic form \conj\ (Problem~\ref{op:stoch});
+frustration inequality \est\\
+Cor.~\ref{cor:sym} (symmetry protection) & \prov & V6; re-verified; genericity
+sample-dependent\\
+Balance heuristic; $D_{\mathrm{ss}}\approx(\beta_c/r)^2\tau^2$
+(Rem.~\ref{rem:orders}) & \conj & $=$ Problem~\ref{op:stoch}; pilot slope $2.01$
+consistent; certificate \eqref{eq:frust} is $O(\tau^4)$ and distinct\\
+Rem.~\ref{rem:tworoles} (switch-offs) & \prov & three limits\\
+Theorem~\ref{thm:maupertuis} & \prov & normal extremals; Maupertuis machinery \est\\
+Def.~\ref{def:cap2} degeneration; information wells & \conj & Problem~\ref{op:wells}\\
+Refraction law (Rem.~\ref{rem:refraction}) & \prov & Snell form of \eqref{eq:netmetric}\\
+$\Phi=\kappa\lambda_2$ exactness & \conj & Problem~\ref{op:phi}\\
+Pilot: slope $2.01$; $\approx400\times$ suppression & \prov & closed-loop pilot;
+robust range $10$--$50\times$ is a prediction of [AS], untested\\
+Kinematics, slaving, $\dot\varphi$ derived on the page (\S\ref{sec:pair}) & \prov &
+V7, this session; formerly a pointer to [UP] \S3\\
+Bracket \eqref{eq:bracket} and rank-$4$ escape & \prov & V8, this session\\
+Closed forms \eqref{eq:Cexp}--\eqref{eq:Ccomm}; proof of Cor.~\ref{cor:sym} & \prov &
+V9, this session\\
+Minimal taut-mode observer (\S\ref{sec:obs}) & \prov & reconstructed from the two
+structural facts; noise-aware design remains [OBS]\\
+Contraction proof at frozen/LTV level (\S\ref{sec:filter}) & \prov & reconstructed from
+stated ingredients; original [MA] Thm.~6.2\\
+Maupertuis proof displayed in full & \est & standard Hamiltonian argument, no pointer
+needed\\
+Errata in [T]/[P] (Case Study~\ref{cs:audit}) & \prov & [AU]; one retracted flag kept
+visible\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Verification scripts and session outputs}\label{app:code}
+% =====================================================================
+
+The scripts below were executed on July 14, 2026, during the compilation of this tutorial;
+their printed outputs follow each listing verbatim. They re-verify the symbolic core of the
+manifest (Table~\ref{tab:manifest}) independently of the original session. The style is
+deliberate: truncated series with explicit order bookkeeping for identities, closed-form
+inverses for $\SE$, booleans printed for every claim.
+
+\subsection*{C.1\quad Symbolic core (V3, V5, V6, trivialization)}
+\lstinputlisting[language=Python]{verify2.py}
+
+\noindent Output:
+\begin{lstlisting}
+V5  log(e^{eX}e^{eY}e^{-eX}e^{-eY}) = e^2[X,Y] + O(e^3): True
+V3  Ad closed form on SE(2): True
+V6a ad_{(v,0,eta)} = [[0,-eta,0],[eta,0,-v],[0,0,0]]: True
+TRIV edge map independent of g_L (3 random exact spot checks): True
+V6b [C_i,C_j]|_{s_i=s_j} = 0 (symbolic): True
+V6c generic ||[C_i,C_j]|| at sample: 0.711808 (nonzero)
+\end{lstlisting}
+
+\subsection*{C.2\quad Numeric core (V4: kernel, gauge annihilation, broadside collapse)}
+\lstinputlisting[language=Python]{verify_v4.py}
+
+\noindent Output:
+\begin{lstlisting}
+eigenvalues: [-0.        0.        0.        1.16708   1.388972  3.
+  4.153104  6.481728  7.809117]
+dim ker (tol 1e-10): 3
+||L @ gauge section|| = 8.287528955742487e-16
+lambda_2 = 1.1670796379414197
+sigma_i^(2) = 0.20  ->  lambda_2 = 0.5062
+sigma_i^(2) = 1.00  ->  lambda_2 = 0.3707
+sigma_i^(2) = 1.40  ->  lambda_2 = 0.0386
+sigma_i^(2) = 1.55  ->  lambda_2 = 0.0006
+\end{lstlisting}
+
+\noindent Two remarks for the student reproducing these. First, the broadside-collapse
+values differ from the original session's ($2.17\to0.08$) because the schematic weights and
+shapes differ; the collapse itself is the invariant content
+(Corollary~\ref{cor:inherit}). Second, the generic commutator norm ($0.712$ here versus
+$0.241$ in the original record) is sample-dependent by construction --- genericity, not the
+value, is the claim (Corollary~\ref{cor:sym}).
+
+\subsection*{C.3\quad New derivations of version 3 (V7--V9)}
+\lstinputlisting[language=Python]{verify_v3.py}
+
+\noindent Output:
+\begin{lstlisting}
+radial(load) = u cos(sigma): True
+radial(boat) = v_i cos(sigma_i): True
+slaving satisfies taut: True
+phidot = rho sin(sigma_i - sigma): True
+xdot ok: True
+sigma-dot form: True
+[X_eta,X_rho] = [l*sin(theta)*cos(sigma_i), -l*cos(sigma_i)*cos(theta), 0,
+  cos(sigma - sigma_i), cos(sigma - sigma_i)]
+rank[Xr Xe Xei Br] at generic point (4 => escapes): 4
+C closed form [[eta J, c],[0,0]]: True
+[C1,C2] = [[0, eta J (c2-c1)],[0,0]]: True
+\end{lstlisting}
+
+% =====================================================================
+\section{Annotated reading list}\label{app:reading}
+% =====================================================================
+
+\paragraph{Foundations (read before or alongside Sections~\ref{sec:prereq}--\ref{sec:up}).}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+\item J.~M. Lee, \emph{Introduction to Smooth Manifolds} --- the working language;
+Chapters on distributions and Frobenius suffice here.
+\item F.~Bullo and A.~D. Lewis, \emph{Geometric Control of Mechanical Systems} --- affine
+connection control systems, the symmetric product, constrained connections; the closest
+single book to [UP].
+\item A.~M. Bloch, \emph{Nonholonomic Mechanics and Control} --- Lagrange--d'Alembert,
+reduction, nonholonomic examples.
+\item S.~Kobayashi and K.~Nomizu, \emph{Foundations of Differential Geometry}, Vol.~I ---
+connections, curvature, holonomy, Ambrose--Singer (Ch.~II--III).
+\item R.~Montgomery, \emph{A Tour of Subriemannian Geometries, Their Geodesics and
+Applications} --- normal and abnormal extremals; the honest guide to what
+Problem~\ref{op:abnormal} involves. Agrachev--Barilari--Boscain is the modern
+comprehensive alternative.
+\item V.~I. Arnold, \emph{Mathematical Methods of Classical Mechanics}, \S45 --- the
+Maupertuis principle in three pages.
+\item G.~S. Chirikjian, \emph{Stochastic Models, Information Theory, and Lie Groups} ---
+densities and information on groups; the exponential-coordinate picture behind
+log-linearity.
+\end{itemize}
+
+\paragraph{Filtering and consensus (Sections~\ref{sec:filter}, \ref{sec:floor}).}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+\item A.~Barrau and S.~Bonnabel, ``The invariant extended Kalman filter as a stable
+observer,'' \emph{IEEE TAC} 62(4), 2017 --- group-affinity and log-linear error; used
+verbatim by Definition~\ref{def:filter}(a).
+\item R.~Olfati-Saber, J.~A. Fax, and R.~M. Murray, ``Consensus and cooperation in
+networked multi-agent systems,'' \emph{Proc.~IEEE} 95(1), 2007 --- the $\lambda_2$
+baseline and delay margins against which the floor must be contrasted.
+\item The DInEKF line (e.g., arXiv:2405.04000 and successors, including CI variants) ---
+the measured-relative-pose architecture that baseline B3 emulates; read to sharpen the
+constraints-as-architecture contrast.
+\item Goffin et al., 2024 --- constraints as pseudo-measurements in invariant filtering;
+the cleanest foil for Section~\ref{sec:sheaf}'s claim.
+\end{itemize}
+
+\paragraph{Sheaves and synchronization (Sections~\ref{sec:sheaf}--\ref{sec:gauge},
+\ref{sec:floor}).}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+\item J.~Hansen and R.~Ghrist, ``Toward a spectral theory of cellular sheaves,''
+\emph{J.~Appl.~Comput.~Topol.}~3, 2019 --- the Laplacian, $H^0$, diffusion; the subject of
+Exercise~\ref{ex:hg}. J.~Curry's thesis for foundations.
+\item Z.~Cooperband and R.~Ghrist --- cellular (co)sheaves for trusses, mechanisms, and
+origami; the structural precedent of Table~\ref{tab:families}, row 2.
+\item A.~Singer, ``Angular synchronization by eigenvectors and semidefinite programming''
+--- frustration as obstruction; with Bandeira--Singer--Spielman's Cheeger inequality for
+connection Laplacians, the \est\ half of Eq.~\eqref{eq:frust}.
+\item R.~Tron, B.~Afsari, and R.~Vidal --- distributed pose synchronization on
+$\mathrm{SE}(d)$; the Riemannian-consensus vantage on the same obstruction.
+\item The 2026 sheaf-fusion and sheaf-planning preprints (arXiv:2606.19529;
+arXiv:2605.01879) --- evidence of the field's direction and of the timing argument of
+Section~\ref{sec:position}.
+\end{itemize}
+
+\paragraph{Force-channel precedents (Section~\ref{sec:position}).}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt]
+\item Mooring-line tension localization (\emph{Ocean Engineering}, 2022) ---
+tension-to-range EKF for a single moored structure.
+\item Dual-UAV bar-payload observability from odometry (arXiv:2512.09377) --- the nearest
+aerial relative.
+\end{itemize}
+
+\paragraph{Project documents.}
+[T] Hajieghrary, PhD thesis, Drexel University, 2017, with companion paper [P];
+[GB], [AU], [UP], [OBS], [IK] (first session); [MA], [SD] (second session); [AS]
+(assessment, July 14, 2026). This tutorial cites them by tag throughout; the reading order
+for a new student is [GB] $\to$ [UP] $\to$ [IK] $\to$ [MA] $\to$ [SD], with [AU] alongside
+[GB] and [AS] last.
+
+% =====================================================================
+\section{Revision history}\label{app:changelog}
+% =====================================================================
+
+\begin{description}[leftmargin=1.8em, itemsep=2pt]
+\item[v1 (July 14, 2026).] Initial consolidation of the project record; in-session
+re-verification of manifest items V3, V5, V6 (symbolic) and V4 (numeric).
+\item[v1.1 (July 14, 2026; referee-driven).] Supported-Pareto qualifier in
+Theorem~\ref{thm:A} (propagates to [IK]); Theorem~\ref{thm:B}'s five dimensions
+itemized (two shape means plus three covariance entries); gauge theorem split into
+Theorem~\ref{thm:gauge} and Corollary~\ref{cor:obs}; Remark~\ref{rem:orders}
+separating holonomy amplitude, frustration certificate, and dynamic steady state
+(propagates to [MA] and the L-CSS manuscript); $\delta_\tau$ and $\alpha_k$ defined
+in-statement; standing assumptions SA1--SA5; trade weight renamed $\beta$; $\lambda_2$
+convention stated with Example~\ref{ex:twosheaf}; $\Xi$, $W$, $c_A$ defined at first
+use; forced-Jacobi structural display \eqref{eq:jacobi}; observer reconstruction chain;
+families table inlined in Section~\ref{sec:position}; Section~\ref{sec:prereq} renamed;
+register neutralized.
+\item[v3 (July 14, 2026).] Self-containment pass. New problem-first chapter
+(Section~\ref{sec:problem}); worked micro-examples in every prerequisite subsection;
+first-principles derivation of the reduced kinematics, slaving, and bearing rate
+(V7); explicit bracket \eqref{eq:bracket} with rank certificate (V8); full proofs added
+for the trivialization, pinning, symmetry protection (via the new closed forms
+\eqref{eq:Cexp}--\eqref{eq:Ccomm}, V9), and Maupertuis; reconstructed proofs, marked as
+such, for the minimal taut-mode observer and the frozen contraction; two-agent delay
+defect computed end to end (Example~\ref{ex:roundtrip}); numerical triangle spectrum in
+Section~\ref{sec:sheaf}; ANEES, ATE, and covariance intersection defined in place;
+Glossary (Appendix~\ref{app:glossary}); the self-containment claim restated precisely in
+Section~\ref{sec:howto} with the explicit residue list of record-only depth items.
+\item[v2 (July 14, 2026).] Physical-picture paragraphs preceding the principal results
+(Sections~\ref{sec:up}, \ref{sec:obs}, \ref{sec:ik}, \ref{sec:gauge},
+\ref{sec:floor}, \ref{sec:maupertuis}); miniature-first pointer in
+Section~\ref{sec:sheaf}; title aligned to the stated audience; this appendix and the
+on-page version stamp added.
+\end{description}
+
+\vspace{4mm}
+\begin{center}
+\fbox{\parbox{0.93\textwidth}{\small
+\textbf{Closing advice to the reader.} The program you have just read is one idea executed
+at several scales: \emph{the constraint is the architecture}. When you extend it --- and
+Section~\ref{sec:open} is written so that you can --- keep the three disciplines that made
+it sound: verify before asserting (Section~\ref{sec:verify}), label what you know
+(Appendix~\ref{app:ledger}), and state the experiment that would kill your theorem before a
+referee states it for you (Section~\ref{sec:empirical}).}}
+\end{center}
+
+\end{document}

@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,enumitem,booktabs,array}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{corollary}[definition]{Corollary}
+\newtheorem{remark}[definition]{Remark}
+\newtheorem{problem}{Problem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\se}{\mathfrak{se}(2)}
+\newcommand{\SE}{\mathrm{SE}(2)}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\adj}{\mathrm{ad}}
+\newcommand{\Hol}{\mathrm{Hol}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+
+\newcommand{\est}{\textbf{[Established]}}
+\newcommand{\prov}{\textbf{[Proved here]}}
+\newcommand{\conj}{\textbf{[Conjectural]}}
+
+% Campaign-outcome annotations (added 2026-07-21). The simulation campaign
+% (Tier-1 reduced sheaf plant + Drake multibody "Blind Harbor" plant; frozen
+% adjudication ledger: papers/02_blind_harbor_tase/evidence/ral_package.md in the project repo) executed the
+% falsification matrix of this document. \camp records the ADJUDICATED status
+% of a claim without altering the proven mathematics: it CONFIRMS, FALSIFIES,
+% REFINES, or marks UNTESTED. Epistemic discipline: the leading-order holonomy
+% amplitude (\prov) and the stochastic steady-state D_ss floor (\conj) are
+% DIFFERENT objects and are never conflated.
+\usepackage{xcolor}
+\usepackage{mdframed}
+\newcommand{\camptag}{\textbf{[Campaign 2026-07]}}
+\newenvironment{camp}{\par\smallskip\begin{mdframed}[linewidth=0.4pt,
+  linecolor=black!45,backgroundcolor=black!3,skipabove=4pt,skipbelow=4pt,
+  innertopmargin=4pt,innerbottommargin=4pt]\small\camptag\ }%
+  {\end{mdframed}\par}
+
+\title{\vspace{-1.5cm}The Estimation Sheaf of a Constrained Multi-Agent System\\
+\large Decentralized coordination--estimation over the configuration manifold:\\ gauge, holonomy, and the network information--kinetic metric}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.4cm}
+
+\textit{Companion documents: the geometric framework brief, the differential-geometry audit, the uncertainty-propagation formulation [UP], the hybrid-observer formulation [OBS], and the information--kinetic structure [IK] (this project). Facts imported from them are labeled \est. Every claim marked $(\checkmark)$ was verified symbolically (SymPy); the manifest is \S11.}
+
+\section{Problem}
+
+\begin{problem}[Fully decentralized coordination--estimation on the constrained manifold]\label{prob}
+$N$ vehicles tow one load through taut inextensible cables attached at a common point: the constrained system of [IK], with joint constraint manifold
+\[
+M_c^{(N)}\;\simeq\;\SE\times\T^{2N},\qquad (g_L;\,s_1,\dots,s_N),\quad s_j=(\sigma^{(j)},\sigma_j^{(j)})\in\T^2,
+\]
+admissible distribution $\D_N$ of rank $N{+}2$, and kinetic metric $G$. The environment is GNSS-denied: each agent $j$ integrates odometry in its \emph{own} frame $a_j\in\SE$ (unknown, drifting), measures its own pose in that frame, and senses \emph{only} its own cable channel (tension magnitude and/or direction, [OBS]). Agents exchange messages over a communication graph $\G=(V,E)$, $|V|=N$, with per-edge latency $\tau_e\ge 0$. There is \emph{no} shared frame, \emph{no} fusion center, and --- unlike [IK, Thm.~C] --- \emph{no} shared scalar.
+
+\emph{Required:} (i) the intrinsic object on which decentralized fusion of the agents' beliefs over $M_c^{(N)}$ takes place; (ii) the exact residual unobservable subspace of the decentralized problem; (iii) a distributed filter with a contraction rate expressed in intrinsic quantities; (iv) the fundamental limit that latency, motion, and the non-integrability of $\D_N$ jointly impose on the consistency of decentralized estimates; (v) the coupling of (i)--(iv) back into trajectory planning on $(\D_N,G)$.
+\end{problem}
+
+\section{Standing structure (imported)}
+
+From the companions, all \est:
+\textbf{(S1)} Per pair, $M_c\simeq \SE\times\T^2$ with shape angles $\sigma=\varphi-\theta$, $\sigma_i=\varphi-\theta_i$; the shape subsystem is autonomous and the group block is left-invariant $\SE$ with shape-dependent body twist: the error system is a cascade shape\,$\to$\,group [UP].
+\textbf{(S2)} The constraint-induced connection on $\D$ has connection form $B=\partial P'$ and curvature $F=\dd B+B\wedge B\not\equiv 0$; the linearized (Jacobi) propagator of the constrained flow is governed by $F$ alone [UP].
+\textbf{(S3)} Pose-only sensing of the exogenously driven load is unobservable; the tension channel is necessary, and in taut mode the direction channel renders the load pose algebraically observable with conditioning $\sec\sigma_i,\sec^2\sigma$ [OBS].
+\textbf{(S4)} The per-agent Fisher rate of the tension channel is exactly velocity-quadratic under A10, with shape gain $\Xi(\sigma,\sigma_i)$; the deformed metric $G_{\lambda_1}=G-2\lambda_1\mathcal{J}$ on $\D$ is sub-Riemannian for $\lambda_1<\lambda_1^*$ [IK].
+\textbf{(S5)} $\se$ carries no positive-definite bi-invariant inner product; $\Ad$ is never orthogonal for a fixed Euclidean structure on $\se$. (Standard; used in Prop.~\ref{prop:nonunitary}.)
+
+\section{The constraint-induced trivialization}
+
+The entire construction rests on one exact identity: \emph{the constraint itself trivializes the bundle of agent frames over the shape torus}.
+
+\begin{lemma}[Constraint trivialization]\label{lem:m}
+Let $g_L\in\SE$ be the load pose and $s_j=(\sigma^{(j)},\sigma_j^{(j)})$ agent $j$'s shape pair. Then agent $j$'s world pose is
+\begin{equation}
+g_j \;=\; g_L\, m(s_j),\qquad
+\boxed{\;m(\sigma,\sigma_i)\;=\;\Big(R(\sigma-\sigma_i),\; l\,(\cos\sigma,\ \sin\sigma)\Big)\in\SE,\;}
+\label{eq:m}
+\end{equation}
+and \eqref{eq:m} reproduces the cable-length constraint, the world cable angle $\varphi=\theta+\sigma$, and the heading relation $\theta_j=\theta+\sigma^{(j)}-\sigma_j^{(j)}$ identically. $(\checkmark)$ \prov
+\end{lemma}
+\emph{Proof.} Direct computation: $g_Lm$ has translation $p_L+R(\theta)\,l(\cos\sigma,\sin\sigma)=p_L+l(\cos(\theta{+}\sigma),\sin(\theta{+}\sigma))$, whence $\|p_j-p_L\|=l$ and $\varphi=\theta+\sigma$; its rotation is $R(\theta+\sigma-\sigma_i)$. All three identities verified symbolically. $\hfill\square$
+
+\begin{lemma}[Edge maps are shape-only and locally computable]\label{lem:edge}
+For agents $i,j$ attached at the common point, the relative pose is
+\begin{equation}
+g_i^{-1}g_j \;=\; m(s_i)^{-1}m(s_j),
+\label{eq:rel}
+\end{equation}
+independent of $g_L$ $(\checkmark)$. Moreover agent $j$ can express the load pose through its own data alone: $g_L = g_j\,m(s_j)^{-1}$, where $g_j$ is its own pose (own frame, odometry) and $s_j$ its own shape (tension direction channel, [OBS]). \prov
+\end{lemma}
+
+Lemma~\ref{lem:edge} is the physical fact that makes a \emph{constraint-induced} sheaf possible: the maps identifying neighboring agents' belief spaces are not exogenous calibration data (as in every synchronization and sheaf-fusion framework located in \S9) --- they are functions of the constraint geometry, computable by each agent from local measurements.
+
+\section{The estimation sheaf}
+
+Fix the \emph{body-frame reduction}: each agent's stalk coordinates are errors expressed in its current body frame, so that $(\hat g^{(j)})^{-1}=m(s_j)$ by Lemma~\ref{lem:edge}. Let $\pi_L$ denote projection of an agent's error onto its load block.
+
+\begin{definition}[Estimation sheaf $\F_\Sigma$; sheaf Laplacian]\label{def:sheaf}
+The \emph{estimation sheaf} of the constrained system over $\G$ is the cellular sheaf $\F_\Sigma$ with
+\[
+\boxed{\;
+\F_\Sigma(j)=\underbrace{\se}_{\text{load error}}\oplus\underbrace{\R^2}_{\text{shape error}},
+\qquad
+\F_\Sigma(e)=\se,
+\qquad
+\rho_{j\,\triangleleft\, e}\;=\;\Ad_{m(s_j)}\circ\pi_L ,
+\;}
+\]
+type: a functor from the face poset of $\G$ to finite-dimensional inner-product spaces, whose restriction maps are \emph{induced by the constraint co-distribution $\Sigma$ through \eqref{eq:m}} and hence are smooth functions on the shape torus $\T^{2N}$. With coboundary $(\delta x)_e=\rho_{i\triangleleft e}x_i-\rho_{j\triangleleft e}x_j$ and edge information weights $W_e(s)\succ0$, the (weighted) sheaf Laplacian is $L_\F(s)=\delta^{\!\top}W\delta\succeq0$. We take $W_e = w_e I_3$, $w_e=\big(\iota_i^{-1}+\iota_j^{-1}\big)^{-1}$ (series composition), with $\iota_j\propto\cos^2\!\sigma_j^{(j)}\sec^4\!\sigma^{(j)}$ the per-agent direction-channel information [OBS],[IK].
+\end{definition}
+
+\begin{proposition}[Degenerate limits; nearest structures]\label{prop:limits}
+(i) Trivial constraint and common frame ($m\equiv e$): $\F_\Sigma$ is the constant sheaf and $L_\F=L_\G\otimes I_3$, ordinary consensus. (ii) Frozen shapes: $\F_\Sigma$ is a connection graph with fixed transports, and $L_\F$ is a graph connection Laplacian / matrix-weighted Laplacian. (iii) The maps $\rho$ compose exactly around every cycle at a common instant: $\prod_c m(s_{i_k})^{-1}m(s_{i_{k+1}})=e$, so the \emph{instantaneous} sheaf is flat (trivializable). \prov
+\end{proposition}
+\emph{Proof.} (i),(ii) by inspection of Definition~\ref{def:sheaf}; (iii) telescoping in \eqref{eq:rel}. $\hfill\square$
+
+\begin{proposition}[No unitary trivialization]\label{prop:nonunitary}
+The trivialization of Prop.~\ref{prop:limits}(iii) is never isometric for the Euclidean stalk structure: by (S5), $\Ad_{m(s)}$ is non-orthogonal for $m(s)\ne e$, so $\mathrm{spec}\,L_\F$ genuinely depends on the shapes even at fixed weights $(\checkmark$: $\lambda_2$ differs across shape configurations with $W\equiv I)$. The estimation sheaf is flat but not unitarily flat; its spectral data are shape functions. \prov
+\end{proposition}
+
+\begin{remark}[Functoriality]
+A morphism of constrained cooperative systems (an $\SE$-equivariant map intertwining constraint co-distributions and attachment structure, together with a graph map) induces a morphism of estimation sheaves, since every datum in Definition~\ref{def:sheaf} is built from $m$ and $\Ad$, both natural. The assignment $(\Sigma,\G)\mapsto\F_\Sigma$ is thus functorial; only its object level is used below. \prov{} (routine, category as stated)
+\end{remark}
+
+\section{The gauge theorem: $H^0(\F_\Sigma)$}
+
+\begin{theorem}[Exact residual unobservability = one global gauge]\label{thm:gauge}
+Let $\G$ be connected. Then, restricted to the load blocks,
+\[
+\boxed{\;\ker L_\F \;=\;\big\{\big(\Ad_{m(s_j)}^{-1}c\big)_{j\in V}\;:\;c\in\se\big\}\;\cong\;\se\;=\;H^0(\F_\Sigma),\;}
+\]
+i.e.\ the harmonic sections are exactly the images of one common load-frame perturbation $c$ seen from each body frame. The full kernel is $H^0\oplus(\text{shape blocks})$; the shape blocks are killed by the per-agent tension channel (S3). Hence the decentralized problem is observable \emph{exactly modulo one global $\SE$ gauge}: no less (the gauge is intrinsic to GNSS-denial), no more (nothing else survives fusion $+$ local sensing). $(\checkmark$: PSD, $\dim\ker=3$, gauge section annihilated to $6\times10^{-16}$ on the triangle$)$ \prov
+\end{theorem}
+\emph{Proof.} $x\in\ker L_\F\iff \delta x=0\iff \Ad_{m(s_i)}x_i=\Ad_{m(s_j)}x_j$ on every edge; connectedness propagates the common value $c$. All $\Ad$ invertible, so the section is unique per $c$ and $c\mapsto x$ is injective. $\hfill\square$
+
+\begin{corollary}[Pinning]\label{cor:pin}
+If one agent carries an absolute pose channel (an anchor), its stalk acquires a full-rank vertex potential and $\ker\to0$: a single anchor removes the gauge, and $\lambda_{\min}$ becomes the relevant rate. \prov
+\end{corollary}
+
+\begin{corollary}[Network inheritance of the conditioning singularities]\label{cor:inherit}
+$w_e\to0$ as either endpoint approaches broadside ($\cos\sigma_j^{(j)}\to0$), so $\lambda_2(L_\F)\to0$: the per-agent singular circles of (S3) reappear as \emph{network-level} estimation collapse. $(\checkmark$: $\lambda_2:\,2.17\to0.08$ as $\sigma_i^{(2)}\to\pi/2$ on the triangle$)$ \prov{} (monotone rate: \conj)
+\end{corollary}
+\begin{camp}
+The $\lambda_2$ collapse toward broadside is \textbf{confirmed}, but the conjectured \emph{monotone rate} is \textbf{refuted} at these scales. The single-anchor pin rate is $\lambda_2$-\emph{independent} (Spearman $\rho=+0.04\approx0$: anchor-limited, not connectivity-limited), and $D$ re-agreement \emph{anti}-orders with connectivity ($\rho=-0.51\,[-0.65,-0.36]$: stiff consensus resists a new pin). ``Connectivity buys agreement, not anchoring.'' Exploratorily, connectivity suppresses the \emph{latency floor} $\sim5\times$ at moderate $\tau$, collapsing to $\le2\times$ at high $\tau$ (complete graphs most $\tau$-sensitive). (ledger: D9, C10.)
+\end{camp}
+
+\section{The distributed filter and its contraction}
+
+\begin{definition}[DIEKF-$\Sigma$]\label{def:filter}
+Each agent $j$ runs: (a) IEKF propagation of its load-block belief with the left-invariant $\SE$ model of (S1) --- the group-affine property holds, so the log-linear error machinery applies verbatim \est; (b) tension-channel update with gain from $\Xi$ (S4); (c) fusion, at rate $\kappa$, of sheaf-diffusion type
+\[
+\dot x_j\;\ni\;-\kappa\sum_{e\ni j}\rho_{j\triangleleft e}^{\!*}\,W_e\big(\rho_{j\triangleleft e}x_j-\rho_{j'\triangleleft e}x_{j'}\big),
+\]
+implemented on messages containing $(\hat g^{(j)},\hat s_j,P_j)$ --- all locally computable by Lemma~\ref{lem:edge}.
+\end{definition}
+
+\begin{lemma}[Fusion preserves first-order log-linearity]\label{lem:loglin}
+In exponential coordinates the fusion term is linear in the stacked log-errors with state-dependent coefficients $\rho^*W\rho$; hence the defining first-order property of the invariant error is preserved by DIEKF-$\Sigma$. \prov{} (first order; exact group-affinity of the fused flow: \conj)
+\end{lemma}
+
+\begin{theorem}[Frozen-linearization contraction]\label{thm:contract}
+Let $e\in\R^{5N}$ be the stacked log/shape errors, with frozen error generator $A(s)$, per-agent innovation rate $\mu(s)>0$ on the tension-observable directions (S3--S4), and $c_A(s)=\|\mathrm{sym}\,A(s)\|$. On the $L_\F$-orthogonal complement $\mathcal{V}$ of the gauge of Theorem~\ref{thm:gauge},
+\[
+\tfrac{\dd}{\dd t}\tfrac12\|e_\perp\|^2\;\le\;-\big(\mu(s)+\kappa\,\lambda_2(L_\F(s))-c_A(s)\big)\,\|e_\perp\|^2 ,
+\]
+so $\inf_t\big(\mu+\kappa\lambda_2-c_A\big)>0$ gives uniform exponential contraction of everything except the global gauge. \prov{} (LTV level, under the stated uniform bounds; full nonlinear statement: \conj)
+\end{theorem}
+\emph{Proof.} Quadratic Lyapunov $V=\frac12\|e_\perp\|^2$; the structural inputs are $\langle e_\perp,L_\F e_\perp\rangle\ge\lambda_2\|e_\perp\|^2$ on $\mathcal{V}$ (Theorem~\ref{thm:gauge}) and the innovation bound. $\hfill\square$
+
+\begin{camp}
+The $\kappa\lambda_2$ contraction term is \textbf{confirmed}: rate-vs-$\kappa\lambda_2$ has unit slope, measured $1.403$ across two topologies (falsifier slope $<0.5$ not met; C6). Refinement of the premise: at frozen shapes the fitted $\mu$ on the gauge complement is $-0.062$ at $\kappa=0$ (topology-independent, slightly \emph{negative}) --- the measurement channel \emph{alone} does not contract the gauge complement here; the consensus term $\kappa\lambda_2$ supplies all the contraction. The log-linearity remainder falsifier tripped \emph{favorably}: the remainder vanishes \emph{faster} than second order (scaling-pair exponent $2.48\,[2.32,2.65]$, excluding $[1.8,2.2]$ on the good side; C19). The nonlinear statement (\conj) remains open. (ledger: C6, C19.)
+\end{camp}
+
+\begin{remark}[Correlations, honestly]
+Consensus-type fusion double-counts information along cycles; the invariant-filter cooperative-localization literature exists in part to manage this (covariance intersection). Theorem~\ref{thm:contract} is a rate statement at idealized weights; replacing $W_e$ by CI-consistent weights preserves the structure ($L_\F\succeq0$, Theorem~\ref{thm:gauge}) and degrades only the constants. Sharp consistent-weight theory on $\F_\Sigma$: roadmap item.
+\end{remark}
+
+\section{The latency--curvature floor}
+
+Instantaneously the sheaf is flat (Prop.~\ref{prop:limits}(iii)). Latency breaks this, and it breaks it \emph{by curvature}.
+
+With lag $\tau$ on edge $e$, agent $j$ receives $x_{j'}(t-\tau)$ and must transport it to $t$. Its only intrinsic transport is the linearized constrained flow --- the Jacobi propagator of $\nabla^{\D}$ along its own trajectory, whose generator is governed by $F$ alone (S2). In the body-frame reduction the frozen transport generator of agent $j$'s load block is the conjugated operator
+\[
+C_j(s_j;\xi)\;=\;\Ad_{m(s_j)}\,\adj_\xi\,\Ad_{m(s_j)}^{-1},\qquad
+\adj_{(v,0,\eta)}=\begin{pmatrix}0&-\eta&0\\ \eta&0&-v\\ 0&0&0\end{pmatrix}\ (\checkmark),
+\]
+$\xi$ the common load twist.
+
+\begin{lemma}[Group-commutator defect]\label{lem:bch}
+For $X,Y\in\se$,\; $\log\!\big(e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y}\big)=\varepsilon^2[X,Y]+O(\varepsilon^3)$. $(\checkmark$ symbolic series$)$ \prov
+\end{lemma}
+
+\begin{theorem}[Latency--curvature floor]\label{thm:floor}
+Let $c=(j_1\cdots j_m)$ be a cycle of $\G$, all lags $\tau$, agents in persistent motion with common load twist $\xi\neq0$. The composed lagged edge maps around $c$ equal the holonomy of the linearized constrained flow along the associated loop $\gamma_c(\tau)\subset M_c^{(N)}$; by Ambrose--Singer its logarithm lies in the algebra generated by the curvature values of $\nabla^{\D}$, and to leading order
+\[
+\boxed{\;\log\Hol(\gamma_c)\;=\;\tau^2\!\sum_{k}\alpha_k\,\big[\,C_{j_k},\,C_{j_{k+1}}\big]\;+\;O(\tau^3),\;}
+\]
+with explicit combinatorial $\alpha_k$. Consequently the lagged sheaf is non-flat whenever the bracket sum is nonzero, and \emph{no exactly consistent decentralized assignment exists}: for any gauge choice the weighted disagreement obeys the frustration bound
+\[
+\min_{\text{gauge}}\ \sum_{e\in c} W_e\big\|(\delta_\tau x)_e\big\|^2\;\ge\;\eta_c\,\|x\|^2,\qquad
+\eta_c\;\asymp\;\tfrac{1}{m}\,\big\|\log\Hol(\gamma_c)\big\|^2 ,
+\]
+the frustration inequality for connection Laplacians being \est; the identification of its generator with the constraint curvature under latency and motion is the contribution. \prov{} (leading order, deterministic; sharp constants and the stochastic steady-state floor: \conj)
+\end{theorem}
+\emph{Proof sketch.} Freeze generators over one lag; each edge comparison composes $e^{\tau C_j}$-type propagators with the (instantaneously exact) $m$-transports; telescoping kills the flat part (Prop.~\ref{prop:limits}(iii)) and Lemma~\ref{lem:bch} isolates the $\tau^2$ commutators; Ambrose--Singer identifies the all-orders object. $\hfill\square$
+
+\begin{camp}
+The leading-order deterministic amplitude is \textbf{confirmed} on both plants: $\|\log\Hol\|$ log--log slope $1.999$ (Tier-1) / $2.000$ (Drake), coefficient ratio $\|\log\Hol\|/\tau^2\|[C_i,C_j]\|=1.0000$ at the smallest $\tau$, and all switch-offs at machine zero ($\xi=0$ literally $0.0$; $\eta=0$ blanket $<10^{-16}$ over the executed grid; $\tau=0$ exact). The \conj{} \emph{stochastic steady-state $D_{\mathrm{ss}}$ floor} was \textbf{falsified at these scales} on both plants: measured order $1.101\,[1.076,1.125]$ (Tier-1, 1584 runs) and $1.077\,[1.054,1.102]$ (Drake, $D_0$ measured in situ), the CI excluding \emph{both} $2$ and $1$; reported as a measured slope with the $D_0$/mixture caveat, no first-order law asserted. $D_{\mathrm{ss}}$ is a distinct object from the amplitude and does not validate the theorem. (ledger: C7a/C8/C13, C7b, C7b-Drake.)
+\end{camp}
+
+\begin{corollary}[Symmetry protection]\label{cor:sym}
+If all agents on the cycle hold identical shape pairs, $C_{j_k}\equiv C_{j_{k'}}$ and the $\tau^2$ term cancels identically: symmetric formations are protected to leading order, with floor $O(\tau^3)$. Generic shapes give a strictly positive coefficient. $(\checkmark$: $[C_i,C_j]|_{s_i=s_j}=0$ symbolically; generic $\|[C_i,C_j]\|=0.241\ne0)$ \prov
+\end{corollary}
+\begin{camp}
+\emph{Strengthening (observed, proof open).} The protected class extends beyond identical shape pairs to the \emph{level set} of $s\mapsto C(s;\xi)$: distinct shapes $\ge 1$ rad apart with \emph{equal} conjugated generators ($\|C_i-C_j\|\sim10^{-16}$) give the full holonomy at machine zero for \emph{all} $\tau$ (all orders, not merely $O(\tau^3)$). Over the shape torus at fixed $\xi$ this level set is \emph{discrete} (each shape has one isolated conjugation twin). A commutant argument suggests it; a proof is open (finding C15). \emph{Caveat on magnitude:} the large protection is an \emph{amplitude}-object property. In the closed loop it does not transfer robustly --- under jitter $20\%$ + drops $10\%$ the measured symmetric suppression is $2.75\times\,[1.94,3.89]$, \textbf{tripping} the pre-registered $\ge10\times$ bar (achieved-$\varepsilon$ Drake amplitude $31\times$; Tier-1 amplitude exact $0$). (ledger: C15, C9c, Cor~7.3-amplitude.)
+\end{camp}
+
+\begin{remark}[One curvature, two roles]
+The tensor $F$ that propagates covariance through the Jacobi equation [UP] is the same tensor that generates the decentralization floor of Theorem~\ref{thm:floor}. Switch-off limits: $\tau\to0$ (Prop.~\ref{prop:limits}(iii)), motion $\to0$ ($\xi=0$), or integrable $\D$ ($F=0$, purely holonomic constraints) each kill the floor --- three independent recoveries of the classical consistent-fusion regime.
+\end{remark}
+
+\section{Coordination coupling: the network information--kinetic metric}
+
+\begin{camp}
+\textbf{Untested by the campaign.} The entire planner branch of this section --- Theorem~\ref{thm:maupertuis} (Maupertuis form), Definition~\ref{def:cap2} (network information capacity, information wells), and the refraction remark --- was \emph{not exercised}: the planner was deferred (author decision Q10) and cells E4/E5 (deformed-geodesic flow, $\lambda_2\!\uparrow\!\lambda_2^*(E)$ well degeneration) were never run. No claim in this section is confirmed \emph{or} falsified by the campaign; it stands as theory only. The symmetry--connectivity trade was probed only indirectly (symmetric protection lives on the amplitude object; connectivity findings under Cor.~\ref{cor:inherit} above).
+\end{camp}
+
+$\lambda_2(L_\F(s))$ is a function on the shape torus (Prop.~\ref{prop:nonunitary}, Cor.~\ref{cor:inherit}); define the \emph{network information rate} $\Phi(s):=\kappa\,\lambda_2(L_\F(s))\ge0$. The joint coordination--estimation functional over horizontal curves of $\D_N$ is
+\begin{equation}
+J_{\lambda_1,\lambda_2}[\gamma]\;=\;\int_0^{t_f}\Big[\tfrac12\,G_{\lambda_1}(v,v)\;-\;\lambda_2\,\Phi(s(t))\Big]\dd t ,
+\label{eq:J}
+\end{equation}
+the first block being exactly the per-agent information--kinetic deformation of [IK] (velocity-quadratic Fisher, (S4)), the second the network term --- a \emph{potential}, not a metric term, because spectral information accrues at a state-dependent, velocity-independent rate.
+
+\begin{theorem}[Maupertuis form of the coordination--estimation front]\label{thm:maupertuis}
+Fix $\lambda_1<\lambda_1^*$ and an energy level $E$ of $H=\tfrac12\|p\|^2_{(G_{\lambda_1}|_\D)^*}+\lambda_2\Phi$. On $\{E-\lambda_2\Phi>0\}$, the normal extremals of \eqref{eq:J} coincide, up to reparametrization, with the normal sub-Riemannian geodesics of the \emph{network information--kinetic metric}
+\[
+\boxed{\;G_{\lambda_1,\lambda_2,E}\big|_{\D_N}\;=\;2\big(E-\lambda_2\,\Phi(s)\big)\,G_{\lambda_1}\big|_{\D_N}.\;}
+\]
+Minimizing extremals are drawn toward high-$\Phi$ shape regions (the Jacobi length element shrinks there). \prov{} (normal part; abnormal extremals untouched, as in [IK])
+\end{theorem}
+\emph{Proof.} Hamiltonian Maupertuis on $T^*M_c^{(N)}$: on $H=E$ the characteristics of $H-E$ and of $\|p\|^2/\big(4(E-\lambda_2\Phi)\big)-\tfrac12$ share unparametrized projections; the argument uses only the fiberwise-quadratic structure of the sub-Riemannian Hamiltonian and so passes to $\D_N$ verbatim. $\hfill\square$
+
+\begin{definition}[Network information capacity]\label{def:cap2}
+$\lambda_2^*(E):=E/\max_{s}\Phi(s)$. For $\lambda_2<\lambda_2^*(E)$ the metric of Theorem~\ref{thm:maupertuis} is defined globally on the energy level; as $\lambda_2\uparrow\lambda_2^*(E)$ the conformal factor degenerates first at the $\Phi$-maximizing shapes --- \emph{information wells}: configurations that pay more in network information than motion costs, where minimizers develop lingering arcs. The precise degeneration: \conj{} (mirror of the $\lambda_1^*$ analysis in [IK]).
+\end{definition}
+
+\begin{remark}[Refraction; the symmetry--connectivity trade]
+Across an interface where $\Phi$ jumps (an edge gained or lost), geodesics of $G_{\lambda_1,\lambda_2,E}$ obey the Snell law of the index $n=\sqrt{2(E-\lambda_2\Phi)}$: formations refract toward connectivity. Together with Cor.~\ref{cor:sym} the planner faces a genuine, quantified trade: symmetric shapes minimize the latency floor, asymmetric shapes can raise $\Phi$ --- the Pareto surface of \eqref{eq:J} with the floor of Theorem~\ref{thm:floor} as a constraint is the full design space.
+\end{remark}
+
+\section{Novelty positioning}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.27\textwidth}p{0.33\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Nearest family} & \textbf{What it does} & \textbf{Distance to this work}\\
+\midrule
+Sheaf-Laplacian fusion \& coordination sheaves (Hansen--Ghrist spectral theory 2019; sheaf data-fusion framework, arXiv:2606.19529; multi-target tracking via cellular sheaves, arXiv:2512.24886; Robinson's sheaf sensor fusion) & Consensus, tracking, fusion over a cellular sheaf \emph{given as data}; Lyapunov analyses on the sheaf Laplacian & Here the sheaf is \emph{induced functorially by the mechanical constraint}: restriction maps $=\Ad_{m(s)}$ from the trivialization \eqref{eq:m}, state-dependent, locally computable; estimation and planning couple through its spectrum\\
+\midrule
+Distributed invariant filtering on Lie groups (DInEKF, Zhou et al.\ 2024; DInCIKF, Li et al.\ 2024) & Distributed IEKF/CI for free agents with relative-pose measurements & The information channel here \emph{is the constraint force}; cohomological gauge theorem (Thm.~\ref{thm:gauge}); latency--curvature floor (Thm.~\ref{thm:floor}); variational planning characterization (Thm.~\ref{thm:maupertuis}) --- none present there\\
+\midrule
+Synchronization / holonomy obstructions (Singer; Gao--Brodzki--Mukherjee twisted Hodge; Markdahl topological multistability; Tron--Afsari--Vidal Riemannian consensus) & Flat-bundle holonomy of \emph{static} edge potentials obstructs synchronizability; curvature bounds for consensus convergence & The holonomy here is \emph{generated dynamically} by latency $\times$ motion $\times$ non-integrability, via Ambrose--Singer on $\nabla^{\D}$, with computable leading coefficient and a symmetry-protection cancellation (Cor.~\ref{cor:sym})\\
+\midrule
+Delay / consistency in cooperative localization (EKF delay compensation; CI-consistency; observability-mismatch transforms) & Algorithmic compensation of delays and correlations & An \emph{intrinsic} lower bound: the defect is identified as connection holonomy, hence unremovable by algorithm design --- only by shaping ($\tau$, motion, formation symmetry, $F$)\\
+\midrule
+Active / planning-for-localization (optimized motion strategies; CRLB-potential localizability $+$ rigidity, Cano--Le Ny 2022; chance-constrained CL-MRMP 2025) & Numerical trajectory optimization of information or CRLB surrogates & Exact object: the coordination--estimation front is the geodesic flow of one metric, $2(E-\lambda_2\Phi)\,G_{\lambda_1}$, with a second, network-level capacity $\lambda_2^*(E)$ composing with $\lambda_1^*$ of [IK]\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each ingredient's neighbors exist; the package --- the constraint-induced sheaf $\F_\Sigma$ with Theorems~\ref{thm:gauge}, \ref{thm:contract}, \ref{thm:floor}, \ref{thm:maupertuis} and Corollary~\ref{cor:sym} --- did not surface in a five-family search (July 2026).
+
+\section{Honest limitations and roadmap}
+
+\emph{(i)} Theorem~\ref{thm:contract} is frozen/LTV; the nonlinear contraction (likely via the cascade (S1) plus a small-gain argument on the shape block) is open.
+\emph{(ii)} Theorem~\ref{thm:floor} is leading-order and deterministic; the stochastic steady-state floor with sharp constants (frustration of the lagged $L_\F$ against the stationary Riccati solution) is the natural quantitative sequel. \emph{[Campaign 2026-07: this sequel was attempted and the conjectured order-2 stochastic floor was FALSIFIED at these scales on both plants --- measured $1.08$--$1.10$, CI excludes both $1$ and $2$; at realistic noise the closed loop is first-order estimate-mismatch dominated. See the note under Thm.~\ref{thm:floor}.]}
+\emph{(iii)} Consensus double-counting: CI-consistent weights on $\F_\Sigma$ preserve structure but the optimal weighting is open.
+\emph{(iv)} $\Phi=\kappa\lambda_2$ is a design surrogate for the network information rate; its exactness class (the analogue of A10 in [IK]) is unresolved.
+\emph{(v)} Abnormal extremals of $(\D_N,G_{\lambda_1,\lambda_2,E})$ unclassified; $\mathrm{SE}(3)$ generalization (ambient no longer flat) untouched.
+\emph{(vi)} Falsifiable next computations, in leverage order: integrate the deformed geodesic flow on $\T^{2N}$ and exhibit the predicted attraction to high-$\Phi$ shapes and refraction at edge gain/loss; simulate DIEKF-$\Sigma$ on a triangle with lags and verify the $\tau^2$ floor and its cancellation at symmetric formations; sweep $\lambda_2\uparrow\lambda_2^*(E)$ and characterize the information-well degeneration; scaling of $\lambda_2(L_\F)$ in $N$ for ring vs.\ star vs.\ expander topologies.
+
+\section{Verification manifest}
+
+Symbolically verified (SymPy, this session): (V1) the trivialization \eqref{eq:m} satisfies all three constraint identities; (V2) edge maps \eqref{eq:rel} are independent of $g_L$; (V3) $\Ad_{(R(\alpha),t)}=\bigl(\begin{smallmatrix}R(\alpha)&Jt\\ 0&1\end{smallmatrix}\bigr)$, $Jt=(t_y,-t_x)$, derived by conjugation; (V4) triangle sheaf Laplacian: PSD, $\dim\ker=3$, gauge section annihilated to $6\times10^{-16}$, $\lambda_2$ collapse $2.17\to0.08$ toward broadside, and $\lambda_2$ distinct across shapes at fixed weights; (V5) $\log(e^{\varepsilon X}e^{\varepsilon Y}e^{-\varepsilon X}e^{-\varepsilon Y})=\varepsilon^2[X,Y]+O(\varepsilon^3)$ on $\se$; (V6) the $\adj_{(v,0,\eta)}$ matrix, the symmetry-protection identity $[C_i,C_j]|_{s_i=s_j}=0$, and generic non-vanishing $\|[C_i,C_j]\|=0.241$.
+
+\begin{camp}
+\emph{Extended numerical verification (beyond this SymPy session).} The full Tier-1 sheaf simulation and Drake ``Blind Harbor'' multibody campaign (frozen ledger docs/ral\_package.md) reproduce and extend V1--V6: gauge $\dim\ker=3$ with the section annihilated to $\sim1.3\times10^{-15}$ (V4); the $\tau^2$ floor at slope $1.999$/$2.000$ with coefficient $1.0000$ and every switch-off at machine zero (V5--V6); and one anchor collapsing the kernel with $\lambda_{\min}$ becoming the rate (Cor.~\ref{cor:pin}). It also \emph{adjudicates} the conjectures marked \camptag{} above --- most consequentially, the $\conj$ stochastic steady-state $D_{\mathrm{ss}}$ floor is falsified at these scales (see Thm.~\ref{thm:floor}). Numerics-invariance passed across a $10\times$ integrator-step range on both plants.
+\end{camp}
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{
+\textbf{Answer in one paragraph.} The intrinsic object of Problem~\ref{prob} is the \emph{estimation sheaf} $\F_\Sigma$: a cellular sheaf over the communication graph whose restriction maps are not data but consequences of the constraint, $\rho_j=\Ad_{m(s_j)}\pi_L$ with $m$ the constraint trivialization \eqref{eq:m}. Its cohomology answers (ii): $H^0(\F_\Sigma)\cong\se$, one global gauge, exactly (Thm.~\ref{thm:gauge}). Its spectral gap answers (iii): DIEKF-$\Sigma$ contracts modulo gauge at rate $\mu(s)+\kappa\lambda_2(L_\F(s))$ (Thm.~\ref{thm:contract}), and the gap inherits the constraint's conditioning singularities (Cor.~\ref{cor:inherit}). Its failure to stay flat under latency answers (iv): the lagged fusion defect \emph{is} the holonomy of the constraint connection, generated by the same curvature $F$ that propagates covariance --- an intrinsic $\tau^2$ floor, cancelled exactly by symmetric formations (Thm.~\ref{thm:floor}, Cor.~\ref{cor:sym}). And its spectrum closes the loop with planning (v): the coordination--estimation front is the geodesic flow of the doubly deformed metric $2(E-\lambda_2\Phi(s))\,G_{\lambda_1}$, with a second, network-level capacity $\lambda_2^*(E)$ beside the $\lambda_1^*$ of the companion (Thm.~\ref{thm:maupertuis}, Def.~\ref{def:cap2}).
+}}
+\end{center}
+
+\end{document}

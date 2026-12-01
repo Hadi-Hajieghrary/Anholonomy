@@ -1,0 +1,245 @@
+{
+ "_what": "clock-offset tolerance vs the already-reported packet-loss levels",
+ "_caveats": [
+  "Drake clock ladder has TWO non-zero levels: the tolerance is an interpolation between measured points, not a fitted curve.",
+  "D10(b) and the Drake clock cell share the floor config but differ in the formation draw (default fan x 8 seeds vs 5 draws x 2 seeds).",
+  "Tier-1 drop arms are not RNG-stream-paired with their base (the parent harness draws erasures from the sensor-noise stream); clock arms are.",
+  "All clock arms are OUTSIDE protocol class P (biased realized ages); these are robustness characterizations, not theorem tests."
+ ],
+ "reference_drop_drake_d10b": {
+  "0.1": 1.132995328076782,
+  "0.3": 1.454574927884118
+ },
+ "reference_drop_tier1": {
+  "0.1": 1.0916041927746032,
+  "0.3": 1.2554940615601982
+ },
+ "drake_floor_cell": {
+  "edge_offset_s": [
+   0.1,
+   0.2
+  ],
+  "D_ratio": [
+   1.070702834132718,
+   1.335233584534261
+  ],
+  "tolerance_at_p0p1": {
+   "target_x1.133": {
+    "level": 0.12354829971544229,
+    "reached": true,
+    "bracket": [
+     0.1,
+     0.2
+    ],
+    "bracket_ratio": [
+     1.070702834132718,
+     1.335233584534261
+    ]
+   }
+  },
+  "tolerance_at_p0p3": {
+   "target_x1.455": {
+    "level": null,
+    "reached": false,
+    "max_level": 0.2,
+    "max_ratio": 1.335233584534261,
+    "note": "not reached on the measured ladder (max 0.2 s -> x1.335)"
+   }
+  }
+ },
+ "drake_anchored_cell": {
+  "edge_offset_s": [
+   0.1,
+   0.2
+  ],
+  "D_ratio": [
+   1.3067032220148262,
+   2.29729438841529
+  ],
+  "anees_ratio": [
+   1.1417215581229714,
+   1.945361385018904
+  ],
+  "pos_ratio": [
+   1.1058959957753736,
+   1.4312862939008084
+  ],
+  "pos_anchor_ratio": [
+   0.9988112666577933,
+   0.9981711547360101
+  ],
+  "anees_base": 0.138063627581463,
+  "tolerance_at_p0p1": {
+   "level": 0.04336287281336512,
+   "reached": true,
+   "bracket": [
+    0.0,
+    0.1
+   ],
+   "bracket_ratio": [
+    1.0,
+    1.3067032220148262
+   ]
+  },
+  "tolerance_at_p0p3": {
+   "level": 0.11492762209929824,
+   "reached": true,
+   "bracket": [
+    0.1,
+    0.2
+   ],
+   "bracket_ratio": [
+    1.3067032220148262,
+    2.29729438841529
+   ]
+  }
+ },
+ "tier1_gauss": {
+  "sigma_b_s": [
+   0.02,
+   0.05,
+   0.1,
+   0.2
+  ],
+  "D_ratio": [
+   1.0092641282941366,
+   1.0409956113646153,
+   1.3297256807150752,
+   1.9722401996706482
+  ],
+  "tolerance_at_drake_p0p1": {
+   "level": 0.0659317865505199,
+   "reached": true,
+   "bracket": [
+    0.05,
+    0.1
+   ],
+   "bracket_ratio": [
+    1.0409956113646153,
+    1.3297256807150752
+   ]
+  },
+  "tolerance_at_drake_p0p3": {
+   "level": 0.11943135034084351,
+   "reached": true,
+   "bracket": [
+    0.1,
+    0.2
+   ],
+   "bracket_ratio": [
+    1.3297256807150752,
+    1.9722401996706482
+   ]
+  },
+  "tolerance_at_tier1_p0p1": {
+   "level": 0.05876399564545516,
+   "reached": true,
+   "bracket": [
+    0.05,
+    0.1
+   ],
+   "bracket_ratio": [
+    1.0409956113646153,
+    1.3297256807150752
+   ]
+  },
+  "tolerance_at_tier1_p0p3": {
+   "level": 0.0871451526815562,
+   "reached": true,
+   "bracket": [
+    0.05,
+    0.1
+   ],
+   "bracket_ratio": [
+    1.0409956113646153,
+    1.3297256807150752
+   ]
+  }
+ },
+ "tier1_det": {
+  "edge_offset_s": [
+   0.1,
+   0.2
+  ],
+  "D_ratio": [
+   1.0432320672168338,
+   1.2538990372992829
+  ],
+  "tolerance_at_drake_p0p1": {
+   "level": 0.1426090814449068,
+   "reached": true,
+   "bracket": [
+    0.1,
+    0.2
+   ],
+   "bracket_ratio": [
+    1.0432320672168338,
+    1.2538990372992829
+   ]
+  },
+  "tolerance_at_drake_p0p3": {
+   "level": null,
+   "reached": false,
+   "max_level": 0.2,
+   "max_ratio": 1.2538990372992829,
+   "note": "not reached on the measured ladder (max 0.2 s -> x1.254)"
+  },
+  "tolerance_at_tier1_p0p1": {
+   "level": 0.12296141893474706,
+   "reached": true,
+   "bracket": [
+    0.1,
+    0.2
+   ],
+   "bracket_ratio": [
+    1.0432320672168338,
+    1.2538990372992829
+   ]
+  },
+  "tolerance_at_tier1_p0p3": {
+   "level": null,
+   "reached": false,
+   "max_level": 0.2,
+   "max_ratio": 1.2538990372992829,
+   "note": "not reached on the measured ladder (max 0.2 s -> x1.254)"
+  }
+ },
+ "tier1_absolute_vs_relative": [
+  {
+   "tau": 0.1,
+   "sigma_b": 0.05,
+   "sigma_over_tau": 0.5,
+   "D_base": 0.019750944329532037,
+   "D": 0.02053115025878786,
+   "D_ratio": 1.0286091373024886,
+   "delta_D": 0.0007802059292558242
+  },
+  {
+   "tau": 0.1,
+   "sigma_b": 0.2,
+   "sigma_over_tau": 2.0,
+   "D_base": 0.019750944329532037,
+   "D": 0.0784603985311316,
+   "D_ratio": 4.4506997878504535,
+   "delta_D": 0.058709454201599565
+  },
+  {
+   "tau": 1.6,
+   "sigma_b": 0.05,
+   "sigma_over_tau": 0.03125,
+   "D_base": 0.7611541200673825,
+   "D": 0.7360762949547254,
+   "D_ratio": 0.9655379851061177,
+   "delta_D": -0.025077825112657104
+  },
+  {
+   "tau": 1.6,
+   "sigma_b": 0.2,
+   "sigma_over_tau": 0.125,
+   "D_base": 0.7611541200673825,
+   "D": 0.7833037406250317,
+   "D_ratio": 1.028389848557861,
+   "delta_D": 0.02214962055764924
+  }
+ ]
+}

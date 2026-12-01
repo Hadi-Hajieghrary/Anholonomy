@@ -1,0 +1,38 @@
+{
+ "driver": "simulations/tier1_sheaf/campaign/e12_cost.py",
+ "kind": "cost (E4): wall-clock, bandwidth, realtime margin",
+ "dt": 0.01,
+ "dc": 0.05,
+ "kappa": 1.0,
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+ "rows": [
+  {
+   "N": 5,
+   "s_per_agent_cycle": 7.215249959990615e-05,
+   "realtime_margin": 138.5953370354616,
+   "m38_pass": true
+  },
+  {
+   "N": 10,
+   "s_per_agent_cycle": 7.216596440011926e-05,
+   "realtime_margin": 138.56947777425495,
+   "m38_pass": true
+  },
+  {
+   "N": 20,
+   "s_per_agent_cycle": 7.187671150004462e-05,
+   "realtime_margin": 139.1271218633005,
+   "m38_pass": true
+  }
+ ],
+ "bandwidth": {
+  "harness_packet_bytes": 552,
+  "minimal_packet_bytes": 96,
+  "minimal_with_endpoint_twist": 120,
+  "harness_bytes_per_s_per_agent": 11040.0,
+  "minimal_bytes_per_s_per_agent": 1920.0,
+  "note": "per broadcast at the 20 Hz fusion epoch; the rule needs pose(3)+shape(2)+pose-cov(6)+stamp(1) doubles = 96 B"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "shipped": {
+  "reported_sigma_sigma_deg": 12.221876064587102,
+  "reported_sigma_sigma_i_deg": 0.23807682260256818,
+  "direction_gain_median": 0.05274043366530139,
+  "n_samples": 17505
+ },
+ "restored": {
+  "reported_sigma_sigma_deg": 1.9799857337198814,
+  "reported_sigma_sigma_i_deg": 0.24531593407725022,
+  "direction_gain_median": 0.055734694775184224,
+  "n_samples": 17505
+ },
+ "ratio_restored_over_shipped": {
+  "sigma": 0.16200342101789855,
+  "sigma_i": 1.0304066199957926,
+  "gain": 1.0567735398022107
+ },
+ "note": "steady state taken over t >= 100 s of the recorded dogleg, all 5 agents pooled; R_dir = (1 deg)^2, Q_S as declared (propagate.py:43). EXACT for the shipped filter (the shape block is decoupled there); decoupled reading for the restored one."
+}
